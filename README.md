@@ -2,6 +2,10 @@
 
 复刻自 `https://www.jiaohukejian.com/math/play/0MHKMV0/` 的「一年级上册 · 随机练习」交互课件。单文件、纯前端、无外部依赖，功能与视觉保持原站风格；出题细项的范围限制已全部放开。
 
+## 在线预览
+
+- GitHub Pages：https://edmondzhang.github.io/math/
+
 ## 打开方式
 
 - 直接双击 `index.html` 即可在浏览器中打开（已解除原课件的本地打开限制）。
