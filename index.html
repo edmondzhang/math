@@ -1,0 +1,3516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <script>document.addEventListener("DOMContentLoaded",function(){if(window.parent!==window&&typeof window.parent.__coursewareReady==="function")window.parent.__coursewareReady(window);});</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%2332846a%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22%3E1%2B1%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>一上计算出题系统</title>
+<style>
+html{width:100%;height:100%;overflow:hidden}body{position:fixed;width:100%;height:100%;inset:0}:root{--mint:#32846a;--pale:#eff8f4;--ink:#213b34;--line:#d5e3dc;--rail:320px}*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#fff;color:var(--ink);font-family:KaiTi,楷体,STKaiti,SimSun,宋体,serif;overflow:hidden}button,input,select{font:inherit;font-size:17px;color:inherit}button,input,select{border:1px solid var(--line);border-radius:6px;background:#fff;min-height:34px}button{cursor:pointer;padding:6px 12px;touch-action:manipulation}button:hover{border-color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button:disabled{opacity:.45;cursor:default}input{padding:3px 8px;user-select:text;-webkit-user-select:text;min-width:0}input[type=checkbox]{accent-color:var(--mint);width:19px;height:19px;min-height:19px;margin:0;flex:none}select{padding:4px 5px;min-width:0;width:100%}.primary,.active{background:var(--mint)!important;color:#fff;border-color:var(--mint)}#app{width:100vw;height:100vh;display:flex;flex-direction:column}header{height:64px;flex:none;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}h1{font-size:27px;color:var(--mint);margin:0;font-weight:700;white-space:nowrap}.utilities{display:flex;gap:6px}.utilities button{border:0;padding:6px 9px;background:transparent;white-space:nowrap}.body{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);flex:1;min-height:0}aside{padding:13px 20px 12px;background:var(--pale);display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}.settings{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}label.small,.section-label{display:block;font-size:19px;font-weight:bold;margin-bottom:9px}.group{margin-bottom:9px}.type-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0 7px}.type-head strong{font-size:19px}.type-head button{font-size:14px;min-height:27px;padding:3px 7px}.type-row{display:grid;gap:7px;align-items:center;margin:6px 0}.type-row label{display:flex;align-items:center;gap:6px;font-size:17px;white-space:nowrap}.type-row select{font-size:14px}.type-row.off{opacity:.5}.divider{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.digits{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.digits button{width:29px;min-height:30px;padding:0;font-size:16px;border-radius:4px}.option{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:16px}.minor-row{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:7px;margin:10px 0;font-size:16px}.minor-row select{font-size:16px}.bottom{border-top:1px solid var(--line);padding-top:12px;flex:none}.batch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}.generate{width:100%;height:44px;font-size:22px}.main{display:grid;grid-template-rows:54px minmax(0,1fr) 24px;min-width:0;min-height:0;background:#f7f9f8}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px}.seg{display:flex}.seg button{border-radius:0;white-space:nowrap}.seg button:first-child{border-radius:5px 0 0 5px}.seg button:last-child{border-radius:0 5px 5px 0}.pager{display:flex;align-items:center;gap:10px;white-space:nowrap}.pager button{min-width:30px;padding:4px 8px}.exports{display:flex;gap:7px}.exports button{white-space:nowrap}.preview{display:flex;align-items:center;justify-content:center;padding:10px 16px;min-height:0;overflow:hidden}.paper-wrap{position:relative;flex:none;background:white;box-shadow:0 3px 17px #20372b17;outline:1px solid #c9d5d0}.paper-wrap>svg{display:block;width:100%;height:100%}.status{text-align:center;font-size:14px;color:#57736a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 12px}.mobile-settings{display:none}#toast{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);background:#213b34;color:#fff;padding:10px 18px;border-radius:8px;z-index:30;max-width:90%;font-size:19px;box-shadow:0 4px 18px #0002;display:none}#toast.error{background:#923a32}.modal{position:absolute;inset:0;z-index:20;background:#172e2855;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{background:#fff;border-radius:10px;padding:24px;max-width:580px;max-height:95%;overflow:auto}.dialog h2{font-size:25px;margin:0 0 14px}.dialog p{font-size:20px;line-height:1.6;margin:10px 0}.dialog button{float:right}.compact header{height:48px;padding:0 12px}.compact h1{font-size:22px}.compact .utilities{gap:0}.compact .utilities button{font-size:15px;padding:3px 6px}.compact aside{padding:12px}.compact .type-row{gap:4px;margin:6px 0}.compact .type-row label{font-size:16px}.compact .type-row select{font-size:13px}.compact .toolbar{padding:5px 10px;gap:5px}.compact .toolbar button{font-size:15px;padding:4px 8px}.compact .main{grid-template-rows:44px minmax(0,1fr) 22px}.compact .group{margin-bottom:10px}.compact .type-head{margin:10px 0 6px}.compact .divider{margin-top:10px;padding-top:8px}.compact .digits{gap:4px}.compact .digits button{width:25px;min-height:27px}.compact .option{margin:7px 0}.compact .generate{height:38px;font-size:20px}.compact .batch{margin-bottom:7px}.compact .bottom{padding-top:8px}.tiny .utilities button{padding:3px 4px}.tiny h1{font-size:19px}.tiny .pager{gap:4px;font-size:14px}.tiny .exports{gap:4px}.tiny .toolbar button{padding:3px 6px;font-size:14px}.tiny .preview{padding:6px}.tiny .status{font-size:12px}.tiny .minor-row{margin:7px 0}.tiny .type-head strong,.tiny label.small{font-size:17px}.tiny .settings{overflow:auto}.tiny .bottom{padding-top:6px}.tiny .batch{font-size:15px}.tiny .generate{height:34px;min-height:34px}.tiny .section-label{font-size:17px}.narrow .body{grid-template-columns:1fr}.narrow aside{display:none}.narrow .mobile-settings{display:block}.narrow.settings-open aside{position:absolute;display:flex;left:0;top:48px;bottom:0;width:min(var(--rail),100%);z-index:10;box-shadow:4px 0 16px #0002}.narrow h1{font-size:18px}.narrow .utilities button{font-size:13px;padding:3px}.narrow .exports button{font-size:13px}.narrow .toolbar{padding:4px 6px}.narrow .pager{gap:3px}.narrow .seg button{font-size:14px}.narrow .preview{padding:6px}.rotated{position:absolute;top:0;left:100vw;transform:rotate(90deg);transform-origin:0 0}.tiny .type-row{margin:4px 0}.tiny .type-row input,.tiny .type-row select{min-height:28px}.tiny .group{margin-bottom:6px}.tiny .divider{margin-top:6px;padding-top:6px}.tiny .digits{margin:5px 0}.tiny .option{margin:5px 0;font-size:14px}.tiny .digits button{min-height:23px;width:23px}
+.batch .batch-option{display:flex;align-items:center;gap:6px;min-width:0}.batch-option label{white-space:nowrap}
+/* One numeric field size for type counts, copies, and pages per copy. */
+#app{--rail:332px;--number-field-width:64px;--number-field-height:34px;--type-label-width:118px}
+#app.compact{--rail:312px;--type-label-width:112px}
+#app.tiny{--rail:304px;--number-field-height:30px;--type-label-width:108px}
+#types .type-row{grid-template-columns:var(--type-label-width) var(--number-field-width) minmax(0,1fr)}
+#types .type-row[data-type="rewrite"] label{font-size:15px}
+#app.compact #types .type-row[data-type="rewrite"] label{font-size:14px}
+#types .type-row input[type=number],.batch .batch-option input[type=number]{
+ width:var(--number-field-width);height:var(--number-field-height);min-height:var(--number-field-height);
+ flex:none;padding:3px 4px;text-align:center;font-variant-numeric:tabular-nums
+}
+</style>
+<style id="answer-preview-style">#paper [data-answer="true"]{fill:#ff0000}.details-dialog{width:560px}.dialog .detail-hint{font-size:15px;margin:0 0 10px;line-height:1.4;color:#57736a}.detail-group{border:0;border-top:1px solid var(--line);padding:9px 0 0;margin:10px 0 0;min-width:0}.detail-group legend{font-size:18px;font-weight:bold;padding:0 7px 0 0}.detail-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 10px}.detail-options label{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.4;cursor:pointer}.detail-options label.unavailable{color:#8b9d97;cursor:default}.compact .details-dialog{padding:16px}.compact .detail-group{margin-top:8px;padding-top:6px}.compact .detail-options{gap:6px 8px}</style><style id="grade-one-details-size">
+#detailsModal{padding:12px}#detailsModal .details-dialog{width:1100px;max-width:98%;max-height:100%;padding:26px;display:flex;flex-direction:column;overflow:auto}#detailsModal h2{font-size:28px;margin-bottom:10px}#detailsModal .detail-hint{font-size:19px;margin-bottom:10px}#detailsModal .detail-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}#detailsModal .detail-group{margin:0;padding:10px 0}#detailsModal .detail-group:last-child{grid-column:auto}#detailsModal legend{font-size:23px}#detailsModal .detail-options{gap:12px}#detailsModal .detail-options label{font-size:21px;line-height:1.25}#detailsModal input[type=checkbox]{width:24px;height:24px;min-height:24px}#detailsModal .divider{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px}#detailsModal .divider label{font-size:20px;white-space:nowrap;margin:0}#detailsModal .divider input{flex:1;width:100px;font-size:20px}#closeDetails{align-self:flex-end;float:none;font-size:20px;margin-top:12px}
+.compact #detailsModal .details-dialog{padding:22px}.compact #detailsModal h2{font-size:26px;margin-bottom:8px}.compact #detailsModal .detail-hint{font-size:17px;margin-bottom:8px}.compact #detailsModal .detail-group{padding:8px 0}.compact #detailsModal legend{font-size:21px}.compact #detailsModal .detail-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.compact #detailsModal .detail-group:last-child .detail-options{grid-template-columns:repeat(3,minmax(0,1fr))}.compact #detailsModal .detail-options label{font-size:19px;line-height:1.2}.compact #detailsModal input[type=checkbox]{width:22px;height:22px;min-height:22px}.compact #detailsModal .divider{margin-top:10px;padding-top:10px}.compact #detailsModal .divider label,.compact #detailsModal .divider input,.compact #closeDetails{font-size:18px}.compact #detailsModal .detail-groups{gap:8px 24px}
+.tiny #detailsModal{padding:6px}.tiny #detailsModal .details-dialog{padding:12px;max-width:100%}.tiny #detailsModal h2{font-size:23px;margin-bottom:4px}.tiny #detailsModal .detail-hint{display:none}.tiny #detailsModal .detail-group{padding:5px 0 4px}.tiny #detailsModal legend{font-size:18px}.tiny #detailsModal .detail-options{gap:4px 6px}.tiny #detailsModal .detail-options label{font-size:15px;line-height:1.2}.tiny #detailsModal input[type=checkbox]{width:19px;height:19px;min-height:19px}.tiny #detailsModal .divider{margin-top:5px;padding-top:5px}.tiny #detailsModal .divider label,.tiny #detailsModal .divider input,.tiny #closeDetails{font-size:15px}.tiny #detailsModal .divider input,.tiny #closeDetails{min-height:28px;height:28px;padding:2px 6px}.tiny #closeDetails{margin-top:5px}.tiny #detailsModal .detail-groups{gap:4px 14px}
+.mini #detailsModal .details-dialog{padding:10px}.mini #detailsModal h2{font-size:21px;margin-bottom:3px}.mini #detailsModal .detail-group{padding:4px 0 3px}.mini #detailsModal legend{font-size:17px}.mini #detailsModal .detail-options label{font-size:14px;line-height:1.15}.mini #detailsModal input[type=checkbox]{width:17px;height:17px;min-height:17px}.mini #detailsModal .divider label,.mini #detailsModal .divider input,.mini #closeDetails{font-size:14px}.mini #detailsModal .detail-groups{gap:3px 12px}
+@media(max-width:650px){.tiny #detailsModal .detail-group:last-child .detail-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#detailsModal #ordinalMode{grid-template-columns:repeat(2,minmax(0,1fr))}#detailsModal .ordinal-hint{font-size:15px;color:#57736a;line-height:1.5;margin:10px 0 0}.compact #detailsModal .ordinal-hint{font-size:13px;margin:6px 0 0}.tiny #detailsModal .ordinal-hint{font-size:12px;margin:4px 0 0}#detailsModal .detail-options label span{min-width:0}#detailsModal .detail-group:last-child .detail-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+</style><style id="preview-zoom-style">
+#preview{position:relative;display:block;padding:0}
+.preview-scroll{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-x pan-y}
+.preview-canvas{position:relative;display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;width:max-content;padding:10px 14px}
+.preview-zoom{position:absolute;right:14px;bottom:12px;z-index:2;display:flex;align-items:center;gap:4px;padding:5px;background:#fffffff2;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px #20372b14}
+.preview-zoom button{min-width:34px;height:34px;padding:3px 8px;font-size:18px;line-height:1;white-space:nowrap}
+.preview-zoom output{min-width:48px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.preview-zoom .fit-page{font-size:16px;padding:3px 10px;margin-left:3px}
+.tiny .preview-canvas,.narrow .preview-canvas{padding:6px}
+.tiny .preview-zoom{right:8px;bottom:8px;padding:3px;gap:2px}
+.tiny .preview-zoom button{min-width:30px;height:30px;min-height:30px;font-size:17px;padding:3px 6px}
+.tiny .preview-zoom output{font-size:14px;min-width:44px}
+.tiny .preview-zoom .fit-page{font-size:14px;padding:3px 8px}
+
+#detailsModal .chain-layout{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;padding-top:8px;border-top:1px dashed #cfd8dc;font-size:18px}
+#detailsModal .chain-layout .chain-title{font-weight:700}
+#detailsModal .chain-layout label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin:0;font-size:18px}
+#detailsModal .chain-layout select{height:30px;min-height:30px;padding:2px 4px;font-size:17px}
+#detailsModal .chain-layout .chain-note{width:100%;font-size:14px;color:#607d8b;line-height:1.35}
+</style></head>
+<body><div id="app"><header><h1>一年级上册 · 随机练习</h1><div class="utilities"><button id="help">说明</button><button id="fullscreen">全屏</button></div></header>
+<div class="body"><aside><div class="settings"><div class="group"><label class="small" for="stage">教学范围</label><select id="stage" aria-label="教学范围"></select></div><div class="type-head"><strong>题型与题量</strong><div style="display:flex;gap:4px"><button id="auto">自动题量</button><button id="details">细项</button></div></div><div id="types"></div><div class="divider"><span class="section-label">书写数字</span><div class="digits" id="digits" aria-label="选择书写数字"></div><label class="option"><input type="checkbox" id="trace" checked>4个临摹</label><label class="option"><input type="checkbox" id="pinyin" checked>解决问题带拼音</label></div></div><div class="bottom"><div class="batch"><div class="batch-option"><label for="batch">份数</label><input id="batch" aria-label="份数" type="number" min="1" max="60" value="1"></div><div class="batch-option"><label for="pages">每份页数</label><input id="pages" aria-label="每份页数" type="number" min="1" max="20" value="1"></div></div><button class="generate primary" id="generate">一键出题</button></div></aside>
+<main class="main"><div class="toolbar"><button class="mobile-settings" id="toggleSettings">设置</button><div class="seg"><button id="student" class="active">学生版</button><button id="teacher">教师版</button></div><div class="pager"><button id="prev" aria-label="上一页">‹</button><span id="pageNumber">1 / 1</span><button id="next" aria-label="下一页">›</button></div><div class="exports"><button id="word">导出Word</button><button id="pdf">导出PDF</button></div></div><div class="preview" id="preview"><div class="preview-scroll" id="previewScroll" tabindex="0" aria-label="练习预览，放大后可滚动查看"><div class="preview-canvas"><div class="paper-wrap" id="paperWrap"><svg id="paper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" role="img" aria-label="A4练习预览"></svg></div></div></div><div class="preview-zoom" role="group" aria-label="预览缩放"><button id="zoomOut" aria-label="缩小预览" title="缩小预览">−</button><output id="zoomLevel" aria-label="相对整页的预览比例">100%</output><button id="zoomIn" aria-label="放大预览" title="放大预览">＋</button><button id="fitPage" class="fit-page active" aria-pressed="true" title="恢复整页预览">一页显示</button></div></div><div id="status" class="status" role="status">A4竖版 · 单页</div></main></div><div id="toast" role="alert"></div><div id="detailsModal" class="modal" role="dialog" aria-modal="true" aria-label="出题细项"><div class="dialog details-dialog"><h2>出题细项</h2><p class="detail-hint">可单选或多选，只出勾选的形式；插空包含连续加减。</p><div class="detail-groups"><fieldset class="detail-group"><legend>口算形式</legend><div id="operation" class="detail-options"></div><div id="chainLayout" class="chain-layout"><span class="chain-title">连续加减排法</span><label><input type="checkbox" id="chainFill">插空行</label><label>列数<select id="chainFillColumns"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label><input type="checkbox" id="chainPlain">非插空行</label><label>列数<select id="chainPlainColumns"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><span class="chain-note">同时勾选「插空」和连续加减时生效：插空行列数=插空题在插空行占用的列数，非插空行列数=纯连续加减在非插空行占用的列数；两类都大于0时按行交替，非插空行列数为0时所有行都按插空行排，不再留空行。列数可设为0表示该行不出现。</span></div></fieldset><fieldset class="detail-group"><legend>比较形式</legend><div id="compareMode" class="detail-options"></div></fieldset><fieldset class="detail-group"><legend>几和第几</legend><div id="ordinalMode" class="detail-options"></div><p class="ordinal-hint">每题3～4个小问，必含“几”和“第几”。数量最多10个，5以内范围最多5个。</p></fieldset><fieldset class="detail-group"><legend>图题形式</legend><div id="pictureMode" class="detail-options"></div></fieldset></div><div class="divider"><label class="small" for="sheetTitle">练习标题</label><input id="sheetTitle" aria-label="练习标题" maxlength="24" value="一年级数学每日练习" style="width:100%"></div><button id="closeDetails" class="primary">完成</button></div></div><div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-label="课件说明"><div class="dialog"><h2>使用说明</h2><p>选范围、勾题型、调题量，点击“一键出题”。</p><p>“细项”：勾选口算、比较、几和第几及图题形式，可多选，也可修改标题；勾选连续加减后可设置插空行/非插空行及列数（0表示不出现）。</p><p>“几和第几”是独立题型；1题含一幅图与3～4个小问，每题都同时考“几”和“第几”。教学范围控制物体数量，最多10个；教师版显示填空及圈画答案。Word中的小题文字可以直接编辑。</p><p>数字书写可选0～10，“4个临摹”可开关。</p><p>切换“教师版”查看答案。份数可设1～60，左右翻页。</p><p>导出Word或PDF，PDF建议按100%打印。</p><p>“每份页数”可设1～20。多页练习的题量显示为每份合计，自动题量按各类占用的高度分配。设为2页、3份时，共生成6页。</p><button id="closeHelp" class="primary">知道了</button></div></div></div>
+<script id="worksheet-code">
+'use strict';
+
+const $ = _0xa26bc5 => document.getElementById(_0xa26bc5);
+const clone = _0x110487 => JSON.parse(JSON.stringify(_0x110487));
+const TYPE = [["oral", "口算", 8, 4, 10], ["compare", "比大小", 4, 2, 11], ["split", "分与合", 3, 3, 22], ["ordinal", "几和第几", 1, 1, 46], ["picture", "看图列式", 2, 2, 44], ["story", "解决问题", 1, 1, 35], ["writing", "数字书写", 2, 1, 21]];
+const SCOPES = [{
+  id: "five",
+  name: "5以内加减法",
+  limit: 5,
+  phase: 1,
+  zero: false
+}, {
+  id: "zero",
+  name: "5以内综合（含0）",
+  limit: 5,
+  phase: 2,
+  zero: true
+}, {
+  id: "six",
+  name: "6和7的加减法",
+  limit: 7,
+  lower: 6,
+  phase: 3,
+  zero: true
+}, {
+  id: "eight",
+  name: "8和9的加减法",
+  limit: 9,
+  lower: 8,
+  phase: 3,
+  zero: true
+}, {
+  id: "ten",
+  name: "10的加减法",
+  limit: 10,
+  lower: 10,
+  phase: 3,
+  zero: true
+}, {
+  id: "within10",
+  name: "10以内综合",
+  limit: 10,
+  phase: 4,
+  zero: true
+}, {
+  id: "teen",
+  name: "11～20简单加减法",
+  limit: 20,
+  phase: 5,
+  zero: true
+}, {
+  id: "carry9",
+  name: "9加几（进位）",
+  limit: 20,
+  phase: 6,
+  first: [9],
+  zero: true
+}, {
+  id: "carry876",
+  name: "8、7、6加几（进位）",
+  limit: 20,
+  phase: 6,
+  first: [8, 7, 6],
+  zero: true
+}, {
+  id: "carry5432",
+  name: "5、4、3、2加几（进位）",
+  limit: 20,
+  phase: 6,
+  first: [5, 4, 3, 2],
+  zero: true
+}, {
+  id: "carry",
+  name: "20以内进位加法",
+  limit: 20,
+  phase: 6,
+  first: [2, 3, 4, 5, 6, 7, 8, 9],
+  zero: true
+}, {
+  id: "all",
+  name: "上册综合复习",
+  limit: 20,
+  phase: 7,
+  zero: true
+}];
+const scope = _0x364049 => SCOPES.find(_0x5647cf => _0x5647cf.id === _0x364049) || SCOPES[5];
+const DETAIL_OPTIONS = {
+  ordinal: [["line", "排队混合"], ["plates", "果盘混合"], ["hidden", "遮挡推理"]],
+  oral: [["add", "加法"], ["subtract", "减法"], ["fill", "插空"], ["chainAdd", "连加"], ["chainSub", "连减"], ["chainMix", "加减混合"]],
+  compare: [["numbers", "数与数"], ["numberExpr", "数与算式"], ["expressions", "算式与算式"]],
+  picture: [["add", "合并求总数"], ["slash", "斜线划去"], ["frame", "虚线框去掉"], ["part", "求另一部分"], ["triple", "连加（三部分）"], ["chainSub", "连减（划去＋框走）"]]
+};
+function selectedForms(_0x2bb0b7, _0xdc3c4d) {
+  const _0x209d74 = _0x2bb0b7 === "mix" ? _0xdc3c4d === "oral" ? ["add", "subtract"] : DETAIL_OPTIONS[_0xdc3c4d].map(_0x5993fa => _0x5993fa[0]) : _0x2bb0b7 === "subtract" && _0xdc3c4d === "picture" ? ["slash", "frame"] : [_0x2bb0b7];
+  return Array.from(new Set((Array.isArray(_0x2bb0b7) ? _0x2bb0b7 : _0x209d74).filter(_0x271b05 => DETAIL_OPTIONS[_0xdc3c4d].some(_0x381b9e => _0x381b9e[0] === _0x271b05))));
+}
+function allowedForms(_0x2b9950, _0x5a02c0) {
+  return DETAIL_OPTIONS[_0x5a02c0].map(_0x29443b => _0x29443b[0]);
+}
+function activeForms(_0xe6627, _0x1c6711, _0x3e469d) {
+  const _0x32e1ef = allowedForms(_0xe6627, _0x3e469d);
+  return selectedForms(_0x1c6711, _0x3e469d).filter(_0x53c13e => _0x32e1ef.includes(_0x53c13e));
+}
+const INITIAL = {
+  stage: "within10",
+  types: TYPE.reduce((_0x1c7c9e, _0x6b8ef3) => {
+    _0x1c7c9e[_0x6b8ef3[0]] = {
+      on: true,
+      count: _0x6b8ef3[2],
+      scope: "follow"
+    };
+    return _0x1c7c9e;
+  }, {}),
+  ordinalMode: DETAIL_OPTIONS.ordinal.map(_0x4fe387 => _0x4fe387[0]),
+  operation: ["add", "subtract"],
+  chainLayout: {
+    fill: true,
+    plain: false,
+    fillColumns: 1,
+    plainColumns: 1
+  },
+  compareMode: ["expressions"],
+  pictureMode: ["add", "slash", "frame", "part", "triple", "chainSub"],
+  digits: [6, 7, 8, 9, 10],
+  trace: true,
+  pinyin: true,
+  title: "一年级数学每日练习",
+  batch: 1,
+  pages: 1,
+  auto: true
+};
+let config = clone(INITIAL);
+const SETTINGS_KEY = "math-play-settings-v1";
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(config));
+  } catch (_0x2f0b8a) {}
+}
+function loadSavedSettings() {
+  try {
+    const _0x48d8a1 = localStorage.getItem(SETTINGS_KEY);
+    if (!_0x48d8a1) {
+      return;
+    }
+    const _0x1f6e2d = JSON.parse(_0x48d8a1);
+    if (!_0x1f6e2d || typeof _0x1f6e2d !== "object") {
+      return;
+    }
+    if (SCOPES.some(_0x454f6e => _0x454f6e.id === _0x1f6e2d.stage)) {
+      config.stage = _0x1f6e2d.stage;
+    }
+    if (Number.isInteger(_0x1f6e2d.batch) && _0x1f6e2d.batch >= 1 && _0x1f6e2d.batch <= 60) {
+      config.batch = _0x1f6e2d.batch;
+    }
+    if (Number.isInteger(_0x1f6e2d.pages) && _0x1f6e2d.pages >= 1 && _0x1f6e2d.pages <= 20) {
+      config.pages = _0x1f6e2d.pages;
+    }
+    if (_0x1f6e2d.types && typeof _0x1f6e2d.types === "object") {
+      for (const _0x3db56d of TYPE) {
+        const _0x31a1f8 = _0x1f6e2d.types[_0x3db56d[0]];
+        if (!_0x31a1f8 || typeof _0x31a1f8 !== "object") {
+          continue;
+        }
+        config.types[_0x3db56d[0]].on = Boolean(_0x31a1f8.on);
+        if (Number.isInteger(_0x31a1f8.count) && _0x31a1f8.count >= 1) {
+          config.types[_0x3db56d[0]].count = Math.min(_0x31a1f8.count, config.pages * 100);
+        }
+        if (_0x31a1f8.scope === "follow" || SCOPES.some(_0x32e6ff => _0x32e6ff.id === _0x31a1f8.scope)) {
+          config.types[_0x3db56d[0]].scope = _0x31a1f8.scope;
+        }
+      }
+    }
+    for (const [_0x3f3e1f, _0x3e245b] of [["operation", "oral"], ["compareMode", "compare"], ["ordinalMode", "ordinal"], ["pictureMode", "picture"]]) {
+      const _0x2d4720 = _0x1f6e2d[_0x3f3e1f];
+      if (Array.isArray(_0x2d4720)) {
+        const _0x3a2ed4 = _0x2d4720.filter(_0x2a1e28 => DETAIL_OPTIONS[_0x3e245b].some(_0x4a1e57 => _0x4a1e57[0] === _0x2a1e28));
+        if (_0x3a2ed4.length) {
+          config[_0x3f3e1f] = Array.from(new Set(_0x3a2ed4));
+        }
+      }
+    }
+    if (_0x1f6e2d.chainLayout && typeof _0x1f6e2d.chainLayout === "object") {
+      const _0x5a7b1c = _0x1f6e2d.chainLayout;
+      if (typeof _0x5a7b1c.fill === "boolean") {
+        config.chainLayout.fill = _0x5a7b1c.fill;
+      }
+      if (typeof _0x5a7b1c.plain === "boolean") {
+        config.chainLayout.plain = _0x5a7b1c.plain;
+      }
+      for (const _0x4f0a3a of ["fillColumns", "plainColumns"]) {
+        if (Number.isInteger(_0x5a7b1c[_0x4f0a3a]) && _0x5a7b1c[_0x4f0a3a] >= 0 && _0x5a7b1c[_0x4f0a3a] <= 4) {
+          config.chainLayout[_0x4f0a3a] = _0x5a7b1c[_0x4f0a3a];
+        }
+      }
+    }
+    if (Array.isArray(_0x1f6e2d.digits)) {
+      const _0x4d7d90 = _0x1f6e2d.digits.filter(_0x4e60d1 => Number.isInteger(_0x4e60d1) && _0x4e60d1 >= 0 && _0x4e60d1 <= 10);
+      if (_0x4d7d90.length) {
+        config.digits = Array.from(new Set(_0x4d7d90));
+      }
+    }
+    if (typeof _0x1f6e2d.trace === "boolean") {
+      config.trace = _0x1f6e2d.trace;
+    }
+    if (typeof _0x1f6e2d.pinyin === "boolean") {
+      config.pinyin = _0x1f6e2d.pinyin;
+    }
+    if (typeof _0x1f6e2d.auto === "boolean") {
+      config.auto = _0x1f6e2d.auto;
+    }
+    if (typeof _0x1f6e2d.title === "string" && _0x1f6e2d.title.trim()) {
+      config.title = _0x1f6e2d.title.trim();
+    }
+  } catch (_0x418d69) {}
+}
+let sheets = [];
+let index = 0;
+let teacher = false;
+let busy = false;
+let dirty = false;
+let previewZoom = 1;
+let toastTimer;
+function toast(_0xe1aa6e, _0x48bde1 = false) {
+  $("toast").textContent = _0xe1aa6e;
+  $("toast").classList.toggle("error", _0x48bde1);
+  $("toast").style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").style.display = "none", 4600);
+}
+function xml(_0x198965) {
+  return String(_0x198965).replace(/[&<>"']/g, _0x35a8e7 => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&apos;"
+  })[_0x35a8e7]);
+}
+function rng(_0x25a00a) {
+  let _0x2174f7 = _0x25a00a >>> 0;
+  return () => {
+    _0x2174f7 += 1831565813;
+    let _0x3093da = _0x2174f7;
+    _0x3093da = Math.imul(_0x3093da ^ _0x3093da >>> 15, _0x3093da | 1);
+    _0x3093da ^= _0x3093da + Math.imul(_0x3093da ^ _0x3093da >>> 7, _0x3093da | 61);
+    return ((_0x3093da ^ _0x3093da >>> 14) >>> 0) / 4294967296;
+  };
+}
+function randomSeed() {
+  if (window.crypto && crypto.getRandomValues) {
+    const _0x57bc7e = new Uint32Array(1);
+    crypto.getRandomValues(_0x57bc7e);
+    return _0x57bc7e[0];
+  }
+  return Math.random() * 4294967295 >>> 0;
+}
+function pick(_0x2e5fc4, _0x395c2e) {
+  return _0x2e5fc4[Math.floor(_0x395c2e() * _0x2e5fc4.length)];
+}
+function integer(_0xb70ecc, _0x5915fd, _0x22e79e) {
+  return _0xb70ecc + Math.floor(_0x22e79e() * (_0x5915fd - _0xb70ecc + 1));
+}
+function shuffle(_0x4ae8f7, _0x57dc49) {
+  _0x4ae8f7 = _0x4ae8f7.slice();
+  for (let _0x49cf85 = _0x4ae8f7.length - 1; _0x49cf85 > 0; _0x49cf85--) {
+    const _0x315a6b = integer(0, _0x49cf85, _0x57dc49);
+    [_0x4ae8f7[_0x49cf85], _0x4ae8f7[_0x315a6b]] = [_0x4ae8f7[_0x315a6b], _0x4ae8f7[_0x49cf85]];
+  }
+  return _0x4ae8f7;
+}
+function pairs(_0x2fc181) {
+  let _0x2688eb = [];
+  if (_0x2fc181.id === "all") {
+    const _0x554631 = new Set();
+    for (const _0x532f5c of ["within10", "teen", "carry"]) {
+      for (const _0x697646 of pairs(scope(_0x532f5c))) {
+        const _0x3f3c63 = _0x697646.expr;
+        if (!_0x554631.has(_0x3f3c63)) {
+          _0x554631.add(_0x3f3c63);
+          _0x2688eb.push(_0x697646);
+        }
+      }
+    }
+    return _0x2688eb;
+  }
+  const _0x5cb045 = _0x2fc181.zero ? 0 : 1;
+  if (_0x2fc181.first) {
+    for (const _0x1ccd8a of _0x2fc181.first) {
+      for (let _0x5c5c43 = 1; _0x5c5c43 <= 9; _0x5c5c43++) {
+        if (_0x1ccd8a + _0x5c5c43 > 10) {
+          _0x2688eb.push({
+            a: _0x1ccd8a,
+            b: _0x5c5c43,
+            op: "＋",
+            answer: _0x1ccd8a + _0x5c5c43,
+            expr: _0x1ccd8a + "＋" + _0x5c5c43,
+            values: [_0x1ccd8a, _0x1ccd8a + _0x5c5c43]
+          });
+        }
+      }
+    }
+    for (let _0x5d9c1a = 0; _0x5d9c1a <= _0x2fc181.limit; _0x5d9c1a++) {
+      for (let _0x2a4e6b = 0; _0x2a4e6b <= Math.min(9, _0x2fc181.limit); _0x2a4e6b++) {
+        if (_0x5d9c1a >= _0x2a4e6b) {
+          _0x2688eb.push({
+            a: _0x5d9c1a,
+            b: _0x2a4e6b,
+            op: "－",
+            answer: _0x5d9c1a - _0x2a4e6b,
+            expr: _0x5d9c1a + "－" + _0x2a4e6b,
+            values: [_0x5d9c1a, _0x5d9c1a - _0x2a4e6b]
+          });
+        }
+      }
+    }
+    return _0x2688eb;
+  }
+  if (_0x2fc181.id === "teen") {
+    for (let _0x33b4fa = 10; _0x33b4fa <= 19; _0x33b4fa++) {
+      for (let _0x4efc39 = 0; _0x4efc39 <= 9; _0x4efc39++) {
+        if (_0x33b4fa + _0x4efc39 <= 19) {
+          for (const _0x35f824 of [false, true]) {
+            _0x2688eb.push({
+              a: _0x35f824 ? _0x4efc39 : _0x33b4fa,
+              b: _0x35f824 ? _0x33b4fa : _0x4efc39,
+              op: "＋",
+              answer: _0x33b4fa + _0x4efc39,
+              expr: _0x35f824 ? _0x4efc39 + "＋" + _0x33b4fa : _0x33b4fa + "＋" + _0x4efc39,
+              values: [_0x33b4fa, _0x33b4fa + _0x4efc39]
+            });
+          }
+        }
+        if (_0x4efc39 <= _0x33b4fa % 10) {
+          _0x2688eb.push({
+            a: _0x33b4fa,
+            b: _0x4efc39,
+            op: "－",
+            answer: _0x33b4fa - _0x4efc39,
+            expr: _0x33b4fa + "－" + _0x4efc39,
+            values: [_0x33b4fa, _0x33b4fa - _0x4efc39]
+          });
+        }
+      }
+    }
+    for (let _0x56e75e = 1; _0x56e75e <= 10; _0x56e75e++) {
+      _0x2688eb.push({
+        a: 10 + _0x56e75e,
+        b: 10,
+        op: "－",
+        answer: _0x56e75e,
+        expr: 10 + _0x56e75e + "－10",
+        values: [10 + _0x56e75e, _0x56e75e]
+      });
+    }
+    _0x2688eb.push({
+      a: 10,
+      b: 10,
+      op: "＋",
+      answer: 20,
+      expr: "10＋10",
+      values: [10, 20]
+    });
+    return _0x2688eb;
+  }
+  for (let _0x2bdbdb = _0x5cb045; _0x2bdbdb <= _0x2fc181.limit; _0x2bdbdb++) {
+    for (let _0x3236ef = _0x5cb045; _0x3236ef <= _0x2fc181.limit; _0x3236ef++) {
+      if (_0x2bdbdb + _0x3236ef <= _0x2fc181.limit && (!_0x2fc181.lower || _0x2bdbdb + _0x3236ef >= _0x2fc181.lower)) {
+        _0x2688eb.push({
+          a: _0x2bdbdb,
+          b: _0x3236ef,
+          op: "＋",
+          answer: _0x2bdbdb + _0x3236ef,
+          expr: _0x2bdbdb + "＋" + _0x3236ef,
+          values: [_0x2bdbdb, _0x2bdbdb + _0x3236ef]
+        });
+      }
+      if (_0x2bdbdb >= _0x3236ef && (_0x2fc181.zero || _0x2bdbdb > _0x3236ef) && (!_0x2fc181.lower || _0x2bdbdb >= _0x2fc181.lower)) {
+        _0x2688eb.push({
+          a: _0x2bdbdb,
+          b: _0x3236ef,
+          op: "－",
+          answer: _0x2bdbdb - _0x3236ef,
+          expr: _0x2bdbdb + "－" + _0x3236ef,
+          values: [_0x2bdbdb, _0x2bdbdb - _0x3236ef]
+        });
+      }
+    }
+  }
+  return _0x2688eb;
+}
+function chains(_0x397360, _0x4e7e79) {
+  const _0x316ef0 = _0x397360 === "chainAdd" ? ["＋＋"] : _0x397360 === "chainSub" ? ["－－"] : ["＋－", "－＋"];
+  let _0x4b1175 = [];
+  const _0x5cdd = _0x4e7e79 ? Math.min(20, _0x4e7e79.limit) : 10;
+  const _0x2f35e4 = Math.min(9, _0x5cdd);
+  for (let _0x34b6f2 = 0; _0x34b6f2 <= _0x5cdd; _0x34b6f2++) {
+    for (let _0x4bcf9c = 1; _0x4bcf9c <= _0x2f35e4; _0x4bcf9c++) {
+      for (let _0x139d7a = 1; _0x139d7a <= _0x2f35e4; _0x139d7a++) {
+        for (const _0x1ab0a7 of _0x316ef0) {
+          const _0x546f8e = _0x1ab0a7[0] === "＋" ? _0x34b6f2 + _0x4bcf9c : _0x34b6f2 - _0x4bcf9c;
+          const _0x9969a1 = _0x1ab0a7[1] === "＋" ? _0x546f8e + _0x139d7a : _0x546f8e - _0x139d7a;
+          if (_0x546f8e >= 0 && _0x546f8e <= _0x5cdd && _0x9969a1 >= 0 && _0x9969a1 <= _0x5cdd) {
+            _0x4b1175.push({
+              a: _0x34b6f2,
+              b: _0x4bcf9c,
+              c: _0x139d7a,
+              op: _0x1ab0a7,
+              answer: _0x9969a1,
+              expr: "" + _0x34b6f2 + _0x1ab0a7[0] + _0x4bcf9c + _0x1ab0a7[1] + _0x139d7a,
+              values: [_0x34b6f2, _0x546f8e, _0x9969a1]
+            });
+          }
+        }
+      }
+    }
+  }
+  return _0x4b1175;
+}
+function reviewTopic(_0x558252) {
+  const _0x1168b3 = _0x558252.form === "fill" ? _0x558252.result : _0x558252.answer;
+  if (_0x558252.c !== undefined) {
+    if (_0x558252.form === "fill") {
+      return Math.max(_0x558252.a, _0x558252.b, _0x558252.c, _0x558252.result) > 10 ? "teen" : "basic";
+    }
+    return "basic";
+  }
+  if (_0x558252.op === "＋" && _0x558252.a < 10 && _0x558252.b < 10 && _0x1168b3 > 10) {
+    return "carry";
+  }
+  if (Math.max(_0x558252.a, _0x558252.b, _0x1168b3) > 10) {
+    return "teen";
+  } else {
+    return "basic";
+  }
+}
+function smallNumber(_0xfcb416) {
+  return [_0xfcb416.a, _0xfcb416.b, _0xfcb416.c, _0xfcb416.form === "fill" ? _0xfcb416.result : _0xfcb416.answer, _0xfcb416.left, _0xfcb416.right].some(_0x3e0594 => typeof _0x3e0594 === "number" && (_0x3e0594 === 0 || _0x3e0594 === 1));
+}
+function numberPick(_0x1bfcd1, _0x479fce, _0x58dec0) {
+  if (_0x479fce.id !== "within10" && _0x479fce.id !== "all") {
+    return pick(_0x1bfcd1, _0x58dec0);
+  }
+  const _0x918595 = _0x1bfcd1.filter(smallNumber);
+  const _0x25e8a6 = _0x1bfcd1.filter(_0x20d3d9 => !smallNumber(_0x20d3d9));
+  if (!_0x918595.length || !_0x25e8a6.length) {
+    return pick(_0x1bfcd1, _0x58dec0);
+  }
+  return pick(_0x58dec0() * (_0x25e8a6.length + _0x918595.length * 0.45) < _0x25e8a6.length ? _0x25e8a6 : _0x918595, _0x58dec0);
+}
+function reviewPick(_0x47279c, _0x282dbe, _0x5c061a) {
+  if (_0x282dbe.id !== "all") {
+    return numberPick(_0x47279c, _0x282dbe, _0x5c061a);
+  }
+  const _0x1ad146 = ["carry", "teen", "basic"].map(_0x1909c9 => ({
+    topic: _0x1909c9,
+    items: _0x47279c.filter(_0x22f2a5 => reviewTopic(_0x22f2a5) === _0x1909c9)
+  })).filter(_0x5c4095 => _0x5c4095.items.length);
+  if (_0x1ad146.length === 1) {
+    return numberPick(_0x1ad146[0].items, _0x282dbe, _0x5c061a);
+  }
+  const _0xb8755e = _0x1ad146.filter(_0x2b338c => _0x2b338c.topic !== "basic");
+  let _0x1c797b = 0;
+  for (const _0x22b45b of _0x1ad146) {
+    _0x22b45b.weight = _0x22b45b.topic === "basic" ? 1 : _0xb8755e.length === 1 ? 9 : _0x22b45b.topic === "carry" ? 6 : 3;
+    _0x1c797b += _0x22b45b.weight;
+  }
+  let _0x5275bb = _0x5c061a() * _0x1c797b;
+  for (const _0x2ce304 of _0x1ad146) {
+    _0x5275bb -= _0x2ce304.weight;
+    if (_0x5275bb < 0) {
+      return numberPick(_0x2ce304.items, _0x282dbe, _0x5c061a);
+    }
+  }
+  return numberPick(_0x1ad146[_0x1ad146.length - 1].items, _0x282dbe, _0x5c061a);
+}
+function reviewNumber(_0x10ee18, _0xfdde9) {
+  if (_0x10ee18.id === "all") {
+    if (_0xfdde9() < 0.9) {
+      return integer(11, 20, _0xfdde9);
+    } else {
+      return numberPick(Array.from({
+        length: 11
+      }, (_0x458a9a, _0x2f2937) => ({
+        a: _0x2f2937
+      })), _0x10ee18, _0xfdde9).a;
+    }
+  }
+  if (_0x10ee18.id === "within10") {
+    return numberPick(Array.from({
+      length: 11
+    }, (_0x2e2e43, _0xeba2a0) => ({
+      a: _0xeba2a0
+    })), _0x10ee18, _0xfdde9).a;
+  }
+  return integer(_0x10ee18.zero ? 0 : 1, _0x10ee18.limit, _0xfdde9);
+}
+function chainFillPool(_0x4f3a0a) {
+  const _0x4d5f01 = [];
+  for (const _0x3dc76e of ["chainAdd", "chainSub", "chainMix"]) {
+    for (const _0x2bdbdb of chains(_0x3dc76e, _0x4f3a0a)) {
+      const _0x3f2f33 = [_0x2bdbdb.a, _0x2bdbdb.b, _0x2bdbdb.c];
+      for (let _0x3e3ca6 = 0; _0x3e3ca6 < 3; _0x3e3ca6++) {
+        const _0x1f5c88 = _0x3f2f33.map((_0x3d5e4c, _0x4a0e0a) => _0x4a0e0a === _0x3e3ca6 ? "（\u3000）" : "" + _0x3d5e4c);
+        _0x4d5f01.push({
+          ..._0x2bdbdb,
+          form: "fill",
+          blank: _0x3e3ca6,
+          result: _0x2bdbdb.answer,
+          answer: _0x3f2f33[_0x3e3ca6],
+          expr: _0x1f5c88[0] + _0x2bdbdb.op[0] + _0x1f5c88[1] + _0x2bdbdb.op[1] + _0x1f5c88[2] + "＝" + _0x2bdbdb.answer
+        });
+      }
+    }
+  }
+  return _0x4d5f01;
+}
+function fillPool(_0x4f3a0a) {
+  const _0x24a7e8 = pairs(_0x4f3a0a).flatMap(_0x211818 => [0, 1].map(_0x3e3ca6 => ({
+    ..._0x211818,
+    form: "fill",
+    blank: _0x3e3ca6,
+    result: _0x211818.answer,
+    answer: _0x3e3ca6 === 0 ? _0x211818.a : _0x211818.b,
+    expr: "" + (_0x3e3ca6 === 0 ? "（\u3000）" : _0x211818.a) + _0x211818.op + (_0x3e3ca6 === 1 ? "（\u3000）" : _0x211818.b) + "＝" + _0x211818.answer
+  })));
+  return _0x24a7e8.concat(chainFillPool(_0x4f3a0a));
+}
+function operationPool(_0x43e5c8, _0x41041e) {
+  const _0x3ccae5 = activeForms(_0x43e5c8, _0x41041e, "oral");
+  if (!_0x3ccae5.length) {
+    throw Error("请在“细项”中至少勾选一种当前范围可用的口算形式。");
+  }
+  return _0x3ccae5.flatMap(_0x2791c7 => _0x2791c7 === "fill" ? fillPool(_0x43e5c8) : (_0x2791c7.startsWith("chain") ? chains(_0x2791c7, _0x43e5c8) : pairs(_0x43e5c8).filter(_0x3dc76e => _0x2791c7 === "add" ? _0x3dc76e.op === "＋" : _0x3dc76e.op === "－")).map(_0x40acc9 => ({
+    ..._0x40acc9,
+    form: _0x2791c7
+  })));
+}
+function freshCandidates(_0x17bbca, _0x4e7e79, _0x5d33b5) {
+  const _0x157f35 = new Map();
+  const _0x3ca9fb = new Map();
+  _0x4e7e79.forEach((_0x587e0e, _0x482e48) => {
+    const _0x2616b2 = _0x5d33b5(_0x587e0e);
+    _0x157f35.set(_0x2616b2, _0x482e48);
+    _0x3ca9fb.set(_0x2616b2, (_0x3ca9fb.get(_0x2616b2) || 0) + 1);
+  });
+  const _0x46743c = _0x17bbca.filter(_0x25111e => !_0x157f35.has(_0x5d33b5(_0x25111e)));
+  if (_0x46743c.length) {
+    return _0x46743c;
+  }
+  const _0x3b7b86 = _0x17bbca.filter(_0x5ea483 => _0x157f35.get(_0x5d33b5(_0x5ea483)) < _0x4e7e79.length - 5);
+  if (_0x3b7b86.length) {
+    const _0x16ed7a = Math.min(..._0x3b7b86.map(_0x15c382 => _0x3ca9fb.get(_0x5d33b5(_0x15c382))));
+    return _0x3b7b86.filter(_0x12b396 => _0x3ca9fb.get(_0x5d33b5(_0x12b396)) === _0x16ed7a);
+  }
+  const _0xf4cb8f = Math.min(..._0x17bbca.map(_0x26fad7 => _0x157f35.get(_0x5d33b5(_0x26fad7))));
+  return _0x17bbca.filter(_0x51696b => _0x157f35.get(_0x5d33b5(_0x51696b)) === _0xf4cb8f);
+}
+function variedPick(_0x4069f5, _0x450d07, _0x193f13, _0x3d02d0, _0x200b41) {
+  return reviewPick(freshCandidates(_0x4069f5, _0x450d07, _0x200b41), _0x193f13, _0x3d02d0);
+}
+function normalOralQuestions(_0xaa7f9e, _0x47f543, _0x5c94c9, _0x406ed0, _0x58524f = false) {
+  const _0x51afad = operationPool(_0xaa7f9e, _0x406ed0);
+  const _0x3f2700 = shuffle(activeForms(_0xaa7f9e, _0x406ed0, "oral"), _0x5c94c9);
+  const _0x5774e7 = _0x3f2700.map(_0x487615 => _0x51afad.filter(_0x32e091 => _0x32e091.form === _0x487615));
+  const _0x348bd5 = [];
+  const _0x3a442c = _0x3b79a6 => _0x3b79a6.expr;
+  if (_0x47f543 > _0x51afad.length && !_0x58524f) {
+    throw Error("口算在这个范围中只有" + _0x51afad.length + "道不同题，请减少题量。");
+  }
+  for (let _0xbebd50 = 0; _0xbebd50 < _0x47f543; _0xbebd50++) {
+    let _0x471a0c = (_0xbebd50 + Math.floor(_0xbebd50 / _0x3f2700.length)) % _0x3f2700.length;
+    let _0x2ab41e = _0x5774e7[_0x471a0c];
+    if (!_0x58524f) {
+      _0x2ab41e = _0x2ab41e.filter(_0x31ca1d => !_0x348bd5.some(_0x3fdc6a => _0x3a442c(_0x3fdc6a) === _0x3a442c(_0x31ca1d)));
+      if (!_0x2ab41e.length) {
+        _0x471a0c = _0x5774e7.findIndex(_0x1ee5df => _0x1ee5df.some(_0x1cb152 => !_0x348bd5.some(_0x37c19b => _0x3a442c(_0x37c19b) === _0x3a442c(_0x1cb152))));
+        _0x2ab41e = _0x5774e7[_0x471a0c].filter(_0x29ed53 => !_0x348bd5.some(_0x295cc8 => _0x3a442c(_0x295cc8) === _0x3a442c(_0x29ed53)));
+      }
+    }
+    _0x348bd5.push(clone(variedPick(_0x2ab41e, _0x348bd5, _0xaa7f9e, _0x5c94c9, _0x3a442c)));
+  }
+  return _0x348bd5;
+}
+const ORAL_LAST_COLUMN_FORMS = ["fill", "chainAdd", "chainSub", "chainMix"];
+const ORAL_COLUMN_GAP = 6;
+function oralColumnWidths(_0x4a8f11, _0x1c30d2, _0x2f7d1a = 186) {
+  const _0x5d11cf = TYPE.find(_0x5a1c7d => _0x5a1c7d[0] === "oral")[3];
+  const _0x43f8b4 = Array(_0x5d11cf).fill(1);
+  const _0x2a1e0c = Array(_0x5d11cf).fill(false);
+  _0x4a8f11.questions.forEach((_0x2c1b93, _0x1b3d2f) => {
+    const _0x4c5146 = _0x2c1b93.slot ?? _0x1b3d2f;
+    const _0x34b71a = _0x4c5146 % _0x5d11cf;
+    if (ORAL_LAST_COLUMN_FORMS.includes(_0x2c1b93.form)) {
+      _0x2a1e0c[_0x34b71a] = true;
+    }
+  });
+  _0x2a1e0c.forEach((_0x49c6f0, _0x5c0bdd) => {
+    if (_0x49c6f0) {
+      _0x43f8b4[_0x5c0bdd] = 1.45;
+    }
+  });
+  const _0x400d1c = _0x43f8b4.reduce((_0x3a5a4b, _0x15dd11) => _0x3a5a4b + _0x15dd11, 0);
+  const _0x4e1a2f = _0x2f7d1a - ORAL_COLUMN_GAP * (_0x5d11cf - 1);
+  return _0x43f8b4.map(_0x548e04 => _0x4e1a2f * _0x548e04 / _0x400d1c);
+}
+function oralSlotPlan(_0x3d3bc3, _0x23d90b, _0x292306) {
+  const _0x6a50b = activeForms(_0x3d3bc3, _0x292306.operation, "oral");
+  const _0x57b66f = TYPE.find(_0x594a74 => _0x594a74[0] === "oral")[3];
+  const _0x21a1c8 = [{
+    id: "normal",
+    forms: _0x6a50b.filter(_0xc513dd => !ORAL_LAST_COLUMN_FORMS.includes(_0xc513dd))
+  }, {
+    id: "fill",
+    forms: _0x6a50b.filter(_0x56ab26 => _0x56ab26 === "fill")
+  }, {
+    id: "chain",
+    forms: _0x6a50b.filter(_0x2fdd85 => _0x2fdd85.startsWith("chain"))
+  }].filter(_0x5db07d => _0x5db07d.forms.length);
+  if (!_0x21a1c8.length) {
+    throw Error("请在“细项”中至少勾选一种当前范围可用的口算形式。");
+  }
+  _0x21a1c8.forEach(_0x337e31 => {
+    _0x337e31.slots = [];
+    _0x337e31.count = 0;
+  });
+  const _0x11ea3d = _0x21a1c8.find(_0x5239bb => _0x5239bb.id === "normal");
+  const _0x59d93f = _0x21a1c8.find(_0x1117d3 => _0x1117d3.id === "fill");
+  const _0x18f719 = _0x21a1c8.find(_0x43198f => _0x43198f.id === "chain");
+  const _0x3c2f1e = _0x292306.chainLayout || {};
+  const _0x2e3d5b = (_0x4c9a1c, _0x1a2f7e) => {
+    const _0x2b2f6e = Number(_0x4c9a1c);
+    return Number.isInteger(_0x2b2f6e) && _0x2b2f6e >= 0 && _0x2b2f6e <= 4 ? _0x2b2f6e : _0x1a2f7e;
+  };
+  const _0x3d1a4f = _0x59d93f && _0x3c2f1e.fill !== false;
+  const _0x4c2f4b = !!_0x18f719 && _0x3c2f1e.plain === true;
+  const _0x51a35c = _0x2e3d5b(_0x3c2f1e.fillColumns, 1);
+  const _0x1d1f3c = _0x2e3d5b(_0x3c2f1e.plainColumns, 1);
+  const _0x2c0b71 = Math.ceil(_0x23d90b / _0x57b66f);
+  const _0x5506a0 = _0x3d1a4f && _0x51a35c > 0;
+  const _0x1b4c2e = _0x4c2f4b && _0x1d1f3c > 0;
+  const _0x5d4b6b = _0x11ea3d ? Math.min(2, Math.max(0, _0x57b66f - _0x51a35c)) : 0;
+  for (let _0x1c8408 = 0; _0x1c8408 < _0x2c0b71; _0x1c8408++) {
+    const _0x5d2f3c = Math.min(_0x57b66f, _0x23d90b - _0x1c8408 * _0x57b66f);
+    const _0x33ba79 = Array.from({
+      length: _0x5d2f3c
+    }, (_0x2a61a3, _0x1c0f9f) => _0x1c0f9f);
+    const _0x2c1a8a = new Set();
+    const _0x5b1e2c = _0x5506a0 && (!_0x1b4c2e || _0x1c8408 % 2 === 0);
+    const _0x3e7e02 = (_0x3f1c09, _0x1f8f4c) => {
+      if (_0x1f8f4c < 0 || _0x1f8f4c >= _0x5d2f3c || _0x2c1a8a.has(_0x1f8f4c)) {
+        return;
+      }
+      _0x2c1a8a.add(_0x1f8f4c);
+      _0x3f1c09.slots.push(_0x1c8408 * _0x57b66f + _0x1f8f4c);
+      _0x3f1c09.count++;
+    };
+    if (_0x5506a0 && _0x5b1e2c) {
+      const _0x2af4f8 = Math.min(_0x5d4b6b, _0x5d2f3c);
+      for (let _0x4e1c33 = 0; _0x4e1c33 < Math.min(_0x51a35c, _0x5d2f3c - _0x2af4f8); _0x4e1c33++) {
+        _0x3e7e02(_0x59d93f, _0x2af4f8 + _0x4e1c33);
+      }
+    }
+    if (_0x1b4c2e && !_0x5b1e2c) {
+      const _0x3a0a1e = Math.max(0, _0x5d2f3c - Math.min(_0x1d1f3c, _0x5d2f3c));
+      for (let _0x1f7b51 = _0x3a0a1e; _0x1f7b51 < _0x5d2f3c; _0x1f7b51++) {
+        _0x3e7e02(_0x18f719, _0x1f7b51);
+      }
+    }
+    if (_0x11ea3d) {
+      _0x33ba79.forEach(_0x2c9e8a => {
+        if (!_0x2c1a8a.has(_0x2c9e8a)) {
+          _0x3e7e02(_0x11ea3d, _0x2c9e8a);
+        }
+      });
+    } else if (_0x59d93f && _0x5506a0) {
+      _0x33ba79.forEach(_0x2b7e5c => {
+        if (!_0x2c1a8a.has(_0x2b7e5c)) {
+          _0x3e7e02(_0x59d93f, _0x2b7e5c);
+        }
+      });
+    } else if (_0x18f719 && _0x1b4c2e) {
+      _0x33ba79.forEach(_0x1e0b2d => {
+        if (!_0x2c1a8a.has(_0x1e0b2d)) {
+          _0x3e7e02(_0x18f719, _0x1e0b2d);
+        }
+      });
+    }
+  }
+  const _0x34d6b8 = _0x21a1c8.filter(_0x1d6d5b => _0x1d6d5b.slots.length);
+  if (!_0x34d6b8.length) {
+    throw Error("当前列数设置没有生成任何口算题，请至少保留一种题型的列。");
+  }
+  return _0x34d6b8;
+}
+function oralCapacity(_0x19df33, _0x48564f) {
+  const _0x17d580 = TYPE.find(_0xa85557 => _0xa85557[0] === "oral")[3];
+  const _0x3b1d9b = oralSlotPlan(_0x19df33, _0x17d580, _0x48564f);
+  return _0x17d580 * Math.min(..._0x3b1d9b.map(_0x5b8354 => Math.floor(operationPool(_0x19df33, _0x5b8354.forms).length / _0x5b8354.slots.length)));
+}
+function oralQuestions(_0x1f0bb7, _0x514594, _0x4f426b, _0xcac131, _0x30b061 = false) {
+  const _0xd77725 = oralSlotPlan(_0x1f0bb7, _0x514594, _0xcac131);
+  const _0x169ade = oralCapacity(_0x1f0bb7, _0xcac131);
+  if (_0x514594 > _0x169ade && !_0x30b061) {
+    throw Error("当前范围按分列排法，最多可出" + _0x169ade + "道口算，请减少题量。");
+  }
+  const _0x4341ca = [];
+  for (const _0x1580a3 of _0xd77725) {
+    const _0x8bd7ef = normalOralQuestions(_0x1f0bb7, _0x1580a3.slots.length, _0x4f426b, _0x1580a3.forms, _0x30b061);
+    _0x8bd7ef.forEach((_0x97f097, _0x3a0502) => _0x4341ca.push({
+      ..._0x97f097,
+      slot: _0x1580a3.slots[_0x3a0502]
+    }));
+  }
+  return _0x4341ca.sort((_0x4c1f08, _0x38e98e) => _0x4c1f08.slot - _0x38e98e.slot);
+}
+function makeUnique(_0x543607, _0x43f221, _0x33f060, _0x3dec8b) {
+  if (_0x43f221 > _0x543607.length) {
+    throw Error(_0x3dec8b + "在这个范围中只有" + _0x543607.length + "道不同题，请减少题量。");
+  }
+  return shuffle(_0x543607, _0x33f060).slice(0, _0x43f221).map(clone);
+}
+function getScope(_0x3f0755, _0x4437aa) {
+  return scope(_0x3f0755.types[_0x4437aa].scope === "follow" ? _0x3f0755.stage : _0x3f0755.types[_0x4437aa].scope);
+}
+const ITEMS = [{
+  id: "apple",
+  name: "苹果",
+  unit: "个",
+  path: "<path d=\"M48 28C28 8 4 26 12 55C19 85 40 93 50 85C65 96 87 72 89 46C91 22 70 14 51 28Z\"/><path d=\"M49 28Q42 12 51 4M53 16Q72 0 82 8Q70 25 53 16\"/>"
+}, {
+  id: "pear",
+  name: "梨",
+  unit: "个",
+  path: "<path d=\"M45 22C26 21 41 37 21 56C2 77 22 94 49 94C80 96 98 80 80 58C61 38 69 24 53 22Z\"/><path d=\"M51 25Q51 9 63 3M58 14Q78 5 81 15Q70 26 58 14\"/>"
+}, {
+  id: "rabbit",
+  name: "小兔",
+  unit: "只",
+  path: "<path d=\"M34 42C9 13 16 0 26 8L45 35C44 2 55 1 61 8L60 42C83 43 86 66 73 77C87 91 54 98 31 90C8 94 7 81 17 68C10 51 17 43 34 42Z\"/><circle cx=\"31\" cy=\"58\" r=\"2.5\" fill=\"#111\"/><path d=\"M19 66L24 69L18 72M70 86L86 90M34 84Q43 77 45 87\"/>"
+}, {
+  id: "fish",
+  name: "小鱼",
+  unit: "条",
+  path: "<path d=\"M29 32C58 11 83 34 93 49C77 68 57 85 29 67L8 88L8 12Z\"/><circle cx=\"74\" cy=\"45\" r=\"3\" fill=\"#111\"/><path d=\"M58 29Q44 49 59 73M29 33L29 66M43 24L41 12L60 21M44 80L43 91L61 81\"/>"
+}, {
+  id: "bird",
+  name: "小鸟",
+  unit: "只",
+  path: "<path d=\"M67 31C54 4 94 6 87 33L99 40L85 45C87 86 39 92 22 65L3 66L20 50C14 30 37 23 53 33Z\"/><circle cx=\"77\" cy=\"25\" r=\"2.5\" fill=\"#111\"/><path d=\"M43 45Q28 48 40 65Q60 73 64 53M45 83L40 96M59 84L63 97\"/>"
+}, {
+  id: "flower",
+  name: "花",
+  unit: "朵",
+  path: "<path d=\"M50 25C32 0 13 22 29 41C0 42 12 72 35 64C28 88 58 96 64 72C83 94 103 65 81 52C107 36 81 9 65 29C67 2 40 0 50 25Z\"/><circle cx=\"54\" cy=\"48\" r=\"12\"/><path d=\"M54 83L54 99M52 92Q25 78 25 92Q30 101 52 98\"/>"
+}, {
+  id: "pencil",
+  name: "铅笔",
+  unit: "支",
+  path: "<path d=\"M29 8L65 8L65 71L47 95L29 71Z\"/><path d=\"M29 23L65 23M29 70L65 70M39 24L39 70M55 24L55 70M42 87L52 87\"/>"
+}, {
+  id: "book",
+  name: "图书",
+  unit: "本",
+  path: "<path d=\"M15 9L85 9L85 85L15 94Z\"/><path d=\"M15 9L15 83L85 83M25 10L25 82M15 84Q6 85 15 94M37 28L70 28M37 40L70 40M37 52L60 52\"/>"
+}, {
+  id: "ball",
+  name: "皮球",
+  unit: "个",
+  path: "<circle cx=\"50\" cy=\"50\" r=\"42\"/><path d=\"M19 22Q68 32 75 80M7 57Q37 23 76 16M35 9Q22 48 57 91M9 51Q53 74 89 50\"/>"
+}, {
+  id: "car",
+  name: "小汽车",
+  unit: "辆",
+  path: "<path d=\"M11 50L25 49L36 22L70 22L86 49L96 53L96 78L5 78L5 57Z\"/><path d=\"M39 29L31 48L77 48L65 29ZM53 30L53 47\"/><circle cx=\"25\" cy=\"79\" r=\"11\" fill=\"white\"/><circle cx=\"77\" cy=\"79\" r=\"11\" fill=\"white\"/>"
+}, {
+  id: "star",
+  name: "星星贴纸",
+  unit: "张",
+  path: "<path d=\"M50 5L64 34L95 39L73 62L78 94L50 79L21 94L27 62L5 39L36 34Z\"/>"
+}, {
+  id: "cup",
+  name: "杯子",
+  unit: "个",
+  path: "<path d=\"M14 18L73 18L67 86L21 86ZM73 30C99 20 104 69 69 69\"/><path d=\"M22 26L24 55M24 89L65 89\"/>"
+}, {
+  id: "balloon",
+  name: "气球",
+  unit: "个",
+  path: "<ellipse cx=\"50\" cy=\"38\" rx=\"30\" ry=\"34\"/><path d=\"M50 73L42 83L57 83ZM49 83Q62 96 44 100M27 32Q26 17 40 12\"/>"
+}, {
+  id: "duck",
+  name: "小鸭",
+  unit: "只",
+  path: "<path d=\"M65 36C43 8 78 1 86 18L99 29L85 35C87 51 99 63 84 78C61 98 24 91 13 68L4 50L26 58C38 35 50 41 65 36Z\"/><circle cx=\"76\" cy=\"23\" r=\"2\" fill=\"#111\"/><path d=\"M40 55Q60 45 65 67Q45 78 40 55\"/>"
+}, {
+  id: "butterfly",
+  name: "蝴蝶",
+  unit: "只",
+  path: "<path d=\"M47 40C-1-5 1 68 29 58C-3 90 47 101 48 65M54 40C105-5 101 68 73 58C104 91 56 102 54 65M49 31L49 80M54 31L54 80M49 31L37 15M54 31L67 15\"/>"
+}, {
+  id: "leaf",
+  name: "树叶",
+  unit: "片",
+  path: "<path d=\"M12 88C-1 20 45 2 91 9C90 62 66 100 12 88Z\"/><path d=\"M10 92L82 18M28 73L24 47M28 73L57 77M46 54L43 30M46 54L74 54\"/>"
+}, {
+  id: "orange",
+  name: "橘子",
+  unit: "个",
+  path: "<path d=\"M12 53C10 8 83 4 88 49C97 100 7 99 12 53Z\"/><path d=\"M48 15L53 5M53 12Q70 1 81 10Q69 25 53 12\"/><circle cx=\"29\" cy=\"51\" r=\"1.2\"/><circle cx=\"40\" cy=\"72\" r=\"1.2\"/><circle cx=\"67\" cy=\"58\" r=\"1.2\"/>"
+}, {
+  id: "hat",
+  name: "帽子",
+  unit: "顶",
+  path: "<path d=\"M25 64L31 23Q50 8 71 23L77 65M25 64Q-1 66 6 81Q53 97 96 78Q106 65 77 65M28 54Q50 63 74 54\"/>"
+}];
+const STORY_TEMPLATES = [{
+  op: "＋",
+  unit: "个",
+  item: "apple",
+  parts: ["盘子里有", "{a}", "个苹果，又放入", "{b}", "个，一共有多少个？"],
+  py: [["pán", "zi", "lǐ", "yǒu"], [], ["gè", "píng", "guǒ", "", "yòu", "fàng", "rù"], [], ["gè", "", "yī", "gòng", "yǒu", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "－",
+  unit: "个",
+  item: "apple",
+  parts: ["桌上有", "{a}", "个苹果，吃了", "{b}", "个，还剩多少个？"],
+  py: [["zhuō", "shàng", "yǒu"], [], ["gè", "píng", "guǒ", "", "chī", "le"], [], ["gè", "", "hái", "shèng", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "＋",
+  unit: "只",
+  item: "rabbit",
+  parts: ["草地上有", "{a}", "只小兔，又来了", "{b}", "只，现在有多少只？"],
+  py: [["cǎo", "dì", "shàng", "yǒu"], [], ["zhǐ", "xiǎo", "tù", "", "yòu", "lái", "le"], [], ["zhǐ", "", "xiàn", "zài", "yǒu", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "－",
+  unit: "只",
+  item: "rabbit",
+  parts: ["草地上有", "{a}", "只小兔，跑走了", "{b}", "只，还剩多少只？"],
+  py: [["cǎo", "dì", "shàng", "yǒu"], [], ["zhǐ", "xiǎo", "tù", "", "pǎo", "zǒu", "le"], [], ["zhǐ", "", "hái", "shèng", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "＋",
+  unit: "本",
+  item: "book",
+  parts: ["书架上有", "{a}", "本图书，又放上", "{b}", "本，一共有多少本？"],
+  py: [["shū", "jià", "shàng", "yǒu"], [], ["běn", "tú", "shū", "", "yòu", "fàng", "shàng"], [], ["běn", "", "yī", "gòng", "yǒu", "duō", "shǎo", "běn", ""]]
+}, {
+  op: "－",
+  unit: "本",
+  item: "book",
+  parts: ["书架上有", "{a}", "本图书，借走了", "{b}", "本，还剩多少本？"],
+  py: [["shū", "jià", "shàng", "yǒu"], [], ["běn", "tú", "shū", "", "jiè", "zǒu", "le"], [], ["běn", "", "hái", "shèng", "duō", "shǎo", "běn", ""]]
+}, {
+  op: "＋",
+  unit: "支",
+  item: "pencil",
+  parts: ["小明有", "{a}", "支铅笔，小红有", "{b}", "支，两人一共有多少支？"],
+  py: [["xiǎo", "míng", "yǒu"], [], ["zhī", "qiān", "bǐ", "", "xiǎo", "hóng", "yǒu"], [], ["zhī", "", "liǎng", "rén", "yī", "gòng", "yǒu", "duō", "shǎo", "zhī", ""]]
+}, {
+  op: "－",
+  unit: "支",
+  item: "pencil",
+  parts: ["小明有", "{a}", "支铅笔，送给小红", "{b}", "支，还剩多少支？"],
+  py: [["xiǎo", "míng", "yǒu"], [], ["zhī", "qiān", "bǐ", "", "sòng", "gěi", "xiǎo", "hóng"], [], ["zhī", "", "hái", "shèng", "duō", "shǎo", "zhī", ""]]
+}, {
+  op: "＋",
+  unit: "条",
+  item: "fish",
+  parts: ["鱼缸里有", "{a}", "条小鱼，又放入", "{b}", "条，一共有多少条？"],
+  py: [["yú", "gāng", "lǐ", "yǒu"], [], ["tiáo", "xiǎo", "yú", "", "yòu", "fàng", "rù"], [], ["tiáo", "", "yī", "gòng", "yǒu", "duō", "shǎo", "tiáo", ""]]
+}, {
+  op: "－",
+  unit: "条",
+  item: "fish",
+  parts: ["鱼缸里有", "{a}", "条小鱼，捞出了", "{b}", "条，还剩多少条？"],
+  py: [["yú", "gāng", "lǐ", "yǒu"], [], ["tiáo", "xiǎo", "yú", "", "lāo", "chū", "le"], [], ["tiáo", "", "hái", "shèng", "duō", "shǎo", "tiáo", ""]]
+}, {
+  op: "＋",
+  unit: "人",
+  item: "car",
+  parts: ["车上有", "{a}", "人，又上车", "{b}", "人，现在车上有多少人？"],
+  py: [["chē", "shàng", "yǒu"], [], ["rén", "", "yòu", "shàng", "chē"], [], ["rén", "", "xiàn", "zài", "chē", "shàng", "yǒu", "duō", "shǎo", "rén", ""]]
+}, {
+  op: "－",
+  unit: "人",
+  item: "car",
+  parts: ["车上有", "{a}", "人，下车", "{b}", "人，现在车上有多少人？"],
+  py: [["chē", "shàng", "yǒu"], [], ["rén", "", "xià", "chē"], [], ["rén", "", "xiàn", "zài", "chē", "shàng", "yǒu", "duō", "shǎo", "rén", ""]]
+}, {
+  op: "＋",
+  unit: "朵",
+  item: "flower",
+  parts: ["小红做了", "{a}", "朵花，小明做了", "{b}", "朵，两人共做了多少朵？"],
+  py: [["xiǎo", "hóng", "zuò", "le"], [], ["duǒ", "huā", "", "xiǎo", "míng", "zuò", "le"], [], ["duǒ", "", "liǎng", "rén", "gòng", "zuò", "le", "duō", "shǎo", "duǒ", ""]]
+}, {
+  op: "－",
+  unit: "朵",
+  item: "flower",
+  parts: ["花瓶里有", "{a}", "朵花，拿出了", "{b}", "朵，还剩多少朵？"],
+  py: [["huā", "píng", "lǐ", "yǒu"], [], ["duǒ", "huā", "", "ná", "chū", "le"], [], ["duǒ", "", "hái", "shèng", "duō", "shǎo", "duǒ", ""]]
+}, {
+  op: "＋",
+  unit: "个",
+  item: "ball",
+  parts: ["盒子里有", "{a}", "个皮球，又放入", "{b}", "个，一共有多少个？"],
+  py: [["hé", "zi", "lǐ", "yǒu"], [], ["gè", "pí", "qiú", "", "yòu", "fàng", "rù"], [], ["gè", "", "yī", "gòng", "yǒu", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "－",
+  unit: "个",
+  item: "ball",
+  parts: ["盒子里有", "{a}", "个皮球，拿走了", "{b}", "个，还剩多少个？"],
+  py: [["hé", "zi", "lǐ", "yǒu"], [], ["gè", "pí", "qiú", "", "ná", "zǒu", "le"], [], ["gè", "", "hái", "shèng", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "＋",
+  unit: "张",
+  item: "star",
+  parts: ["小红有", "{a}", "张贴纸，又得到", "{b}", "张，一共有多少张？"],
+  py: [["xiǎo", "hóng", "yǒu"], [], ["zhāng", "tiē", "zhǐ", "", "yòu", "dé", "dào"], [], ["zhāng", "", "yī", "gòng", "yǒu", "duō", "shǎo", "zhāng", ""]]
+}, {
+  op: "－",
+  unit: "张",
+  item: "star",
+  parts: ["小红有", "{a}", "张贴纸，用了", "{b}", "张，还剩多少张？"],
+  py: [["xiǎo", "hóng", "yǒu"], [], ["zhāng", "tiē", "zhǐ", "", "yòng", "le"], [], ["zhāng", "", "hái", "shèng", "duō", "shǎo", "zhāng", ""]]
+}, {
+  op: "＋",
+  unit: "只",
+  item: "bird",
+  parts: ["树上有", "{a}", "只小鸟，又飞来了", "{b}", "只，现在有多少只？"],
+  py: [["shù", "shàng", "yǒu"], [], ["zhǐ", "xiǎo", "niǎo", "", "yòu", "fēi", "lái", "le"], [], ["zhǐ", "", "xiàn", "zài", "yǒu", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "－",
+  unit: "只",
+  item: "bird",
+  parts: ["树上有", "{a}", "只小鸟，飞走了", "{b}", "只，还剩多少只？"],
+  py: [["shù", "shàng", "yǒu"], [], ["zhǐ", "xiǎo", "niǎo", "", "fēi", "zǒu", "le"], [], ["zhǐ", "", "hái", "shèng", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "＋",
+  unit: "个",
+  item: "balloon",
+  parts: ["小明吹了", "{a}", "个气球，小红吹了", "{b}", "个，两人共吹了多少个？"],
+  py: [["xiǎo", "míng", "chuī", "le"], [], ["gè", "qì", "qiú", "", "xiǎo", "hóng", "chuī", "le"], [], ["gè", "", "liǎng", "rén", "gòng", "chuī", "le", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "－",
+  unit: "个",
+  item: "balloon",
+  parts: ["小明有", "{a}", "个气球，送出了", "{b}", "个，还剩多少个？"],
+  py: [["xiǎo", "míng", "yǒu"], [], ["gè", "qì", "qiú", "", "sòng", "chū", "le"], [], ["gè", "", "hái", "shèng", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "＋",
+  unit: "个",
+  item: "cup",
+  parts: ["桌上有", "{a}", "个杯子，又放上", "{b}", "个，一共有多少个？"],
+  py: [["zhuō", "shàng", "yǒu"], [], ["gè", "bēi", "zi", "", "yòu", "fàng", "shàng"], [], ["gè", "", "yī", "gòng", "yǒu", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "－",
+  unit: "个",
+  item: "cup",
+  parts: ["桌上有", "{a}", "个杯子，拿走了", "{b}", "个，还剩多少个？"],
+  py: [["zhuō", "shàng", "yǒu"], [], ["gè", "bēi", "zi", "", "ná", "zǒu", "le"], [], ["gè", "", "hái", "shèng", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "＋",
+  unit: "辆",
+  item: "car",
+  parts: ["停车场有", "{a}", "辆车，又开来", "{b}", "辆，现在有多少辆？"],
+  py: [["tíng", "chē", "chǎng", "yǒu"], [], ["liàng", "chē", "", "yòu", "kāi", "lái"], [], ["liàng", "", "xiàn", "zài", "yǒu", "duō", "shǎo", "liàng", ""]]
+}, {
+  op: "－",
+  unit: "辆",
+  item: "car",
+  parts: ["停车场有", "{a}", "辆车，开走了", "{b}", "辆，还剩多少辆？"],
+  py: [["tíng", "chē", "chǎng", "yǒu"], [], ["liàng", "chē", "", "kāi", "zǒu", "le"], [], ["liàng", "", "hái", "shèng", "duō", "shǎo", "liàng", ""]]
+}, {
+  op: "＋",
+  unit: "只",
+  item: "duck",
+  parts: ["池塘里有", "{a}", "只小鸭，又来了", "{b}", "只，一共有多少只？"],
+  py: [["chí", "táng", "lǐ", "yǒu"], [], ["zhǐ", "xiǎo", "yā", "", "yòu", "lái", "le"], [], ["zhǐ", "", "yī", "gòng", "yǒu", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "－",
+  unit: "只",
+  item: "duck",
+  parts: ["池塘里有", "{a}", "只小鸭，游走了", "{b}", "只，还剩多少只？"],
+  py: [["chí", "táng", "lǐ", "yǒu"], [], ["zhǐ", "xiǎo", "yā", "", "yóu", "zǒu", "le"], [], ["zhǐ", "", "hái", "shèng", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "＋",
+  unit: "片",
+  item: "leaf",
+  parts: ["小红捡了", "{a}", "片树叶，小明捡了", "{b}", "片，两人共捡了多少片？"],
+  py: [["xiǎo", "hóng", "jiǎn", "le"], [], ["piàn", "shù", "yè", "", "xiǎo", "míng", "jiǎn", "le"], [], ["piàn", "", "liǎng", "rén", "gòng", "jiǎn", "le", "duō", "shǎo", "piàn", ""]]
+}, {
+  op: "－",
+  unit: "片",
+  item: "leaf",
+  parts: ["小红有", "{a}", "片树叶，用了", "{b}", "片做贴画，还剩多少片？"],
+  py: [["xiǎo", "hóng", "yǒu"], [], ["piàn", "shù", "yè", "", "yòng", "le"], [], ["piàn", "zuò", "tiē", "huà", "", "hái", "shèng", "duō", "shǎo", "piàn", ""]]
+}, {
+  op: "＋",
+  unit: "顶",
+  item: "hat",
+  parts: ["箱子里有", "{a}", "顶帽子，又放入", "{b}", "顶，一共有多少顶？"],
+  py: [["xiāng", "zi", "lǐ", "yǒu"], [], ["dǐng", "mào", "zi", "", "yòu", "fàng", "rù"], [], ["dǐng", "", "yī", "gòng", "yǒu", "duō", "shǎo", "dǐng", ""]]
+}, {
+  op: "－",
+  unit: "顶",
+  item: "hat",
+  parts: ["箱子里有", "{a}", "顶帽子，拿走了", "{b}", "顶，还剩多少顶？"],
+  py: [["xiāng", "zi", "lǐ", "yǒu"], [], ["dǐng", "mào", "zi", "", "ná", "zǒu", "le"], [], ["dǐng", "", "hái", "shèng", "duō", "shǎo", "dǐng", ""]]
+}, {
+  op: "＋",
+  unit: "个",
+  item: "pear",
+  parts: ["篮子里有", "{a}", "个梨，又放入", "{b}", "个，一共有多少个？"],
+  py: [["lán", "zi", "lǐ", "yǒu"], [], ["gè", "lí", "", "yòu", "fàng", "rù"], [], ["gè", "", "yī", "gòng", "yǒu", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "－",
+  unit: "个",
+  item: "pear",
+  parts: ["篮子里有", "{a}", "个梨，拿走了", "{b}", "个，还剩多少个？"],
+  py: [["lán", "zi", "lǐ", "yǒu"], [], ["gè", "lí", "", "ná", "zǒu", "le"], [], ["gè", "", "hái", "shèng", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "＋",
+  unit: "个",
+  item: "orange",
+  parts: ["小红买了", "{a}", "个橘子，小明买了", "{b}", "个，两人共买了多少个？"],
+  py: [["xiǎo", "hóng", "mǎi", "le"], [], ["gè", "jú", "zi", "", "xiǎo", "míng", "mǎi", "le"], [], ["gè", "", "liǎng", "rén", "gòng", "mǎi", "le", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "－",
+  unit: "个",
+  item: "orange",
+  parts: ["盘子里有", "{a}", "个橘子，吃了", "{b}", "个，还剩多少个？"],
+  py: [["pán", "zi", "lǐ", "yǒu"], [], ["gè", "jú", "zi", "", "chī", "le"], [], ["gè", "", "hái", "shèng", "duō", "shǎo", "gè", ""]]
+}, {
+  op: "＋",
+  unit: "只",
+  item: "butterfly",
+  parts: ["花丛里有", "{a}", "只蝴蝶，又飞来了", "{b}", "只，一共有多少只？"],
+  py: [["huā", "cóng", "lǐ", "yǒu"], [], ["zhǐ", "hú", "dié", "", "yòu", "fēi", "lái", "le"], [], ["zhǐ", "", "yī", "gòng", "yǒu", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "－",
+  unit: "只",
+  item: "butterfly",
+  parts: ["花丛里有", "{a}", "只蝴蝶，飞走了", "{b}", "只，还剩多少只？"],
+  py: [["huā", "cóng", "lǐ", "yǒu"], [], ["zhǐ", "hú", "dié", "", "fēi", "zǒu", "le"], [], ["zhǐ", "", "hái", "shèng", "duō", "shǎo", "zhǐ", ""]]
+}, {
+  op: "＋",
+  unit: "人",
+  item: "book",
+  parts: ["有", "{a}", "人在看书，又来了", "{b}", "人，现在有多少人在看书？"],
+  py: [["yǒu"], [], ["rén", "zài", "kàn", "shū", "", "yòu", "lái", "le"], [], ["rén", "", "xiàn", "zài", "yǒu", "duō", "shǎo", "rén", "zài", "kàn", "shū", ""]]
+}, {
+  op: "－",
+  unit: "人",
+  item: "ball",
+  parts: ["有", "{a}", "人在玩球，走了", "{b}", "人，现在有多少人在玩球？"],
+  py: [["yǒu"], [], ["rén", "zài", "wán", "qiú", "", "zǒu", "le"], [], ["rén", "", "xiàn", "zài", "yǒu", "duō", "shǎo", "rén", "zài", "wán", "qiú", ""]]
+}];
+function storyQuestion(_0x56f1c3, _0x315731, _0x317518, _0x434fae = []) {
+  const _0x27483f = pairs(_0x56f1c3).filter(_0x57af3c => _0x57af3c.a > 0 && _0x57af3c.b > 0 && _0x57af3c.answer >= 0 && (!_0x317518 || _0x57af3c.op === _0x317518));
+  if (!_0x27483f.length) {
+    throw Error("这个范围暂时没有适合的解决问题。");
+  }
+  const _0x564419 = variedPick(_0x27483f, _0x434fae, _0x56f1c3, _0x315731, _0x1d5137 => _0x1d5137.expr);
+  const _0x3d33fb = STORY_TEMPLATES.filter(_0x4d7c12 => _0x4d7c12.op === _0x564419.op);
+  const _0x30dcf2 = variedPick(_0x3d33fb, _0x434fae.map(_0x1763c4 => _0x1763c4.template), _0x56f1c3, _0x315731, _0x40ab1e => _0x40ab1e.parts.join("|"));
+  return {
+    ...clone(_0x564419),
+    template: _0x30dcf2,
+    text: _0x30dcf2.parts.join("").replace("{a}", _0x564419.a).replace("{b}", _0x564419.b),
+    unit: _0x30dcf2.unit,
+    item: _0x30dcf2.item
+  };
+}
+function storyQuestions(_0x1272ef, _0x49d661, _0x345cf2) {
+  const _0x43fae1 = pairs(_0x1272ef).filter(_0x2e84db => _0x2e84db.a > 0 && _0x2e84db.b > 0 && _0x2e84db.answer >= 0);
+  const _0x2cadd4 = shuffle([...new Set(_0x43fae1.map(_0x47893d => _0x47893d.op))], _0x345cf2);
+  const _0x5b81f8 = [];
+  if (!_0x2cadd4.length) {
+    throw Error("这个范围暂时没有适合的解决问题。");
+  }
+  for (let _0x3c0ade = 0; _0x3c0ade < _0x49d661; _0x3c0ade++) {
+    _0x5b81f8.push(storyQuestion(_0x1272ef, _0x345cf2, _0x2cadd4[_0x3c0ade % _0x2cadd4.length], _0x5b81f8));
+  }
+  return _0x5b81f8;
+}
+function storyTokens(_0x5772f4) {
+  let _0x547d40 = [];
+  _0x5772f4.template.parts.forEach((_0x5bc1a0, _0x80e54c) => {
+    if (_0x5bc1a0 === "{a}" || _0x5bc1a0 === "{b}") {
+      _0x547d40.push({
+        text: String(_0x5772f4[_0x5bc1a0 === "{a}" ? "a" : "b"]),
+        py: ""
+      });
+    } else {
+      const _0x34efe2 = Array.from(_0x5bc1a0);
+      _0x34efe2.forEach((_0x1ca9bb, _0x5b19b9) => _0x547d40.push({
+        text: _0x1ca9bb,
+        py: _0x5772f4.template.py[_0x80e54c][_0x5b19b9] || ""
+      }));
+    }
+  });
+  return _0x547d40;
+}
+function compareQuestions(_0x26f8b3, _0x348422, _0x278962, _0x1fa810, _0x41f736 = false) {
+  const _0x17096a = shuffle(activeForms(_0x26f8b3, _0x1fa810, "compare"), _0x278962);
+  const _0x55d918 = shuffle(["＞", "＜", "＝"], _0x278962);
+  const _0x42770d = pairs(_0x26f8b3);
+  const _0x44f358 = [];
+  const _0x30a6f4 = new Set();
+  const _0x5b623f = _0x5c273f => _0x5c273f.left.expr + "|" + _0x5c273f.right.expr;
+  if (!_0x17096a.length) {
+    throw Error("请在“细项”中至少勾选一种比较形式。");
+  }
+  for (let _0x301abb = 0; _0x301abb < _0x348422; _0x301abb++) {
+    const _0xdfa2a4 = _0x55d918[(_0x301abb + Math.floor(_0x301abb / 3)) % 3];
+    const _0x2e0121 = _0x17096a[_0x301abb % _0x17096a.length];
+    const _0x2b561b = new Map();
+    let _0x49dfce;
+    for (let _0x3fc4e1 = 0; _0x3fc4e1 < 700; _0x3fc4e1++) {
+      let _0x18c5c6 = _0x2e0121 === "numbers" ? {
+        expr: String(reviewNumber(_0x26f8b3, _0x278962)),
+        answer: 0
+      } : clone(reviewPick(_0x42770d, _0x26f8b3, _0x278962));
+      if (_0x2e0121 === "numbers") {
+        _0x18c5c6.answer = Number(_0x18c5c6.expr);
+      }
+      let _0x37eff0;
+      if (_0x2e0121 === "numbers") {
+        _0x37eff0 = {
+          expr: String(reviewNumber(_0x26f8b3, _0x278962)),
+          answer: 0
+        };
+        _0x37eff0.answer = Number(_0x37eff0.expr);
+      } else {
+        const _0x227569 = _0x42770d.filter(_0x388dc0 => _0xdfa2a4 === "＝" ? _0x388dc0.answer === _0x18c5c6.answer : _0xdfa2a4 === "＞" ? _0x388dc0.answer < _0x18c5c6.answer : _0x388dc0.answer > _0x18c5c6.answer);
+        if (!_0x227569.length) {
+          continue;
+        }
+        _0x37eff0 = clone(reviewPick(_0x227569, _0x26f8b3, _0x278962));
+        if (_0x2e0121 === "numberExpr" && _0x278962() > 0.5) {
+          _0x18c5c6 = {
+            expr: String(_0x18c5c6.answer),
+            answer: _0x18c5c6.answer
+          };
+        } else if (_0x2e0121 === "numberExpr") {
+          _0x37eff0 = {
+            expr: String(_0x37eff0.answer),
+            answer: _0x37eff0.answer
+          };
+        }
+      }
+      const _0x58fd8c = _0x18c5c6.answer === _0x37eff0.answer ? "＝" : _0x18c5c6.answer > _0x37eff0.answer ? "＞" : "＜";
+      if (_0x58fd8c !== _0xdfa2a4) {
+        continue;
+      }
+      const _0x590705 = {
+        left: _0x18c5c6,
+        right: _0x37eff0,
+        answer: _0x58fd8c,
+        form: _0x2e0121
+      };
+      const _0x4ce1d5 = _0x5b623f(_0x590705);
+      if (!_0x30a6f4.has(_0x4ce1d5)) {
+        _0x49dfce = _0x590705;
+        break;
+      }
+      if (_0x41f736) {
+        _0x2b561b.set(_0x4ce1d5, _0x590705);
+        if (_0x3fc4e1 >= 60 && [..._0x2b561b.keys()].some(_0x126eff => !_0x44f358.slice(-5).some(_0xf2b04c => _0x5b623f(_0xf2b04c) === _0x126eff))) {
+          _0x49dfce = variedPick([..._0x2b561b.values()], _0x44f358, _0x26f8b3, _0x278962, _0x5b623f);
+          break;
+        }
+      }
+    }
+    if (!_0x49dfce && _0x41f736 && _0x2b561b.size) {
+      _0x49dfce = variedPick([..._0x2b561b.values()], _0x44f358, _0x26f8b3, _0x278962, _0x5b623f);
+    }
+    if (!_0x49dfce) {
+      throw Error("比大小题量超过当前范围容量，请减少题量。");
+    }
+    _0x30a6f4.add(_0x5b623f(_0x49dfce));
+    _0x44f358.push(_0x49dfce);
+  }
+  return _0x44f358;
+}
+function splitQuestions(_0x3bcc73, _0x44c093, _0x1bc2e0, _0x56fb35 = false) {
+  const _0x52b1ce = [];
+  const _0x580151 = Math.min(_0x3bcc73.limit, 10);
+  const _0x3a1076 = [];
+  const _0x4824ac = _0x5bd871 => [_0x5bd871.total, _0x5bd871.left, _0x5bd871.right].join("|");
+  if (_0x3bcc73.phase >= 5 && _0x3bcc73.id !== "all") {
+    for (let _0x34867a = 11; _0x34867a <= 20; _0x34867a++) {
+      _0x52b1ce.push({
+        total: _0x34867a,
+        left: 10,
+        right: _0x34867a - 10
+      });
+    }
+  } else {
+    for (let _0x1ce12c = 2; _0x1ce12c <= _0x580151; _0x1ce12c++) {
+      for (let _0x5ccd73 = 1; _0x5ccd73 < _0x1ce12c; _0x5ccd73++) {
+        if (!_0x3bcc73.lower || _0x1ce12c >= _0x3bcc73.lower) {
+          _0x52b1ce.push({
+            total: _0x1ce12c,
+            left: _0x5ccd73,
+            right: _0x1ce12c - _0x5ccd73
+          });
+        }
+      }
+    }
+  }
+  if (_0x44c093 > _0x52b1ce.length && !_0x56fb35) {
+    throw Error("分与合在这个范围中只有" + _0x52b1ce.length + "道不同题，请减少题量。");
+  }
+  for (let _0x37f0c0 = 0; _0x37f0c0 < _0x44c093; _0x37f0c0++) {
+    _0x3a1076.push({
+      ...clone(variedPick(_0x52b1ce, _0x3a1076, _0x3bcc73, _0x1bc2e0, _0x4824ac)),
+      blank: _0x37f0c0 % 3
+    });
+  }
+  return _0x3a1076;
+}
+function pictureQuestions(_0x3c01ad, _0x5b4b12, _0xef27b2, _0x49362a, _0x484fea = false) {
+  const _0x3ff66b = shuffle(activeForms(_0x3c01ad, _0x49362a, "picture"), _0xef27b2);
+  if (!_0x3ff66b.length) {
+    throw Error("请在“细项”中至少勾选一种当前范围可用的图题形式。");
+  }
+  const _0xfa95d4 = shuffle([...ORDINAL_ART.filter(_0x843a17 => _0x843a17.theme === "animals" || _0x843a17.theme === "fruit"), ...ITEMS.filter(_0x2404c1 => !ORDINAL_ART.some(_0xc92832 => _0xc92832.id === _0x2404c1.id))], _0xef27b2);
+  const _0x45c306 = [];
+  for (let _0x13ed70 = 0; _0x13ed70 < _0x5b4b12; _0x13ed70++) {
+    const _0x162894 = _0x3ff66b[_0x13ed70 % _0x3ff66b.length];
+    const _0x47dcce = _0x162894 === "slash" || _0x162894 === "frame" ? "subtract" : _0x162894;
+    const _0x54493a = _0x47dcce === "triple" ? chains("chainAdd", _0x3c01ad).filter(_0x910a83 => _0x910a83.a > 0) : _0x47dcce === "chainSub" ? chains("chainSub", _0x3c01ad).filter(_0x57cf8b => _0x57cf8b.answer > 0) : pairs(_0x3c01ad).filter(_0x3620e1 => _0x3620e1.a > 0 && _0x3620e1.b > 0 && _0x3620e1.answer > 0 && (_0x47dcce === "add" ? _0x3620e1.op === "＋" : _0x3620e1.op === "－") && _0x3620e1.a <= 20 && _0x3620e1.b <= 10);
+    const _0x403a93 = _0x484fea ? _0x54493a : _0x54493a.filter(_0x5d7e59 => !_0x45c306.some(_0x164d7f => _0x164d7f.form === _0x162894 && _0x164d7f.expr === _0x5d7e59.expr));
+    if (!_0x403a93.length) {
+      throw Error("看图题量超过当前范围容量，请减少题量。");
+    }
+    const _0x13b56e = clone(variedPick(_0x403a93, _0x45c306, _0x3c01ad, _0xef27b2, _0x35dff6 => _0x35dff6.expr));
+    _0x45c306.push({
+      ..._0x13b56e,
+      kind: _0x47dcce,
+      form: _0x162894,
+      removalStyle: _0x47dcce === "subtract" ? _0x162894 : undefined,
+      item: _0xfa95d4[_0x13ed70 % _0xfa95d4.length].id,
+      unit: _0xfa95d4[_0x13ed70 % _0xfa95d4.length].unit
+    });
+  }
+  return _0x45c306;
+}
+const ORDINAL_ART = [{
+  id: "rabbit",
+  name: "小兔",
+  unit: "只",
+  theme: "animals",
+  art: "<ellipse cx=\"50\" cy=\"77\" rx=\"25\" ry=\"18\" fill=\"#f6eee3\"/><ellipse cx=\"33\" cy=\"25\" rx=\"10\" ry=\"23\" fill=\"#fff9f0\" transform=\"rotate(-12 33 25)\"/><ellipse cx=\"65\" cy=\"25\" rx=\"10\" ry=\"23\" fill=\"#fff9f0\" transform=\"rotate(12 65 25)\"/><path d=\"M32 11L36 35M66 11L62 35\" stroke=\"#edb4b9\" stroke-width=\"7\"/><ellipse cx=\"50\" cy=\"55\" rx=\"30\" ry=\"25\" fill=\"#fff9f0\"/><ellipse cx=\"34\" cy=\"68\" rx=\"8\" ry=\"4\" fill=\"#f4bec3\" stroke=\"none\"/><ellipse cx=\"67\" cy=\"68\" rx=\"8\" ry=\"4\" fill=\"#f4bec3\" stroke=\"none\"/><path d=\"M46 63L54 63L50 68Z\" fill=\"#bd7b80\"/><path d=\"M50 68Q46 73 42 69M50 68Q54 73 58 69\"/><ellipse cx=\"32\" cy=\"90\" rx=\"13\" ry=\"6\" fill=\"#fff9f0\"/><ellipse cx=\"67\" cy=\"90\" rx=\"13\" ry=\"6\" fill=\"#fff9f0\"/>"
+}, {
+  id: "cat",
+  name: "小猫",
+  unit: "只",
+  theme: "animals",
+  art: "<path d=\"M73 77Q100 60 88 49Q80 46 80 58\" fill=\"none\" stroke=\"#d68e56\" stroke-width=\"10\"/><ellipse cx=\"50\" cy=\"77\" rx=\"24\" ry=\"18\" fill=\"#efba7a\"/><path d=\"M23 44L23 12L42 28Q50 25 59 28L78 12L78 44\" fill=\"#efba7a\"/><path d=\"M29 21L30 36L39 30M71 21L70 36L62 30\" fill=\"#ecc0bb\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"53\" rx=\"30\" ry=\"26\" fill=\"#efba7a\"/><path d=\"M45 29L47 38M54 29L53 38\" stroke=\"#a66c46\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"66\" rx=\"16\" ry=\"10\" fill=\"#fff1d8\" stroke=\"none\"/><path d=\"M46 60L54 60L50 65Z\" fill=\"#ba7a80\"/><path d=\"M50 65Q45 71 41 66M50 65Q55 71 59 66M16 60L31 64M17 71L31 69M69 64L85 60M69 69L84 71\"/><path d=\"M30 89L43 89M57 89L71 89\" stroke-width=\"6\"/>"
+}, {
+  id: "dog",
+  name: "小狗",
+  unit: "只",
+  theme: "animals",
+  art: "<ellipse cx=\"50\" cy=\"77\" rx=\"25\" ry=\"18\" fill=\"#ead3ac\"/><ellipse cx=\"50\" cy=\"51\" rx=\"28\" ry=\"28\" fill=\"#f4dfbc\"/><path d=\"M31 26Q7 20 12 54Q15 74 28 63L33 36M68 26Q94 19 88 54Q86 73 72 63L66 36\" fill=\"#aa775a\"/><ellipse cx=\"50\" cy=\"64\" rx=\"19\" ry=\"13\" fill=\"#fff4de\" stroke=\"none\"/><path d=\"M44 59Q50 54 56 59L50 66Z\" fill=\"#59473d\"/><path d=\"M50 66L50 70M43 69Q50 76 57 69\"/><path d=\"M48 74Q50 86 56 76L55 72\" fill=\"#eaa4a6\"/><path d=\"M32 89L44 89M57 89L69 89\" stroke-width=\"6\"/>"
+}, {
+  id: "bear",
+  name: "小熊",
+  unit: "只",
+  theme: "animals",
+  art: "<circle cx=\"25\" cy=\"27\" r=\"13\" fill=\"#bc8a64\"/><circle cx=\"74\" cy=\"27\" r=\"13\" fill=\"#bc8a64\"/><circle cx=\"25\" cy=\"27\" r=\"7\" fill=\"#e2b598\" stroke=\"none\"/><circle cx=\"74\" cy=\"27\" r=\"7\" fill=\"#e2b598\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"77\" rx=\"26\" ry=\"19\" fill=\"#bc8a64\"/><circle cx=\"50\" cy=\"49\" r=\"30\" fill=\"#bc8a64\"/><ellipse cx=\"50\" cy=\"62\" rx=\"18\" ry=\"13\" fill=\"#f1d8b9\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"58\" rx=\"6\" ry=\"4\" fill=\"#604638\"/><path d=\"M50 62L50 66M43 66Q50 73 57 66\"/><ellipse cx=\"31\" cy=\"89\" rx=\"13\" ry=\"7\" fill=\"#a97855\"/><ellipse cx=\"70\" cy=\"89\" rx=\"13\" ry=\"7\" fill=\"#a97855\"/>"
+}, {
+  id: "duck",
+  name: "小鸭",
+  unit: "只",
+  theme: "animals",
+  art: "<path d=\"M25 58L10 47L14 66Q19 87 48 87Q83 89 86 65Q89 51 73 45\" fill=\"#ffdc75\"/><circle cx=\"61\" cy=\"32\" r=\"22\" fill=\"#ffe58c\"/><path d=\"M78 32Q99 34 91 45L75 44\" fill=\"#ee9d53\"/><path d=\"M62 12Q62 4 69 8\" fill=\"none\"/><path d=\"M33 55Q57 41 60 65Q47 78 32 62\" fill=\"#f3c960\"/><path d=\"M36 88L28 94L45 94M65 88L58 94L75 94\" fill=\"#ee9d53\"/><circle cx=\"67\" cy=\"28\" r=\"3\" fill=\"#4b4947\" stroke=\"none\"/><circle cx=\"73\" cy=\"39\" r=\"4\" fill=\"#efb68c\" stroke=\"none\"/>"
+}, {
+  id: "fish",
+  name: "小鱼",
+  unit: "条",
+  theme: "animals",
+  art: "<path d=\"M24 41L8 25L8 72L25 58\" fill=\"#f4a6a1\"/><path d=\"M44 28L47 12Q66 15 73 32M45 72L48 86L69 70\" fill=\"#ee9f98\"/><ellipse cx=\"55\" cy=\"50\" rx=\"33\" ry=\"25\" fill=\"#ffc6b4\"/><path d=\"M42 30Q32 50 43 71\" fill=\"none\" stroke=\"#e39b89\"/><path d=\"M49 44Q63 39 59 56Q49 61 46 52\" fill=\"#f29f94\"/><circle cx=\"74\" cy=\"43\" r=\"5\" fill=\"#514b4b\" stroke=\"none\"/><circle cx=\"75\" cy=\"42\" r=\"1.6\" fill=\"white\" stroke=\"none\"/><path d=\"M84 55Q79 58 77 54\" fill=\"none\"/><circle cx=\"79\" cy=\"51\" r=\"3\" fill=\"#ed9797\" stroke=\"none\"/>"
+}, {
+  id: "elephant",
+  name: "小象",
+  unit: "只",
+  theme: "animals",
+  art: "<ellipse cx=\"49\" cy=\"71\" rx=\"31\" ry=\"19\" fill=\"#acc9e0\"/><path d=\"M25 76L25 92L39 92L41 78M58 77L58 92L73 92L75 74\" fill=\"#acc9e0\"/><ellipse cx=\"52\" cy=\"42\" rx=\"29\" ry=\"27\" fill=\"#b8d4e9\"/><ellipse cx=\"30\" cy=\"46\" rx=\"19\" ry=\"23\" fill=\"#a3c2dd\"/><ellipse cx=\"30\" cy=\"48\" rx=\"12\" ry=\"16\" fill=\"#d6c2d2\" stroke=\"none\"/><path d=\"M70 45Q89 45 84 69Q81 83 91 77L94 69Q103 86 88 88Q70 89 71 69L71 53\" fill=\"#b8d4e9\"/><circle cx=\"62\" cy=\"37\" r=\"3\" fill=\"#46566a\" stroke=\"none\"/><circle cx=\"66\" cy=\"48\" r=\"5\" fill=\"#e4b8be\" stroke=\"none\"/>"
+}, {
+  id: "panda",
+  name: "熊猫",
+  unit: "只",
+  theme: "animals",
+  art: "<circle cx=\"26\" cy=\"24\" r=\"13\" fill=\"#55555e\"/><circle cx=\"75\" cy=\"24\" r=\"13\" fill=\"#55555e\"/><ellipse cx=\"50\" cy=\"77\" rx=\"27\" ry=\"19\" fill=\"#f7f4ec\"/><circle cx=\"50\" cy=\"47\" r=\"31\" fill=\"#fffdf5\"/><ellipse cx=\"36\" cy=\"47\" rx=\"10\" ry=\"13\" fill=\"#62616a\" transform=\"rotate(22 36 47)\"/><ellipse cx=\"65\" cy=\"47\" rx=\"10\" ry=\"13\" fill=\"#62616a\" transform=\"rotate(-22 65 47)\"/><circle cx=\"36\" cy=\"45\" r=\"3\" fill=\"white\" stroke=\"none\"/><circle cx=\"65\" cy=\"45\" r=\"3\" fill=\"white\" stroke=\"none\"/><path d=\"M45 61Q50 57 55 61L50 66Z\" fill=\"#55555e\"/><path d=\"M50 66Q44 72 40 66M50 66Q56 72 60 66\"/><ellipse cx=\"30\" cy=\"88\" rx=\"13\" ry=\"8\" fill=\"#62616a\"/><ellipse cx=\"70\" cy=\"88\" rx=\"13\" ry=\"8\" fill=\"#62616a\"/>"
+}, {
+  id: "pig",
+  name: "小猪",
+  unit: "只",
+  theme: "animals",
+  art: "<path d=\"M72 77Q92 85 90 72Q88 64 82 70Q77 79 88 80\" fill=\"none\" stroke=\"#d58da2\" stroke-width=\"4\"/><ellipse cx=\"50\" cy=\"76\" rx=\"25\" ry=\"21\" fill=\"#f3b7c3\"/><ellipse cx=\"50\" cy=\"78\" rx=\"14\" ry=\"12\" fill=\"#ffe0e4\" stroke=\"none\"/><path d=\"M25 30Q11 8 30 11Q38 13 42 24M59 23Q65 11 82 10Q87 22 75 33\" fill=\"#f2a9bb\"/><path d=\"M24 17L28 28L36 23M75 16L68 24L77 28\" fill=\"#de8ea5\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"43\" rx=\"32\" ry=\"29\" fill=\"#f8c6cf\"/><ellipse cx=\"27\" cy=\"49\" rx=\"6\" ry=\"4\" fill=\"#f1a4b7\" stroke=\"none\"/><ellipse cx=\"73\" cy=\"49\" rx=\"6\" ry=\"4\" fill=\"#f1a4b7\" stroke=\"none\"/><ellipse cx=\"37\" cy=\"38\" rx=\"2.8\" ry=\"3.3\" fill=\"#594852\" stroke=\"none\"/><ellipse cx=\"63\" cy=\"38\" rx=\"2.8\" ry=\"3.3\" fill=\"#594852\" stroke=\"none\"/><ellipse cx=\"50\" cy=\"55\" rx=\"19\" ry=\"12\" fill=\"#eea0b3\" stroke=\"#bb7f94\"/><ellipse cx=\"43\" cy=\"55\" rx=\"2.5\" ry=\"3.5\" fill=\"#ad7089\" stroke=\"none\"/><ellipse cx=\"57\" cy=\"55\" rx=\"2.5\" ry=\"3.5\" fill=\"#ad7089\" stroke=\"none\"/><path d=\"M43 69Q50 74 57 69\" fill=\"none\" stroke=\"#b7778e\"/><path d=\"M27 85L27 94Q34 99 41 94L41 85M59 85L59 94Q66 99 73 94L73 85\" fill=\"#e69eb2\"/><path d=\"M34 91L34 96M66 91L66 96\" stroke=\"#ad7189\"/>"
+}, {
+  id: "turtle",
+  name: "小龟",
+  unit: "只",
+  theme: "animals",
+  art: "<ellipse cx=\"24\" cy=\"77\" rx=\"12\" ry=\"7\" fill=\"#a7cd95\"/><ellipse cx=\"65\" cy=\"78\" rx=\"12\" ry=\"7\" fill=\"#a7cd95\"/><path d=\"M17 61L7 62L17 71\" fill=\"#a7cd95\"/><ellipse cx=\"45\" cy=\"55\" rx=\"31\" ry=\"25\" fill=\"#87b98b\"/><path d=\"M31 36L52 34L64 49L54 68L33 69L23 52Z\" fill=\"#b5d49b\"/><path d=\"M23 52L14 51M64 49L75 48M54 68L62 77M33 69L27 78M31 36L28 34M52 34L57 31\" fill=\"none\"/><ellipse cx=\"80\" cy=\"57\" rx=\"15\" ry=\"17\" fill=\"#b5d49b\"/><circle cx=\"83\" cy=\"52\" r=\"3\" fill=\"#476450\" stroke=\"none\"/><path d=\"M88 63Q83 69 78 64\" fill=\"none\"/>"
+}, {
+  id: "apple",
+  name: "苹果",
+  unit: "个",
+  theme: "fruit",
+  art: "<path d=\"M49 30Q30 15 17 32Q6 47 19 76Q31 96 50 88Q72 97 85 71Q99 38 78 27Q65 20 49 30Z\" fill=\"#ee8d8f\"/><path d=\"M50 30Q47 14 54 7\" fill=\"none\" stroke=\"#94724f\" stroke-width=\"5\"/><path d=\"M54 21Q60 4 81 10Q74 28 54 21Z\" fill=\"#95bc81\"/><path d=\"M24 41Q17 50 23 62\" fill=\"none\" stroke=\"#ffddd1\" stroke-width=\"7\"/><path d=\"M34 78Q51 86 69 74\" fill=\"none\" stroke=\"#d8737c\"/>"
+}, {
+  id: "pear",
+  name: "梨",
+  unit: "个",
+  theme: "fruit",
+  art: "<path d=\"M44 25Q30 24 32 45Q28 53 18 65Q6 90 46 94Q87 98 87 73Q87 61 67 43Q65 22 53 25Z\" fill=\"#f3cc69\"/><path d=\"M49 28Q50 13 61 7\" fill=\"none\" stroke=\"#94724f\" stroke-width=\"5\"/><path d=\"M57 18Q62 4 81 12Q73 29 57 18Z\" fill=\"#82ad73\"/><path d=\"M28 66Q20 73 26 82\" fill=\"none\" stroke=\"#fff0bd\" stroke-width=\"6\"/><circle cx=\"65\" cy=\"73\" r=\"1.2\" fill=\"#bf9848\" stroke=\"none\"/><circle cx=\"59\" cy=\"83\" r=\"1.2\" fill=\"#bf9848\" stroke=\"none\"/>"
+}, {
+  id: "orange",
+  name: "橘子",
+  unit: "个",
+  theme: "fruit",
+  art: "<circle cx=\"50\" cy=\"57\" r=\"36\" fill=\"#ffc274\"/><path d=\"M49 23L51 10\" stroke=\"#94724f\" stroke-width=\"4\"/><path d=\"M52 18Q67 2 84 15Q69 33 52 18Z\" fill=\"#9aba82\"/><path d=\"M27 42Q20 51 24 64\" fill=\"none\" stroke=\"#ffe4ae\" stroke-width=\"6\"/><circle cx=\"63\" cy=\"53\" r=\"1.6\" fill=\"#e7a355\" stroke=\"none\"/><circle cx=\"72\" cy=\"69\" r=\"1.6\" fill=\"#e7a355\" stroke=\"none\"/><circle cx=\"55\" cy=\"77\" r=\"1.6\" fill=\"#e7a355\" stroke=\"none\"/>"
+}, {
+  id: "strawberry",
+  name: "草莓",
+  unit: "个",
+  theme: "fruit",
+  art: "<path d=\"M17 39Q50 17 84 40Q84 68 52 94Q15 69 17 39Z\" fill=\"#ef9aa5\"/><path d=\"M20 34L37 31L30 16L49 27L62 11L65 29L84 26L74 43L58 38L49 50L40 37L23 44Z\" fill=\"#92be91\"/><path d=\"M27 51L30 55M43 60L45 65M66 50L65 55M58 75L56 79M35 74L38 78M73 63L70 67\" stroke=\"#ffe8be\" stroke-width=\"4\"/>"
+}, {
+  id: "banana",
+  name: "香蕉",
+  unit: "根",
+  theme: "fruit",
+  art: "<path d=\"M19 24Q16 72 63 69Q80 65 86 44L91 41Q97 72 73 86Q32 105 12 67Q3 50 12 24Z\" fill=\"#ffe28e\"/><path d=\"M20 30Q24 85 70 76\" fill=\"none\" stroke=\"#edc56e\" stroke-width=\"4\"/><path d=\"M12 24L14 14L22 15L20 27M87 44L88 35L95 36L94 46\" fill=\"#a2875a\"/>"
+}, {
+  id: "grapes",
+  name: "葡萄",
+  unit: "串",
+  theme: "fruit",
+  art: "<path d=\"M50 24L54 8\" stroke=\"#957954\" stroke-width=\"5\"/><path d=\"M52 15Q68 1 84 17Q71 30 52 15Z\" fill=\"#99bc88\"/><circle cx=\"32\" cy=\"39\" r=\"14\" fill=\"#b6a3d8\"/><circle cx=\"59\" cy=\"39\" r=\"14\" fill=\"#c5b1e0\"/><circle cx=\"77\" cy=\"56\" r=\"14\" fill=\"#b6a3d8\"/><circle cx=\"21\" cy=\"61\" r=\"14\" fill=\"#b6a3d8\"/><circle cx=\"49\" cy=\"60\" r=\"15\" fill=\"#c5b1e0\"/><circle cx=\"37\" cy=\"81\" r=\"13\" fill=\"#b6a3d8\"/><circle cx=\"62\" cy=\"80\" r=\"13\" fill=\"#b6a3d8\"/><path d=\"M42 55L45 52M26 34L29 31M57 76L60 73\" stroke=\"#eee7fa\" stroke-width=\"4\"/>"
+}, {
+  id: "cube",
+  name: "正方体",
+  unit: "个",
+  theme: "solids",
+  art: "<path d=\"M15 31L49 12L83 31L49 51Z\" fill=\"#e4d6a5\"/><path d=\"M15 31L49 51L49 90L15 70Z\" fill=\"#c5d5a3\"/><path d=\"M49 51L83 31L83 70L49 90Z\" fill=\"#9cbd90\"/><path d=\"M23 41L23 65\" stroke=\"#e6edd1\" stroke-width=\"4\"/>"
+}, {
+  id: "cuboid",
+  name: "长方体",
+  unit: "个",
+  theme: "solids",
+  art: "<path d=\"M7 43L72 23L95 38L30 59Z\" fill=\"#ffe1a6\"/><path d=\"M7 43L30 59L30 82L7 66Z\" fill=\"#e0b27c\"/><path d=\"M30 59L95 38L95 61L30 82Z\" fill=\"#edc993\"/><path d=\"M37 65L87 49\" stroke=\"#fff0c7\" stroke-width=\"4\"/>"
+}, {
+  id: "cylinder",
+  name: "圆柱",
+  unit: "个",
+  theme: "solids",
+  art: "<path d=\"M23 26L23 78Q49 99 77 78L77 26\" fill=\"#b5cbde\"/><ellipse cx=\"50\" cy=\"26\" rx=\"27\" ry=\"13\" fill=\"#dce7ef\"/><path d=\"M24 77Q50 95 76 77\" fill=\"none\"/><path d=\"M31 43L31 73\" stroke=\"#e2edf4\" stroke-width=\"5\"/>"
+}, {
+  id: "sphere",
+  name: "球",
+  unit: "个",
+  theme: "solids",
+  art: "<circle cx=\"50\" cy=\"53\" r=\"36\" fill=\"#e5b7cc\"/><path d=\"M26 27Q67 14 82 55Q85 75 64 85\" fill=\"none\" stroke=\"#c993ae\" stroke-width=\"7\"/><ellipse cx=\"35\" cy=\"35\" rx=\"8\" ry=\"12\" fill=\"#fbe6ee\" stroke=\"none\" transform=\"rotate(35 35 35)\"/>"
+}];
+const ordinalItem = _0x480bc2 => ORDINAL_ART.find(_0x520caa => _0x520caa.id === _0x480bc2);
+const ordinalLimit = _0x5143df => Math.min(10, _0x5143df.limit);
+function ordinalObject(_0x1e6038, _0x4e693b, _0x23e1b0, _0x27068b) {
+  const _0x58e33d = ordinalItem(_0x1e6038);
+  const _0x58e111 = ["rabbit", "cat", "dog", "bear"].includes(_0x1e6038);
+  const _0x1a43ed = _0x58e111 ? "<ellipse cx=\"37\" cy=\"51\" rx=\"2.8\" ry=\"3.5\" fill=\"#504851\" stroke=\"none\"/><ellipse cx=\"63\" cy=\"51\" rx=\"2.8\" ry=\"3.5\" fill=\"#504851\" stroke=\"none\"/><circle cx=\"38\" cy=\"50\" r=\".8\" fill=\"white\" stroke=\"none\"/><circle cx=\"64\" cy=\"50\" r=\".8\" fill=\"white\" stroke=\"none\"/>" : "";
+  return "<g data-ordinal-art=\"" + _0x1e6038 + "\" transform=\"translate(" + _0x4e693b + " " + _0x23e1b0 + ") scale(" + _0x27068b / 100 + ")\" stroke=\"#625967\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><title>" + xml(_0x58e33d.name) + "</title>" + _0x58e33d.art + _0x1a43ed + "</g>";
+}
+function ordinalQuestions(_0x180e68, _0x1dce28, _0x42ab35, _0x4c4dc0) {
+  const _0x2b6ca5 = shuffle(activeForms(_0x180e68, _0x4c4dc0, "ordinal"), _0x42ab35);
+  const _0x20381b = ordinalLimit(_0x180e68);
+  const _0x47e8f6 = new Set();
+  const _0x4c041c = [];
+  const _0x1d44c0 = shuffle(["basic", "categories", "mark"], _0x42ab35);
+  let _0x569f7e = 0;
+  if (!_0x2b6ca5.length) {
+    throw Error("请在“细项”中至少勾选一种几和第几形式。");
+  }
+  for (let _0x592e01 = 0; _0x592e01 < _0x1dce28; _0x592e01++) {
+    const _0x17d3d7 = _0x2b6ca5[_0x592e01 % _0x2b6ca5.length];
+    const _0x5723bf = _0x17d3d7 === "line" ? _0x1d44c0[_0x569f7e++ % _0x1d44c0.length] : _0x17d3d7;
+    let _0x2d2327;
+    let _0x123783;
+    for (let _0x37b5be = 0; _0x37b5be < 300; _0x37b5be++) {
+      _0x2d2327 = makeOrdinalQuestion(_0x17d3d7, _0x20381b, _0x42ab35, _0x5723bf);
+      _0x123783 = JSON.stringify(_0x2d2327);
+      if (!_0x47e8f6.has(_0x123783)) {
+        break;
+      }
+    }
+    if (_0x47e8f6.has(_0x123783)) {
+      throw Error("几和第几题量超过当前范围容量，请减少题量。");
+    }
+    _0x47e8f6.add(_0x123783);
+    _0x4c041c.push(_0x2d2327);
+  }
+  return _0x4c041c;
+}
+function makeOrdinalQuestion(_0x19f0e6, _0x1731b9, _0x7595c6, _0x3dca92) {
+  const _0x550e27 = _0x19f0e6 === "line" ? _0x3dca92 ?? pick(["basic", "categories", "mark"], _0x7595c6) : _0x19f0e6;
+  let _0x58f903 = pick(["animals", "fruit", "solids"], _0x7595c6);
+  let _0x1de83b = ORDINAL_ART.filter(_0x3a99d2 => _0x3a99d2.theme === _0x58f903 && (_0x58f903 !== "fruit" || _0x550e27 === "mark" || _0x3a99d2.unit === "个"));
+  let _0xf8ae55 = integer(Math.min(5, _0x1731b9), _0x1731b9, _0x7595c6);
+  let _0x3fbb3f = [];
+  let _0x1a726e = [];
+  let _0x1f1006 = [];
+  const _0x137b3f = (_0x19850a, _0x24b7a3, _0x4c1cde = "count") => _0x1a726e.push({
+    text: _0x19850a,
+    values: Array.isArray(_0x24b7a3) ? _0x24b7a3 : [_0x24b7a3],
+    kind: _0x4c1cde
+  });
+  const _0x260153 = (_0x2fca52, _0x24d78d, _0x59aa2c, _0x2b137f) => {
+    _0x1a726e.push({
+      text: _0x2fca52,
+      values: [],
+      kind: _0x2b137f
+    });
+    _0x1f1006.push({
+      kind: _0x24d78d,
+      indices: _0x59aa2c
+    });
+  };
+  let _0x1dfb60 = {};
+  if (_0x550e27 === "plates") {
+    _0x58f903 = "fruit";
+    _0x1de83b = ORDINAL_ART.filter(_0x33771e => _0x33771e.theme === "fruit" && _0x33771e.unit === "个");
+    const _0x20d616 = pick(_0x1de83b, _0x7595c6);
+    _0xf8ae55 = integer(3, Math.min(5, _0x1731b9 - 1), _0x7595c6);
+    let _0x549ddf;
+    let _0x71c287;
+    for (let _0x3e7a1b = 0; _0x3e7a1b < 50; _0x3e7a1b++) {
+      _0x549ddf = Array(_0xf8ae55).fill(1);
+      const _0x3f0587 = integer(_0xf8ae55 + 1, _0x1731b9, _0x7595c6);
+      for (let _0x42e4b5 = _0xf8ae55; _0x42e4b5 < _0x3f0587; _0x42e4b5++) {
+        const _0x226f92 = _0x549ddf.map((_0x2f97a6, _0x164c05) => _0x2f97a6 < 4 ? _0x164c05 : -1).filter(_0x2b29a0 => _0x2b29a0 >= 0);
+        _0x549ddf[pick(_0x226f92, _0x7595c6)]++;
+      }
+      _0x71c287 = _0x549ddf.map((_0x253f14, _0x48a2c2) => _0x549ddf.filter(_0x18ca50 => _0x18ca50 === _0x253f14).length === 1 ? _0x48a2c2 : -1).filter(_0x576122 => _0x576122 >= 0);
+      if (_0x71c287.length) {
+        break;
+      }
+    }
+    if (!_0x71c287.length) {
+      _0x549ddf = Array(_0xf8ae55).fill(1);
+      _0x549ddf[integer(0, _0xf8ae55 - 1, _0x7595c6)] = 2;
+      _0x71c287 = _0x549ddf.map((_0x548841, _0x40649a) => _0x548841 === 2 ? _0x40649a : -1).filter(_0x30c35a => _0x30c35a >= 0);
+    }
+    const _0x4cb883 = pick(["左", "右"], _0x7595c6);
+    const _0x335c55 = pick(_0x71c287, _0x7595c6);
+    const _0x31eb7e = _0x4cb883 === "左" ? _0x335c55 + 1 : _0xf8ae55 - _0x335c55;
+    const _0xa28393 = integer(1, _0xf8ae55 - 1, _0x7595c6);
+    const _0x1bdacf = integer(1, _0xf8ae55, _0x7595c6);
+    const _0x57f71f = Array.from({
+      length: _0xa28393
+    }, (_0x29b824, _0x120c96) => _0xf8ae55 - _0xa28393 + _0x120c96);
+    _0x3fbb3f = Array(_0xf8ae55).fill(_0x20d616.id);
+    _0x1dfb60 = {
+      plates: _0x549ddf,
+      fruit: _0x20d616.id,
+      total: _0x549ddf.reduce((_0x2d8674, _0x5a3853) => _0x2d8674 + _0x5a3853, 0),
+      target: _0x335c55,
+      direction: _0x4cb883
+    };
+    _0x137b3f("一共有（\u3000）个果盘。", _0xf8ae55);
+    _0x137b3f("从" + _0x4cb883 + "边数，有" + _0x549ddf[_0x335c55] + "个" + _0x20d616.name + "的果盘排第（\u3000）。", _0x31eb7e, "ordinal");
+    _0x137b3f("把右边的" + _0xa28393 + "个果盘圈起来，里面共有（\u3000）个" + _0x20d616.name + "。", _0x57f71f.reduce((_0x41a6e3, _0x125ed5) => _0x41a6e3 + _0x549ddf[_0x125ed5], 0));
+    _0x1f1006.push({
+      kind: "group",
+      indices: _0x57f71f
+    });
+    _0x137b3f("拿走从左边数的第" + _0x1bdacf + "个果盘，还剩（\u3000）个果盘。", _0xf8ae55 - 1);
+  } else if (_0x550e27 === "hidden") {
+    _0x58f903 = "animals";
+    const _0x3214ea = pick(ORDINAL_ART.filter(_0x1f72a1 => _0x1f72a1.theme === "animals"), _0x7595c6);
+    const _0x6210b = integer(1, _0xf8ae55 - 2, _0x7595c6);
+    const _0x770f4e = integer(0, _0xf8ae55 - _0x6210b - 1, _0x7595c6);
+    const _0x489fe8 = _0xf8ae55 - _0x6210b - _0x770f4e;
+    const _0x2abbbd = _0x6210b - 1;
+    const _0x264a5c = _0xf8ae55 - _0x2abbbd;
+    _0x3fbb3f = Array(_0xf8ae55).fill(_0x3214ea.id);
+    _0x1dfb60 = {
+      left: _0x6210b,
+      right: _0x770f4e,
+      hidden: _0x489fe8,
+      speaker: _0x2abbbd,
+      rank: _0x264a5c
+    };
+    _0x137b3f("一共有（\u3000）" + _0x3214ea.unit + _0x3214ea.name + "。", _0xf8ae55);
+    _0x137b3f("有（\u3000）" + _0x3214ea.unit + _0x3214ea.name + "被挡住了。", _0x489fe8);
+    _0x137b3f("说话的" + _0x3214ea.name + "，从左边数排第（\u3000）。", _0x2abbbd + 1, "ordinal");
+  } else if (_0x550e27 === "mark") {
+    const _0x9ae85d = pick(_0x1de83b, _0x7595c6);
+    _0x3fbb3f = Array(_0xf8ae55).fill(_0x9ae85d.id);
+    const _0x5e7584 = integer(1, _0xf8ae55 - 2, _0x7595c6);
+    const _0x17763d = pick(["左", "右"], _0x7595c6);
+    const _0xbe6b49 = Array.from({
+      length: _0x5e7584
+    }, (_0x1cf3c7, _0x4172ba) => _0x17763d === "左" ? _0x4172ba : _0xf8ae55 - _0x5e7584 + _0x4172ba);
+    const _0x4318db = shuffle(Array.from({
+      length: _0xf8ae55
+    }, (_0x401ebb, _0x4a9632) => _0x4a9632).filter(_0x273fe4 => !_0xbe6b49.includes(_0x273fe4)), _0x7595c6);
+    const _0x45d911 = _0x4318db[0];
+    const _0x155bc6 = _0x4318db[1];
+    _0x137b3f("一共有（\u3000）" + _0x9ae85d.unit + _0x9ae85d.name + "。", _0xf8ae55);
+    _0x260153("在从左边数的第" + (_0x45d911 + 1) + _0x9ae85d.unit + _0x9ae85d.name + "下面画上△。", "triangle", [_0x45d911], "ordinal");
+    _0x260153("把" + _0x17763d + "边的" + _0x5e7584 + _0x9ae85d.unit + _0x9ae85d.name + "圈起来。", "group", _0xbe6b49, "count");
+    _0x260153("在从右边数的第" + (_0xf8ae55 - _0x155bc6) + _0x9ae85d.unit + _0x9ae85d.name + "下面画上○。", "circle", [_0x155bc6], "ordinal");
+  } else if (_0x550e27 === "basic") {
+    if (_0x58f903 === "solids") {
+      _0x58f903 = "animals";
+      _0x1de83b = ORDINAL_ART.filter(_0x172f74 => _0x172f74.theme === _0x58f903);
+    }
+    _0xf8ae55 = Math.min(_0xf8ae55, _0x1de83b.length);
+    _0x3fbb3f = shuffle(_0x1de83b, _0x7595c6).slice(0, _0xf8ae55).map(_0x37412c => _0x37412c.id);
+    const _0x3dbe04 = shuffle(Array.from({
+      length: _0xf8ae55
+    }, (_0x12e3df, _0x195b54) => _0x195b54), _0x7595c6);
+    const _0x572c8c = _0x3dbe04[0];
+    const _0x5d8f17 = _0x3dbe04[1];
+    const _0x420ef2 = pick(["左", "右"], _0x7595c6);
+    const _0x4ca7d9 = _0x420ef2 === "左" ? "右" : "左";
+    const _0x2356e0 = _0x58f903 === "animals" ? "只小动物" : "个水果";
+    _0x137b3f("一共有（\u3000）" + _0x2356e0 + "。", _0xf8ae55);
+    _0x137b3f("从" + _0x420ef2 + "边数，" + ordinalItem(_0x3fbb3f[_0x572c8c]).name + "排第（\u3000）。", _0x420ef2 === "左" ? _0x572c8c + 1 : _0xf8ae55 - _0x572c8c, "ordinal");
+    _0x137b3f(ordinalItem(_0x3fbb3f[_0x5d8f17]).name + "的" + _0x4ca7d9 + "边有（\u3000）" + _0x2356e0 + "。", _0x4ca7d9 === "左" ? _0x5d8f17 : _0xf8ae55 - _0x5d8f17 - 1);
+    _0x1dfb60 = {
+      target: _0x572c8c,
+      neighbor: _0x5d8f17,
+      direction: _0x420ef2,
+      side: _0x4ca7d9
+    };
+  } else {
+    const _0x3cd471 = shuffle(_0x1de83b, _0x7595c6);
+    const _0x4c1bb9 = _0x3cd471[0];
+    const _0x199421 = _0x3cd471[1];
+    const _0x39846b = _0x3cd471[2];
+    _0x3fbb3f = shuffle([_0x4c1bb9.id, _0x4c1bb9.id, _0x39846b.id, ...Array(_0xf8ae55 - 3).fill(_0x199421.id)], _0x7595c6);
+    const _0xf38cce = _0x3fbb3f.map((_0x31a7a8, _0x146616) => _0x31a7a8 === _0x4c1bb9.id ? _0x146616 : -1).filter(_0x37ef7e => _0x37ef7e >= 0);
+    const _0x1bdd7c = _0x3fbb3f.indexOf(_0x39846b.id);
+    _0x137b3f("一共有（\u3000）" + _0x4c1bb9.unit + _0x4c1bb9.name + "。", 2);
+    _0x137b3f("从左边数，第（\u3000）" + _0x4c1bb9.unit + "和第（\u3000）" + _0x4c1bb9.unit + "是" + _0x4c1bb9.name + "。", _0xf38cce.map(_0xb7860a => _0xb7860a + 1), "ordinal");
+    _0x137b3f("从右边数，第（\u3000）" + _0x39846b.unit + "是" + _0x39846b.name + "。", _0xf8ae55 - _0x1bdd7c, "ordinal");
+  }
+  if (!_0x1a726e.some(_0x10dd69 => _0x10dd69.kind === "count") || !_0x1a726e.some(_0x207933 => _0x207933.kind === "ordinal")) {
+    throw Error("几和第几必须同时包含数量题和序号题。");
+  }
+  return {
+    form: _0x19f0e6,
+    variant: _0x550e27,
+    theme: _0x58f903,
+    count: _0xf8ae55,
+    items: _0x3fbb3f,
+    prompts: _0x1a726e,
+    marks: _0x1f1006,
+    ..._0x1dfb60
+  };
+}
+function ordinalPromptSVG(_0x3d700b, _0x3e4c15, _0x2aef7d, _0x456087, _0x354522, _0x23c1f4) {
+  const _0x3aa925 = 4.65;
+  const _0x40b5cc = _0x3d700b.text.split("（\u3000）");
+  let _0x2abeee = xml("（" + _0x354522 + "）") + xml(_0x40b5cc[0]);
+  for (let _0x8cc6a8 = 1; _0x8cc6a8 < _0x40b5cc.length; _0x8cc6a8++) {
+    _0x2abeee += "（" + (_0x23c1f4 ? "<tspan data-answer=\"true\" style=\"fill:#ff0000\">" + xml(_0x3d700b.values[_0x8cc6a8 - 1]) + "</tspan>" : "\u3000") + "）" + xml(_0x40b5cc[_0x8cc6a8]);
+  }
+  const _0x1da5b7 = comparisonExtent("（" + _0x354522 + "）" + _0x3d700b.text, _0x3aa925).width;
+  return "<text x=\"" + _0x3e4c15 + "\" y=\"" + _0x2aef7d + "\" font-size=\"" + Math.min(_0x3aa925, _0x3aa925 * _0x456087 / Math.max(_0x456087, _0x1da5b7)) + "\">" + _0x2abeee + "</text>";
+}
+function ordinalSVG(_0x222027, _0x16125b, _0x34708a, _0x3d6911, _0x19e38f, _0x45bf50, _0x256935 = false) {
+  const _0x3e8148 = 9;
+  const _0x212170 = _0x16125b + _0x3e8148;
+  const _0x53b5fa = _0x3d6911 - _0x3e8148 - 3;
+  const _0x21c5c3 = _0x53b5fa / _0x222027.count;
+  const _0x1c2350 = Math.min(14, _0x21c5c3 - 2);
+  const _0xaac512 = [];
+  let _0x380a39 = "<g data-ordinal-question=\"" + _0x45bf50 + "\" data-ordinal-form=\"" + _0x222027.form + "\"><g data-ordinal-diagram=\"true\">" + svgText(_0x16125b + 0.5, _0x34708a + 6, _0x45bf50 + ".", 4.5, "font-weight=\"bold\"");
+  if (_0x222027.form === "plates") {
+    const _0x415e27 = Math.min(31, _0x21c5c3 - 3);
+    _0x222027.plates.forEach((_0x321454, _0x339b29) => {
+      const _0x1e8888 = _0x212170 + _0x339b29 * _0x21c5c3 + (_0x21c5c3 - _0x415e27) / 2;
+      const _0x17af34 = _0x34708a + 2;
+      const _0xa57107 = _0x321454 > 2 ? _0x321454 - 1 : _0x321454;
+      const _0x5c7fa1 = Math.min(6.5, (_0x415e27 - 4) / _0xa57107);
+      const _0x1e03ae = _0x321454 > 2 ? 2 : 1;
+      _0x380a39 += "<g data-ordinal-plate=\"" + _0x339b29 + "\" data-fruit-count=\"" + _0x321454 + "\"><ellipse cx=\"" + (_0x1e8888 + _0x415e27 / 2) + "\" cy=\"" + (_0x17af34 + 12) + "\" rx=\"" + _0x415e27 / 2 + "\" ry=\"3.6\" fill=\"#e5f1eb\" stroke=\"#7f9e92\" stroke-width=\".35\"/><ellipse cx=\"" + (_0x1e8888 + _0x415e27 / 2) + "\" cy=\"" + (_0x17af34 + 11.7) + "\" rx=\"" + (_0x415e27 / 2 - 2) + "\" ry=\"2.3\" fill=\"#f7fbf7\" stroke=\"#b0c8bb\" stroke-width=\".2\"/>";
+      for (let _0x1f85f9 = 0; _0x1f85f9 < _0x321454; _0x1f85f9++) {
+        const _0x525327 = _0x321454 > 2 ? _0x1f85f9 === 0 ? 0 : 1 : 0;
+        const _0x35f5a8 = _0x321454 > 2 ? _0x525327 === 0 ? 1 : _0x321454 - 1 : _0x321454;
+        const _0x539908 = _0x321454 > 2 && _0x525327 === 1 ? _0x1f85f9 - 1 : _0x1f85f9;
+        const _0x4dafd9 = _0x1e8888 + (_0x415e27 - _0x35f5a8 * _0x5c7fa1) / 2 + _0x539908 * _0x5c7fa1;
+        const _0x54cef1 = _0x17af34 + 11.5 - _0x1e03ae * _0x5c7fa1 + _0x525327 * _0x5c7fa1;
+        _0x380a39 += "<g data-fruit-row=\"" + _0x525327 + "\" data-row-fruit-count=\"" + _0x35f5a8 + "\">" + ordinalObject(_0x222027.fruit, _0x4dafd9, _0x54cef1, _0x5c7fa1) + "</g>";
+      }
+      _0x380a39 += "</g>";
+      _0xaac512.push({
+        x: _0x1e8888,
+        y: _0x17af34 - 1,
+        w: _0x415e27,
+        h: 15
+      });
+    });
+  } else if (_0x222027.form === "hidden") {
+    const _0x2c4291 = _0x34708a + 7.5;
+    const _0x32a42d = Math.min(_0x1c2350, 9);
+    const _0x56cff6 = _0x212170 + _0x222027.speaker * _0x21c5c3 + _0x21c5c3 / 2;
+    const _0x17c4db = 53;
+    const _0x5daedb = Math.max(_0x16125b + 8, Math.min(_0x16125b + _0x3d6911 - _0x17c4db - 1, _0x56cff6 - 12));
+    _0x380a39 += "<path d=\"M" + _0x5daedb + " " + (_0x34708a + 0.4) + "h" + _0x17c4db + "v5.8H" + (_0x56cff6 + 2) + "l-2 2.2-.8-2.2H" + _0x5daedb + "Z\" fill=\"#fff7e7\" stroke=\"#b6a584\" stroke-width=\".3\"/>" + svgText(_0x5daedb + _0x17c4db / 2, _0x34708a + 4.5, "从右边数，我排第" + _0x222027.rank + "。", 3.5, "text-anchor=\"middle\"");
+    _0x222027.items.forEach((_0x2f5d8c, _0x10e3e4) => {
+      const _0x4f127e = _0x212170 + _0x10e3e4 * _0x21c5c3 + (_0x21c5c3 - _0x32a42d) / 2;
+      if (_0x10e3e4 < _0x222027.left || _0x10e3e4 >= _0x222027.count - _0x222027.right) {
+        _0x380a39 += "<g data-ordinal-visible=\"" + _0x10e3e4 + "\">" + ordinalObject(_0x2f5d8c, _0x4f127e, _0x2c4291, _0x32a42d) + "</g>";
+      }
+      _0xaac512.push({
+        x: _0x4f127e,
+        y: _0x2c4291,
+        w: _0x32a42d,
+        h: _0x32a42d
+      });
+    });
+    const _0x418815 = _0x212170 + _0x222027.left * _0x21c5c3 + 0.4;
+    const _0x586981 = _0x222027.hidden * _0x21c5c3 - 0.8;
+    _0x380a39 += "<g data-ordinal-cover=\"true\"><rect x=\"" + _0x418815 + "\" y=\"" + (_0x2c4291 + 0.8) + "\" width=\"" + _0x586981 + "\" height=\"9\" rx=\"1.5\" fill=\"#c5dcc5\" stroke=\"#719775\" stroke-width=\".35\"/>" + line(_0x418815 + 0.8, _0x2c4291 + 6.8, _0x418815 + _0x586981 - 0.8, _0x2c4291 + 6.8, "#87ae88", 0.3) + svgText(_0x418815 + _0x586981 / 2, _0x2c4291 + 6, "挡住了", 3.3, "text-anchor=\"middle\"") + "</g>";
+  } else {
+    _0x222027.items.forEach((_0x6906cf, _0x4c6a45) => {
+      const _0x768ff7 = _0x212170 + _0x4c6a45 * _0x21c5c3 + (_0x21c5c3 - _0x1c2350) / 2;
+      const _0x2d0bea = _0x34708a + 1.2;
+      _0x380a39 += "<g data-ordinal-object=\"" + _0x4c6a45 + "\">" + ordinalObject(_0x6906cf, _0x768ff7, _0x2d0bea, _0x1c2350) + "</g>";
+      _0xaac512.push({
+        x: _0x768ff7,
+        y: _0x2d0bea,
+        w: _0x1c2350,
+        h: _0x1c2350
+      });
+    });
+  }
+  if (_0x19e38f) {
+    for (const _0x14b79b of _0x222027.marks) {
+      const _0x507a0b = _0xaac512[_0x14b79b.indices[0]];
+      const _0x4c1104 = _0xaac512[_0x14b79b.indices[_0x14b79b.indices.length - 1]];
+      const _0x449cc8 = "#ff0000";
+      _0x380a39 += "<g data-answer-mark=\"true\" data-mark-kind=\"" + _0x14b79b.kind + "\" data-mark-indices=\"" + _0x14b79b.indices.join(",") + "\" fill=\"none\" stroke=\"" + _0x449cc8 + "\" stroke-width=\".5\">";
+      if (_0x14b79b.kind === "group") {
+        _0x380a39 += "<ellipse cx=\"" + (_0x507a0b.x + _0x4c1104.x + _0x4c1104.w) / 2 + "\" cy=\"" + (_0x507a0b.y + _0x507a0b.h / 2) + "\" rx=\"" + ((_0x4c1104.x + _0x4c1104.w - _0x507a0b.x) / 2 + 1.1) + "\" ry=\"" + (_0x507a0b.h / 2 + 1) + "\"/>";
+      } else {
+        const _0x29b3c2 = _0x507a0b.x + _0x507a0b.w / 2;
+        const _0x4d3f81 = _0x34708a + 17.2;
+        _0x380a39 += _0x14b79b.kind === "triangle" ? "<path d=\"M" + _0x29b3c2 + " " + (_0x4d3f81 - 1.8) + "l-1.6 2.6h3.2Z\"/>" : "<circle cx=\"" + _0x29b3c2 + "\" cy=\"" + (_0x4d3f81 - 0.3) + "\" r=\"1.3\"/>";
+      }
+      _0x380a39 += "</g>";
+    }
+  }
+  _0x380a39 += "</g>";
+  const _0x515429 = 25.5;
+  const _0x5442b6 = _0x222027.prompts.length === 4 ? 6.2 : 7;
+  if (!_0x256935) {
+    _0x222027.prompts.forEach((_0x164a1c, _0x28dea6) => _0x380a39 += ordinalPromptSVG(_0x164a1c, _0x16125b + 2, _0x34708a + _0x515429 + _0x28dea6 * _0x5442b6, _0x3d6911 - 4, _0x28dea6 + 1, _0x19e38f));
+  }
+  return _0x380a39 + "</g>";
+}
+function baseRowHeight(_0x43758c, _0x4677e2) {
+  if (_0x43758c[0] === "oral" && _0x4677e2.types.oral.on && !TYPE.some(_0x15631c => _0x15631c[0] !== "oral" && _0x4677e2.types[_0x15631c[0]].on)) {
+    return 9.48;
+  } else {
+    return _0x43758c[4];
+  }
+}
+function sectionHeight(_0x5328bb, _0x1b5d5d, _0x26b588) {
+  return 8 + Math.ceil(_0x1b5d5d / _0x5328bb[3]) * baseRowHeight(_0x5328bb, _0x26b588);
+}
+function requiredHeight(_0x5c0997) {
+  return 35 + TYPE.reduce((_0x1e7851, _0x4022ea) => _0x1e7851 + (_0x5c0997.types[_0x4022ea[0]].on ? sectionHeight(_0x4022ea, _0x5c0997.types[_0x4022ea[0]].count, _0x5c0997) : 0), 0);
+}
+function wholeRowCount(_0x457931, _0x4c2915, _0x2bc7e2) {
+  const _0x65d168 = TYPE.find(_0x5e75bf => _0x5e75bf[0] === _0x4c2915)[3];
+  return Math.max(_0x65d168, Math.min(Math.floor(100 / _0x65d168) * _0x65d168 * pagesPerCopy(_0x457931), Math.ceil((Number(_0x2bc7e2) || _0x65d168) / _0x65d168) * _0x65d168));
+}
+const MAX_WORKSHEET_PAGES = 20;
+const pagesPerCopy = _0x157190 => _0x157190.pages ?? 1;
+function readWorksheetPages(_0xd155fd) {
+  const _0x51f57a = Math.trunc(Number($("pages").value)) || 1;
+  _0xd155fd.pages = Math.min(MAX_WORKSHEET_PAGES, Math.max(1, _0x51f57a));
+}
+function changeWorksheetPages() {
+  try {
+    readSettings();
+    automaticCounts(config);
+    buildSettings();
+    saveSettings();
+    dirty = true;
+    render();
+  } catch (_0x229edf) {
+    dirty = true;
+    render();
+    toast(_0x229edf.message, true);
+  }
+}
+function worksheetHasHeader(_0x1aa344) {
+  return (_0x1aa344.bookletPage ?? 1) === 1;
+}
+function worksheetPageLabel(_0xea6a40) {
+  if (!_0xea6a40.bookletPage) {
+    return "";
+  }
+  const _0x15389a = _0xea6a40.config.batch > 1 ? "第" + _0xea6a40.serial + "份 · " : "";
+  return _0x15389a + "第" + _0xea6a40.bookletPage + "/" + pagesPerCopy(_0xea6a40.config) + "页";
+}
+function worksheetStatus(_0x3be4a5) {
+  const _0x362097 = _0x3be4a5.sections.reduce((_0x175aaf, _0x390709) => _0x175aaf + _0x390709.questions.length, 0);
+  const _0x5a5c3b = worksheetPageLabel(_0x3be4a5);
+  return "A4竖版 · " + (teacher ? "教师版" : "学生版") + " · " + _0x362097 + "题" + (_0x5a5c3b ? " · " + _0x5a5c3b : "") + (sheets.length > 1 ? " · 共" + sheets.length + "页" : "");
+}
+function worksheetAutoToast() {
+  const _0x169bc3 = pagesPerCopy(config);
+  toast(_0x169bc3 === 1 ? "已安排适合一页的题量" : "已按每份" + _0x169bc3 + "页安排题量");
+}
+function worksheetFits(_0xbd64ab, _0x218602, _0x200dec) {
+  let _0xabeda7 = 1;
+  let _0x402a38 = 0;
+  for (const _0x1bd74b of _0xbd64ab) {
+    let _0x2b9e17 = _0x1bd74b.header;
+    for (let _0x481ad4 = 0; _0x481ad4 < _0x1bd74b.rowCount; _0x481ad4++) {
+      const _0x52bfb3 = _0x1bd74b.heightAt(_0x481ad4);
+      if (_0x52bfb3 + _0x1bd74b.header > _0x200dec + 0.001) {
+        return false;
+      }
+      if (_0x402a38 + _0x2b9e17 + _0x52bfb3 > _0x200dec + 0.001) {
+        if (++_0xabeda7 > _0x218602) {
+          return false;
+        }
+        _0x402a38 = 0;
+        _0x2b9e17 = _0x1bd74b.header;
+      }
+      _0x402a38 += _0x2b9e17 + _0x52bfb3;
+      _0x2b9e17 = 0;
+    }
+  }
+  return true;
+}
+function worksheetPageRanges(_0x3697b1, _0x314704, _0x10d540) {
+  const _0x3e3f29 = [];
+  const _0xacea94 = [0];
+  for (const _0x2852f4 of _0x3697b1) {
+    for (let _0x35519e = 0; _0x35519e < _0x2852f4.rowCount; _0x35519e++) {
+      _0x3e3f29.push({
+        part: _0x2852f4,
+        index: _0x35519e
+      });
+      _0xacea94.push(_0xacea94[_0xacea94.length - 1] + _0x2852f4.heightAt(_0x35519e) + (_0x35519e === 0 ? _0x2852f4.header : 0));
+    }
+  }
+  const _0x59785f = _0x3e3f29.length;
+  if (_0x59785f < _0x314704) {
+    throw Error("当前题量不足以分成" + _0x314704 + "页，请增加题量或点击“自动题量”。");
+  }
+  let _0x56daad = Array(_0x59785f + 1).fill(Infinity);
+  _0x56daad[0] = 0;
+  const _0x3a9274 = [];
+  for (let _0x33fdf0 = 1; _0x33fdf0 <= _0x314704; _0x33fdf0++) {
+    const _0x29c41d = Array(_0x59785f + 1).fill(Infinity);
+    const _0x12b145 = Array(_0x59785f + 1).fill(-1);
+    for (let _0x53197a = _0x33fdf0; _0x53197a <= _0x59785f - (_0x314704 - _0x33fdf0); _0x53197a++) {
+      for (let _0x371291 = _0x53197a - 1; _0x371291 >= _0x33fdf0 - 1; _0x371291--) {
+        const _0x1713dc = _0x3e3f29[_0x371291];
+        const _0x112d5a = _0xacea94[_0x53197a] - _0xacea94[_0x371291] + (_0x1713dc.index > 0 ? _0x1713dc.part.header : 0);
+        if (_0x112d5a > _0x10d540 + 0.001) {
+          break;
+        }
+        const _0x1dc8fb = _0x56daad[_0x371291] + (_0x10d540 - _0x112d5a) ** 2 + (_0x1713dc.index > 0 ? 0.1 : 0);
+        if (_0x1dc8fb < _0x29c41d[_0x53197a]) {
+          _0x29c41d[_0x53197a] = _0x1dc8fb;
+          _0x12b145[_0x53197a] = _0x371291;
+        }
+      }
+    }
+    _0x56daad = _0x29c41d;
+    _0x3a9274.push(_0x12b145);
+  }
+  if (!Number.isFinite(_0x56daad[_0x59785f])) {
+    throw Error("题量排不进所选页数，请减少题量或点击“自动题量”。");
+  }
+  const _0x3b5ccb = [];
+  let _0x722aef = _0x59785f;
+  for (let _0x54dd76 = _0x314704 - 1; _0x54dd76 >= 0; _0x54dd76--) {
+    const _0x67d49a = _0x3a9274[_0x54dd76][_0x722aef];
+    const _0x5bec23 = [];
+    for (let _0x3b7bb2 = _0x67d49a; _0x3b7bb2 < _0x722aef; _0x3b7bb2++) {
+      const {
+        part: _0x326f55,
+        index: _0x49c100
+      } = _0x3e3f29[_0x3b7bb2];
+      const _0x461ea1 = _0x5bec23[_0x5bec23.length - 1];
+      if (_0x461ea1?.part === _0x326f55) {
+        _0x461ea1.end++;
+      } else {
+        _0x5bec23.push({
+          part: _0x326f55,
+          start: _0x49c100,
+          end: _0x49c100 + 1
+        });
+      }
+    }
+    _0x3b5ccb.unshift(_0x5bec23);
+    _0x722aef = _0x67d49a;
+  }
+  return _0x3b5ccb;
+}
+function improveWorksheetBalance(_0x440d45, _0x220585, _0x5c64b2) {
+  if (_0x440d45.length < 2) {
+    return;
+  }
+  const _0x358ced = _0x220585 * _0x5c64b2 / _0x440d45.length;
+  const _0x235c12 = _0x440d45.reduce((_0x3be0c2, _0x1ebfe0) => _0x3be0c2 + _0x1ebfe0.used, 0) - _0x220585 * 4;
+  let _0x3ee7a6 = _0x235c12 + _0x220585 * 4;
+  for (let _0x347dc2 = 0; _0x347dc2 < _0x440d45.length * 2; _0x347dc2++) {
+    let _0x257ab7 = null;
+    for (const _0x7a506d of _0x440d45) {
+      if (_0x7a506d.rowCount === _0x7a506d.maxRows || _0x7a506d.used >= _0x358ced) {
+        continue;
+      }
+      const _0x503eef = _0x7a506d.heightAt(_0x7a506d.rowCount);
+      const _0x198a14 = (_0x7a506d.used - _0x358ced) ** 2 - (_0x7a506d.used + _0x503eef - _0x358ced) ** 2;
+      if (_0x198a14 <= 0) {
+        continue;
+      }
+      _0x7a506d.rowCount++;
+      for (const _0x4bd707 of _0x440d45) {
+        if (_0x4bd707.used <= _0x7a506d.used || _0x4bd707.rowCount < 2) {
+          continue;
+        }
+        let _0x380a75 = 0;
+        const _0x45c3df = _0x4bd707.rowCount;
+        while (_0x4bd707.rowCount > 1) {
+          _0x380a75 += _0x4bd707.heightAt(--_0x4bd707.rowCount);
+          const _0x45fdc4 = _0x198a14 + (_0x4bd707.used - _0x358ced) ** 2 - (_0x4bd707.used - _0x380a75 - _0x358ced) ** 2;
+          if (_0x3ee7a6 + _0x503eef - _0x380a75 < _0x235c12 || _0x45fdc4 <= 0) {
+            break;
+          }
+          if ((!_0x257ab7 || _0x45fdc4 > _0x257ab7.score) && worksheetFits(_0x440d45, _0x220585, _0x5c64b2)) {
+            _0x257ab7 = {
+              receiver: _0x7a506d,
+              donor: _0x4bd707,
+              count: _0x45c3df - _0x4bd707.rowCount,
+              added: _0x503eef,
+              removed: _0x380a75,
+              score: _0x45fdc4
+            };
+          }
+        }
+        _0x4bd707.rowCount = _0x45c3df;
+      }
+      _0x7a506d.rowCount--;
+    }
+    if (!_0x257ab7) {
+      break;
+    }
+    _0x257ab7.receiver.rowCount++;
+    _0x257ab7.donor.rowCount -= _0x257ab7.count;
+    _0x257ab7.receiver.used += _0x257ab7.added;
+    _0x257ab7.donor.used -= _0x257ab7.removed;
+    _0x3ee7a6 += _0x257ab7.added - _0x257ab7.removed;
+  }
+}
+function planWorksheet(_0x49d67a, _0x382deb, _0x2b185d = false) {
+  const _0xbd6783 = pagesPerCopy(_0x49d67a);
+  const _0x2d449a = worksheetBudget(_0x49d67a);
+  const _0x5323ae = worksheetParts(_0x49d67a, _0x382deb);
+  if (!_0x5323ae.length) {
+    return [];
+  }
+  if (_0x49d67a.auto) {
+    for (const _0x3e9bc3 of _0x5323ae) {
+      _0x3e9bc3.rowCount = 1;
+      _0x3e9bc3.used = _0x3e9bc3.header + _0x3e9bc3.heightAt(0);
+    }
+    while (true) {
+      const _0x35d32a = _0x5323ae.filter(_0x1f39d9 => _0x1f39d9.rowCount < _0x1f39d9.maxRows).sort((_0x67bd05, _0x24a0f2) => _0x67bd05.used - _0x24a0f2.used);
+      let _0x20662b = false;
+      for (const _0x438b35 of _0x35d32a) {
+        _0x438b35.rowCount++;
+        if (worksheetFits(_0x5323ae, _0xbd6783, _0x2d449a)) {
+          _0x438b35.used += _0x438b35.heightAt(_0x438b35.rowCount - 1);
+          _0x20662b = true;
+          break;
+        }
+        _0x438b35.rowCount--;
+      }
+      if (!_0x20662b) {
+        break;
+      }
+    }
+    improveWorksheetBalance(_0x5323ae, _0xbd6783, _0x2d449a);
+    for (const _0x3e4142 of _0x5323ae) {
+      _0x49d67a.types[_0x3e4142.type].count = _0x3e4142.rowCount * _0x3e4142.cols;
+    }
+  } else {
+    for (const _0x360e9c of _0x5323ae) {
+      _0x360e9c.rowCount = Math.ceil(_0x49d67a.types[_0x360e9c.type].count / _0x360e9c.cols);
+    }
+  }
+  if (_0x2b185d) {
+    return [];
+  } else {
+    return worksheetPageRanges(_0x5323ae, _0xbd6783, _0x2d449a);
+  }
+}
+function worksheetPages(_0x5e094c, _0x3913c0, _0xdab318) {
+  const _0x2bc973 = new Map(_0x5e094c.sections.map((_0x6716e2, _0x2afdd8) => [_0x6716e2.type, {
+    ..._0x6716e2,
+    number: _0x2afdd8 + 1
+  }]));
+  return _0x3913c0.map((_0x3f92a0, _0x35f861) => ({
+    ..._0x5e094c,
+    serial: _0xdab318,
+    bookletPage: _0x35f861 + 1,
+    sections: _0x3f92a0.map(({
+      part: _0x4e0b37,
+      start: _0x1648c2,
+      end: _0x2b30cc
+    }) => {
+      const _0x568242 = _0x2bc973.get(_0x4e0b37.type);
+      const _0x5b9392 = _0x1648c2 * _0x4e0b37.cols;
+      let _0x5a1409 = _0x568242.questions.slice(_0x5b9392, _0x2b30cc * _0x4e0b37.cols);
+      if (_0x4e0b37.type === "oral") {
+        _0x5a1409 = _0x5a1409.map(_0x1bf0bb => ({
+          ..._0x1bf0bb,
+          slot: _0x1bf0bb.slot - _0x5b9392
+        }));
+      }
+      const _0x4d1429 = _0x568242.rows?.slice(_0x1648c2, _0x2b30cc);
+      const _0x199c92 = _0x4e0b37.header + (_0x4d1429 ? _0x4d1429.reduce((_0x232d0c, _0x47761b) => _0x232d0c + _0x47761b.height, 0) : (_0x2b30cc - _0x1648c2) * _0x4e0b37.heightAt(_0x1648c2));
+      return {
+        ..._0x568242,
+        questions: _0x5a1409,
+        rows: _0x4d1429,
+        height: _0x199c92,
+        questionOffset: _0x5b9392,
+        continued: _0x1648c2 > 0
+      };
+    })
+  }));
+}
+function worksheetBudget(_0x466a24) {
+  return 245;
+}
+function worksheetParts(_0x300e49) {
+  return TYPE.filter(_0x3b41bb => _0x300e49.types[_0x3b41bb[0]].on).map(_0x57c9ae => {
+    const _0x106f40 = _0x57c9ae[3];
+    const _0x2c3034 = baseRowHeight(_0x57c9ae, _0x300e49);
+    return {
+      type: _0x57c9ae[0],
+      cols: _0x106f40,
+      header: 8,
+      heightAt: () => _0x2c3034,
+      maxRows: Math.floor(100 / _0x106f40) * pagesPerCopy(_0x300e49)
+    };
+  });
+}
+function wordWorksheetPageLabel(_0x47fca9, _0x3997e3) {
+  const _0x2a2255 = worksheetPageLabel(_0x47fca9);
+  return "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"250\" w:lineRule=\"exact\"/><w:jc w:val=\"right\"/>" + (_0x3997e3 ? wordPageProperties() : "") + "</w:pPr>" + wordRun(_0x2a2255, 20) + "</w:p>";
+}
+function heading(_0x484172) {
+  if (_0x484172.type === "compare") {
+    return "在○里填“＞”“＜”或“＝”";
+  } else {
+    return _0x484172.label;
+  }
+}
+function worksheetHeading(_0x42b027) {
+  return heading(_0x42b027) + (_0x42b027.continued ? "（续）" : "");
+}
+function automaticCounts(_0x75459b) {
+  if (pagesPerCopy(_0x75459b) > 1) {
+    _0x75459b.auto = true;
+    planWorksheet(_0x75459b, undefined, true);
+    return;
+  }
+  const _0x2fa0fc = TYPE.filter(_0x5bd595 => _0x75459b.types[_0x5bd595[0]].on);
+  const _0x4470f5 = 245 - _0x2fa0fc.length * 8;
+  const _0x21c210 = _0x4470f5 / Math.max(1, _0x2fa0fc.length);
+  let _0x4b5aae = new Map([[0, {
+    score: 0,
+    rows: []
+  }]]);
+  for (const _0x4e5663 of _0x2fa0fc) {
+    const _0xc14340 = new Map();
+    const _0x190179 = baseRowHeight(_0x4e5663, _0x75459b);
+    const _0x4b281e = Math.min(Math.floor(100 / _0x4e5663[3]), Math.floor(_0x4470f5 / _0x190179));
+    for (const [_0x5ee4cb, _0x2ec6f4] of _0x4b5aae) {
+      for (let _0x2b4ac8 = 1; _0x2b4ac8 <= _0x4b281e && _0x5ee4cb + _0x2b4ac8 * _0x190179 <= _0x4470f5; _0x2b4ac8++) {
+        const _0x438ef8 = _0x5ee4cb + _0x2b4ac8 * _0x190179;
+        const _0x27a23d = _0x2ec6f4.score + (_0x2b4ac8 * _0x190179 - _0x21c210) ** 2;
+        const _0x4298cd = _0xc14340.get(_0x438ef8);
+        if (!_0x4298cd || _0x27a23d < _0x4298cd.score) {
+          _0xc14340.set(_0x438ef8, {
+            score: _0x27a23d,
+            rows: [..._0x2ec6f4.rows, _0x2b4ac8]
+          });
+        }
+      }
+    }
+    _0x4b5aae = _0xc14340;
+  }
+  if (_0x2fa0fc.length && _0x4b5aae.size) {
+    const _0x369f63 = _0x4b5aae.get(Math.max(..._0x4b5aae.keys()));
+    _0x2fa0fc.forEach((_0x199bfb, _0x4abec7) => _0x75459b.types[_0x199bfb[0]].count = _0x369f63.rows[_0x4abec7] * _0x199bfb[3]);
+  }
+  _0x75459b.auto = true;
+}
+function validateConfig(_0x37ed72) {
+  if (!TYPE.some(_0x29f9dd => _0x37ed72.types[_0x29f9dd[0]].on)) {
+    throw Error("请至少选择一种题型。");
+  }
+  if (!Number.isInteger(_0x37ed72.batch) || _0x37ed72.batch < 1 || _0x37ed72.batch > 60) {
+    throw Error("份数请填1～60的整数。");
+  }
+  if (!_0x37ed72.title.trim()) {
+    throw Error("请填写练习标题。");
+  }
+  for (const _0x428d18 of TYPE) {
+    if (_0x37ed72.types[_0x428d18[0]].on && (!Number.isInteger(_0x37ed72.types[_0x428d18[0]].count) || _0x37ed72.types[_0x428d18[0]].count < 1 || _0x37ed72.types[_0x428d18[0]].count > pagesPerCopy(_0x37ed72) * 100)) {
+      throw Error(_0x428d18[1] + "题量请填1～" + pagesPerCopy(_0x37ed72) * 100 + "的整数。");
+    }
+  }
+  for (const [_0xe46ecb, _0x646a19, _0xbc402d] of [["oral", "operation", "口算"], ["compare", "compareMode", "比较"], ["ordinal", "ordinalMode", "几和第几"], ["picture", "pictureMode", "图题"]]) {
+    if (_0x37ed72.types[_0xe46ecb].on && !activeForms(getScope(_0x37ed72, _0xe46ecb), _0x37ed72[_0x646a19], _0xe46ecb).length) {
+      throw Error("请在“细项”中至少勾选一种当前范围可用的" + _0xbc402d + "形式。");
+    }
+  }
+  if (_0x37ed72.types.writing.on && !_0x37ed72.digits.length) {
+    throw Error("请至少选择一个书写数字。");
+  }
+  if (pagesPerCopy(_0x37ed72) === 1 && requiredHeight(_0x37ed72) > 280) {
+    throw Error("题量超过一页A4容量，请减少题量，或点击“自动题量”。");
+  }
+}
+function buildSheet(_0x64cda2, _0x35257b, _0x36e4a6) {
+  validateConfig(_0x64cda2);
+  const _0x51a6ef = rng(_0x35257b);
+  const _0x20a5ab = [];
+  const _0x13432c = true;
+  for (const _0x10447e of TYPE) {
+    let _0x53609b = _0x10447e[0];
+    let _0x5a9fcd = _0x64cda2.types[_0x53609b];
+    if (!_0x5a9fcd.on) {
+      continue;
+    }
+    let _0xb04920 = getScope(_0x64cda2, _0x53609b);
+    let _0x54fb36;
+    if (_0x53609b === "oral") {
+      _0x54fb36 = oralQuestions(_0xb04920, _0x5a9fcd.count, _0x51a6ef, _0x64cda2, _0x13432c);
+    }
+    if (_0x53609b === "compare") {
+      _0x54fb36 = compareQuestions(_0xb04920, _0x5a9fcd.count, _0x51a6ef, _0x64cda2.compareMode, _0x13432c);
+    }
+    if (_0x53609b === "split") {
+      _0x54fb36 = splitQuestions(_0xb04920, _0x5a9fcd.count, _0x51a6ef, _0x13432c);
+    }
+    if (_0x53609b === "ordinal") {
+      _0x54fb36 = ordinalQuestions(_0xb04920, _0x5a9fcd.count, _0x51a6ef, _0x64cda2.ordinalMode);
+    }
+    if (_0x53609b === "picture") {
+      _0x54fb36 = pictureQuestions(_0xb04920, _0x5a9fcd.count, _0x51a6ef, _0x64cda2.pictureMode, _0x13432c);
+    }
+    if (_0x53609b === "story") {
+      _0x54fb36 = storyQuestions(_0xb04920, _0x5a9fcd.count, _0x51a6ef);
+    }
+    if (_0x53609b === "writing") {
+      let _0x3ca1c8 = _0x64cda2.digits.slice().sort((_0x90d4b8, _0x273554) => _0x90d4b8 - _0x273554);
+      _0x54fb36 = Array.from({
+        length: _0x5a9fcd.count
+      }, (_0x10ad58, _0xf13c44) => ({
+        number: _0x3ca1c8[_0xf13c44 % _0x3ca1c8.length]
+      }));
+    }
+    _0x20a5ab.push({
+      type: _0x53609b,
+      label: _0x10447e[1],
+      scope: _0xb04920.id,
+      questions: _0x54fb36,
+      height: sectionHeight(_0x10447e, _0x54fb36.length, _0x64cda2)
+    });
+  }
+  return {
+    seed: _0x35257b,
+    serial: _0x36e4a6,
+    config: clone(_0x64cda2),
+    sections: _0x20a5ab
+  };
+}
+const DIGIT_MODELS = {
+  "6": {
+    left: 75,
+    width: 110,
+    paths: ["M 166.108 21.9 C 117.256 26.224 76.9 101.894 76.9 179.726 C 76.9 211.965 100.674 238.1 130.0 238.1 C 159.326 238.1 183.1 211.965 183.1 179.726 C 183.1 147.487 159.326 121.352 130.0 121.352 C 100.674 121.352 76.9 147.487 76.9 179.726"]
+  },
+  "7": {
+    left: 75,
+    width: 110,
+    paths: ["M 76.9 26.224 C 110.884 26.224 146.992 26.224 183.1 26.224 C 157.612 92.165 120.442 178.645 104.512 238.1"]
+  },
+  "8": {
+    left: 75,
+    width: 110,
+    paths: ["M 169.1026 37.7309 C 160.14 27.594 147.985 21.9 135.31 21.9 C 108.916 21.9 87.52 46.099 87.52 75.95 C 87.52 100.813 106.636 117.028 130.0 130.0 C 156.55 144.053 183.1 154.199 183.1 184.05 C 183.1 213.901 159.326 238.1 130.0 238.1 C 100.674 238.1 76.9 213.901 76.9 184.05 C 76.9 154.199 103.45 144.053 130.0 130.0 C 156.55 115.947 183.1 105.801 183.1 75.95 C 183.1 61.615 177.506 47.222 169.103 37.731"]
+  },
+  "9": {
+    left: 75,
+    width: 110,
+    paths: ["M 183.1 68.383 C 183.1 54.189 177.506 41.374 167.547 32.757 C 157.589 24.139 144.083 20.425 130.0 22.432 C 115.917 24.439 102.411 32.002 92.453 43.458 C 82.494 54.914 76.9 69.323 76.9 83.517 C 76.9 97.711 82.494 110.526 92.453 119.143 C 102.411 127.761 115.917 131.475 130.0 129.468 C 144.083 127.461 157.589 119.898 167.547 108.442 C 177.506 96.986 183.1 82.577 183.1 68.383 C 183.1 102.975 142.744 178.645 104.512 238.1"]
+  },
+  "10": {
+    left: 20,
+    width: 220,
+    paths: ["M 105.798 21.9 C 81.018 93.967 56.238 166.033 31.458 238.1", "M 212.4281 23.5423 C 200.369 18.564 185.915 25.005 172.244 41.45 C 158.573 57.894 146.807 82.994 139.532 111.229 C 132.258 139.463 130.072 168.519 133.455 192.004 C 136.838 215.489 145.513 231.479 157.572 236.458 C 169.631 241.436 184.085 234.995 197.756 218.55 C 211.427 202.106 223.193 177.006 230.468 148.771 C 237.742 120.537 239.928 91.481 236.545 67.996 C 233.162 44.511 224.487 28.521 212.428 23.542"]
+  },
+  "1": {
+    left: 20,
+    width: 110,
+    paths: ["M 105.798 21.9 C 81.018 93.967 56.238 166.033 31.458 238.1"]
+  },
+  "0": {
+    left: 130,
+    width: 110,
+    paths: ["M 212.4281 23.5423 C 200.369 18.564 185.915 25.005 172.244 41.45 C 158.573 57.894 146.807 82.994 139.532 111.229 C 132.258 139.463 130.072 168.519 133.455 192.004 C 136.838 215.489 145.513 231.479 157.572 236.458 C 169.631 241.436 184.085 234.995 197.756 218.55 C 211.427 202.106 223.193 177.006 230.468 148.771 C 237.742 120.537 239.928 91.481 236.545 67.996 C 233.162 44.511 224.487 28.521 212.428 23.542"]
+  },
+  "2": {
+    left: 75,
+    width: 110,
+    paths: ["M 80.1765 57.3099 C 93.1176 23.8596 116.4118 16.1404 144.8824 29.0058 C 173.3529 41.8713 185.0 65.0292 177.2353 94.6199 C 168.1765 143.5088 119.0 192.3977 77.5882 230.9942 L 181.1176 230.9942"]
+  },
+  "3": {
+    left: 75,
+    width: 110,
+    paths: ["M 89.0698 55.814 C 87.7907 32.7907 106.9767 23.8372 124.8837 23.8372 C 160.6977 18.7209 183.7209 41.7442 182.4419 75.0 C 182.4419 108.2558 161.9767 126.1628 126.1628 128.7209 C 161.9767 130.0 181.1628 147.907 182.4419 183.7209 C 183.7209 216.9767 159.4186 236.1628 124.8837 236.1628 C 98.0233 236.1628 83.9535 220.814 78.8372 200.3488"]
+  },
+  "4": {
+    left: 75,
+    width: 110,
+    paths: ["M 131.0377 30.7843 L 79.1509 170.9804 L 180.8491 170.9804", "M 174.6226 69.6078 L 118.5849 237.8431"]
+  },
+  "5": {
+    left: 75,
+    width: 110,
+    paths: ["M 104.2553 27.8107 L 86.7021 129.3491 C 110.1064 111.1243 149.8936 116.3314 169.7872 143.6686 C 194.3617 181.4201 174.4681 228.284 138.1915 233.4911 C 106.5957 238.6982 84.3617 221.7751 78.5106 194.4379", "M 99.5745 56.4497 L 165.1064 56.4497"]
+  }
+};
+function svgText(_0xfe9b, _0xdbab7d, _0x20d183, _0x2cb938 = 6, _0x23dc8b = "") {
+  return "<text x=\"" + _0xfe9b + "\" y=\"" + _0xdbab7d + "\" font-size=\"" + _0x2cb938 + "\" " + _0x23dc8b + ">" + xml(_0x20d183) + "</text>";
+}
+function line(_0x2e4049, _0x1d2bb0, _0x135ce2, _0x59cc1d, _0x5c0ebf = "#111", _0x33246f = 0.3, _0x3c236b = "") {
+  return "<line x1=\"" + _0x2e4049 + "\" y1=\"" + _0x1d2bb0 + "\" x2=\"" + _0x135ce2 + "\" y2=\"" + _0x59cc1d + "\" stroke=\"" + _0x5c0ebf + "\" stroke-width=\"" + _0x33246f + "\" " + (_0x3c236b ? "stroke-dasharray=\"" + _0x3c236b + "\"" : "") + "/>";
+}
+function box(_0x9a9b33, _0x27471e, _0x43a28f = 6, _0x3ee3bf = 7, _0x5e19d5 = "", _0x47d29d = false) {
+  return "<rect x=\"" + _0x9a9b33 + "\" y=\"" + _0x27471e + "\" width=\"" + _0x43a28f + "\" height=\"" + _0x3ee3bf + "\" fill=\"white\" stroke=\"#111\" stroke-width=\".3\"/>" + (_0x5e19d5 !== "" ? svgText(_0x9a9b33 + _0x43a28f / 2, _0x27471e + _0x3ee3bf * 0.79, _0x5e19d5, 5.5, "text-anchor=\"middle\"" + (_0x47d29d ? " data-answer=\"true\"" : "")) : "");
+}
+function outlineObject(_0x1b1f5c, _0x145009, _0x43ffaa, _0x1399b2 = 6) {
+  const _0x145258 = ordinalItem(_0x1b1f5c);
+  if (_0x145258 && (_0x145258.theme === "animals" || _0x145258.theme === "fruit")) {
+    return ordinalObject(_0x1b1f5c, _0x145009, _0x43ffaa, _0x1399b2);
+  }
+  return "<g transform=\"translate(" + _0x145009 + " " + _0x43ffaa + ") scale(" + _0x1399b2 / 100 + ")\" fill=\"white\" stroke=\"#151515\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">" + ITEMS.find(_0xd0f233 => _0xd0f233.id === _0x1b1f5c).path + "</g>";
+}
+function pictureColumns(_0x13f48e) {
+  if (_0x13f48e === 4) {
+    return 3;
+  } else {
+    return Math.ceil(_0x13f48e / 2);
+  }
+}
+function objectGrid(_0x5c5d90, _0x1a7172, _0x55b53e = 7.4, _0x149f71 = false) {
+  const _0x580691 = 0.8;
+  const _0x2e36cd = _0x149f71 ? _0x5c5d90 : Math.min(_0x5c5d90, Math.max(pictureColumns(_0x5c5d90), Math.floor((_0x1a7172 + _0x580691) / (_0x55b53e + _0x580691))));
+  const _0xb20242 = Math.min(_0x55b53e, (_0x1a7172 - _0x580691 * (_0x2e36cd - 1)) / _0x2e36cd);
+  const _0x18a631 = Math.ceil(_0x5c5d90 / _0x2e36cd);
+  return {
+    cols: _0x2e36cd,
+    rows: _0x18a631,
+    gap: _0x580691,
+    size: _0xb20242,
+    width: _0x2e36cd * _0xb20242 + (_0x2e36cd - 1) * _0x580691,
+    height: _0x18a631 * _0xb20242 + (_0x18a631 - 1) * 1.1
+  };
+}
+function groupObjects(_0x22b175, _0x1eddd0, _0x30c575, _0x3d3f66, _0x3bd8ab = 74, _0xc32fff = 7.4) {
+  if (!_0x1eddd0) {
+    return svgText(_0x30c575 + _0x3bd8ab / 2, _0x3d3f66 + 6, "0", 5, "text-anchor=\"middle\"");
+  }
+  const _0x11965b = objectGrid(_0x1eddd0, _0x3bd8ab, _0xc32fff);
+  const _0x337ff5 = _0x11965b.rows === 2 ? _0x1eddd0 - _0x11965b.cols : _0x1eddd0;
+  let _0x19a602 = "";
+  for (let _0x25f992 = 0; _0x25f992 < _0x1eddd0; _0x25f992++) {
+    const _0x32c998 = _0x25f992 < _0x337ff5 ? 0 : 1;
+    const _0x5dda56 = _0x32c998 === 0 ? _0x337ff5 : _0x11965b.cols;
+    const _0xc7e641 = _0x32c998 === 0 ? _0x25f992 : _0x25f992 - _0x337ff5;
+    const _0x9035 = _0x5dda56 * _0x11965b.size + (_0x5dda56 - 1) * _0x11965b.gap;
+    const _0x58207f = _0x30c575 + (_0x3bd8ab - _0x9035) / 2 + _0xc7e641 * (_0x11965b.size + _0x11965b.gap);
+    const _0x2eecee = _0x3d3f66 + _0x32c998 * (_0x11965b.size + 1.1);
+    _0x19a602 += "<g data-picture-object=\"" + _0x25f992 + "\" data-object-size=\"" + _0x11965b.size + "\">" + outlineObject(_0x22b175, _0x58207f, _0x2eecee, _0x11965b.size) + "</g>";
+  }
+  return _0x19a602;
+}
+function pictureGroupLayout(_0x1b20ee, _0x1cccbc) {
+  const _0x27cb26 = _0x1b20ee.length === 2 ? 12 : 9;
+  const _0x6a9cfa = _0x1b20ee.map(pictureColumns);
+  const _0x30f22b = _0x6a9cfa.reduce((_0xbae314, _0x1ff994) => _0xbae314 + _0x1ff994, 0);
+  const _0x1edd8c = _0x1cccbc - _0x27cb26 * (_0x1b20ee.length - 1);
+  const _0x25dd62 = Math.min(7.4, (_0x1edd8c - (_0x30f22b - _0x1b20ee.length) * 0.8) / _0x30f22b);
+  const _0x8c0e07 = _0x6a9cfa.map(_0x123726 => _0x123726 * _0x25dd62 + (_0x123726 - 1) * 0.8);
+  const _0x1e169e = (_0x1edd8c - _0x8c0e07.reduce((_0x46757b, _0x2a6aaa) => _0x46757b + _0x2a6aaa, 0)) / _0x1b20ee.length;
+  return {
+    gap: _0x27cb26,
+    size: _0x25dd62,
+    widths: _0x8c0e07.map(_0x53e8fd => _0x53e8fd + _0x1e169e)
+  };
+}
+function removalObjects(_0x593c45, _0x32cffd, _0x44223b, _0x5e7a5f) {
+  const _0x41f9b7 = _0x593c45.kind === "chainSub" ? _0x593c45.c : _0x593c45.removalStyle === "frame" ? _0x593c45.b : 0;
+  const _0x212cbb = _0x593c45.kind === "chainSub" ? _0x593c45.b : _0x41f9b7 ? 0 : _0x593c45.b;
+  let _0x211d27 = objectGrid(_0x593c45.a, _0x5e7a5f);
+  let _0x100c62 = Array.from({
+    length: _0x593c45.a
+  }, (_0x4b1a2c, _0x2f903c) => ({
+    col: _0x2f903c % _0x211d27.cols,
+    row: Math.floor(_0x2f903c / _0x211d27.cols)
+  }));
+  const _0x1397d7 = _0x593c45.a - _0x41f9b7;
+  if (_0x41f9b7 && _0x100c62[_0x1397d7].row !== _0x100c62[_0x593c45.a - 1].row) {
+    _0x211d27 = objectGrid(Math.max(_0x1397d7, _0x41f9b7), _0x5e7a5f, 7.4, true);
+    _0x100c62 = Array.from({
+      length: _0x593c45.a
+    }, (_0x39478f, _0x1443b0) => _0x1443b0 < _0x1397d7 ? {
+      col: _0x1443b0,
+      row: 0
+    } : {
+      col: _0x1443b0 - _0x1397d7,
+      row: 1
+    });
+  }
+  let _0x45a5a5 = "<g data-picture-whole=\"true\">";
+  for (let _0x3f03c6 = 0; _0x3f03c6 < _0x593c45.a; _0x3f03c6++) {
+    const _0x53bbc7 = _0x100c62[_0x3f03c6];
+    const _0x227b18 = _0x32cffd + _0x53bbc7.col * (_0x211d27.size + _0x211d27.gap);
+    const _0x700782 = _0x44223b + _0x53bbc7.row * (_0x211d27.size + 1.1);
+    _0x45a5a5 += "<g data-picture-object=\"" + _0x3f03c6 + "\" data-object-size=\"" + _0x211d27.size + "\" data-removal-state=\"" + (_0x3f03c6 >= _0x1397d7 && _0x41f9b7 ? "frame" : _0x3f03c6 >= _0x593c45.answer && _0x3f03c6 < _0x593c45.answer + _0x212cbb ? "slash" : "kept") + "\">" + outlineObject(_0x593c45.item, _0x227b18, _0x700782, _0x211d27.size) + "</g>";
+    if (_0x3f03c6 >= _0x593c45.answer && _0x3f03c6 < _0x593c45.answer + _0x212cbb) {
+      _0x45a5a5 += "<g data-removal=\"slash\" data-object-index=\"" + _0x3f03c6 + "\">" + line(_0x227b18 - 0.1, _0x700782 + 0.1, _0x227b18 + _0x211d27.size, _0x700782 + _0x211d27.size, "#111", 0.5) + "</g>";
+    }
+  }
+  if (_0x41f9b7) {
+    const _0x1873ec = _0x100c62[_0x1397d7];
+    const _0x1e8fc1 = _0x100c62[_0x593c45.a - 1];
+    const _0x4ddbdf = 0.38;
+    const _0x13328c = _0x32cffd + _0x1873ec.col * (_0x211d27.size + _0x211d27.gap) - _0x4ddbdf;
+    const _0x8e9fbd = _0x44223b + _0x1873ec.row * (_0x211d27.size + 1.1) - _0x4ddbdf;
+    const _0x129073 = (_0x1e8fc1.col - _0x1873ec.col) * (_0x211d27.size + _0x211d27.gap) + _0x211d27.size + _0x4ddbdf * 2;
+    _0x45a5a5 += "<g data-removal=\"frame\" data-removed-count=\"" + _0x41f9b7 + "\"><rect x=\"" + _0x13328c + "\" y=\"" + _0x8e9fbd + "\" width=\"" + _0x129073 + "\" height=\"" + (_0x211d27.size + _0x4ddbdf * 2) + "\" fill=\"none\" stroke=\"#111\" stroke-width=\".35\" stroke-dasharray=\"1.4 1.1\"/></g>";
+  }
+  return _0x45a5a5 + "</g>";
+}
+function brace(_0x37f7aa, _0x2c8b4d, _0x5eb32f, _0x229159) {
+  return "<path d=\"M" + _0x37f7aa + " " + _0x2c8b4d + "Q" + _0x37f7aa + " " + (_0x2c8b4d + 2) + " " + (_0x37f7aa + 2) + " " + (_0x2c8b4d + 2) + "H" + (_0x37f7aa + _0x5eb32f / 2 - 2) + "Q" + (_0x37f7aa + _0x5eb32f / 2) + " " + (_0x2c8b4d + 2) + " " + (_0x37f7aa + _0x5eb32f / 2) + " " + (_0x2c8b4d + 4) + "Q" + (_0x37f7aa + _0x5eb32f / 2) + " " + (_0x2c8b4d + 2) + " " + (_0x37f7aa + _0x5eb32f / 2 + 2) + " " + (_0x2c8b4d + 2) + "H" + (_0x37f7aa + _0x5eb32f - 2) + "Q" + (_0x37f7aa + _0x5eb32f) + " " + (_0x2c8b4d + 2) + " " + (_0x37f7aa + _0x5eb32f) + " " + _0x2c8b4d + "\" stroke=\"#111\" fill=\"none\" stroke-width=\".35\"/>" + svgText(_0x37f7aa + _0x5eb32f / 2, _0x2c8b4d + 9, _0x229159, 4.4, "text-anchor=\"middle\"");
+}
+function equationSVG(_0x4b42b4, _0x56c526, _0x36cd1c, _0x159d5f, _0x57835b = false) {
+  const _0x23900f = _0x4b42b4.c === undefined ? [_0x4b42b4.a, _0x4b42b4.op, _0x4b42b4.b, "＝", _0x4b42b4.answer] : [_0x4b42b4.a, _0x4b42b4.op[0], _0x4b42b4.b, _0x4b42b4.op[1], _0x4b42b4.c, "＝", _0x4b42b4.answer];
+  let _0x382e80 = "";
+  for (let _0x5dc738 = 0; _0x5dc738 < _0x23900f.length; _0x5dc738++) {
+    let _0xe078a9 = _0x23900f[_0x5dc738];
+    if (typeof _0xe078a9 === "number") {
+      _0x382e80 += box(_0x56c526, _0x36cd1c - 6, 7, 7, _0x159d5f ? _0xe078a9 : "", _0x159d5f);
+      _0x56c526 += 9;
+    } else {
+      if (_0x57835b && (_0xe078a9 === "＋" || _0xe078a9 === "－")) {
+        _0x382e80 += "<circle data-picture-operator=\"true\" cx=\"" + (_0x56c526 + 3) + "\" cy=\"" + (_0x36cd1c - 2.35) + "\" r=\"3.25\" fill=\"white\" stroke=\"#111\" stroke-width=\".3\"/>";
+        if (_0x159d5f) {
+          _0x382e80 += svgText(_0x56c526 + 3, _0x36cd1c, _0xe078a9, 5.8, "text-anchor=\"middle\" data-answer=\"true\"");
+        }
+      } else {
+        _0x382e80 += svgText(_0x56c526, _0x36cd1c, _0xe078a9, 5.8);
+      }
+      _0x56c526 += 8;
+    }
+  }
+  return _0x382e80 + svgText(_0x56c526 + 1, _0x36cd1c, "（" + _0x4b42b4.unit + "）", 4.5);
+}
+function pictureSVG(_0x1b9e77, _0x113428, _0x198d00, _0x2d350c, _0x2447f9) {
+  let _0xe646c = "";
+  let _0x2a81b8 = _0x1b9e77.unit;
+  let _0x10f841 = _0x2d350c - 7;
+  if (_0x1b9e77.kind === "triple" || _0x1b9e77.kind === "add") {
+    const _0x58f00e = _0x1b9e77.kind === "triple" ? [_0x1b9e77.a, _0x1b9e77.b, _0x1b9e77.c] : [_0x1b9e77.a, _0x1b9e77.b];
+    const _0x97d4cb = pictureGroupLayout(_0x58f00e, _0x10f841);
+    let _0x278305 = _0x113428;
+    for (const [_0x15b995, _0x1bfe52] of _0x58f00e.entries()) {
+      _0xe646c += "<g data-add-group=\"" + _0x15b995 + "\" data-group-gap=\"" + _0x97d4cb.gap + "\">" + groupObjects(_0x1b9e77.item, _0x1bfe52, _0x278305, _0x198d00, _0x97d4cb.widths[_0x15b995], _0x97d4cb.size) + "</g>";
+      _0x278305 += _0x97d4cb.widths[_0x15b995] + _0x97d4cb.gap;
+    }
+    _0xe646c += brace(_0x113428, _0x198d00 + 19, _0x10f841, "？" + _0x2a81b8);
+  } else if (_0x1b9e77.kind === "subtract" || _0x1b9e77.kind === "chainSub") {
+    _0xe646c += removalObjects(_0x1b9e77, _0x113428, _0x198d00, _0x10f841);
+  } else {
+    const _0xed4424 = (_0x10f841 - 12) / 2;
+    const _0x3c351c = objectGrid(_0x1b9e77.b, _0xed4424);
+    _0xe646c += groupObjects(_0x1b9e77.item, _0x1b9e77.b, _0x113428, _0x198d00, _0xed4424);
+    _0xe646c += brace(_0x113428, _0x198d00 + 19, _0x10f841, "" + _0x1b9e77.a + _0x2a81b8) + svgText(_0x113428 + _0xed4424 + 12 + _0xed4424 / 2, _0x198d00 + _0x3c351c.height / 2, "？" + _0x2a81b8, 4.4, "text-anchor=\"middle\" dominant-baseline=\"central\" data-picture-unknown=\"true\"");
+  }
+  _0xe646c += equationSVG(_0x1b9e77, _0x113428 + 2, _0x198d00 + 36, _0x2447f9, true);
+  return _0xe646c;
+}
+function splitSVG(_0x4a842c, _0xfa3dc9, _0x39a091, _0x3270a6) {
+  let _0x492f85 = [_0x4a842c.total, _0x4a842c.left, _0x4a842c.right];
+  if (!_0x3270a6) {
+    _0x492f85[_0x4a842c.blank] = "";
+  }
+  return box(_0xfa3dc9 + 18, _0x39a091, 8, 7, _0x492f85[0], _0x3270a6 && _0x4a842c.blank === 0) + line(_0xfa3dc9 + 22, _0x39a091 + 7, _0xfa3dc9 + 9, _0x39a091 + 13) + line(_0xfa3dc9 + 22, _0x39a091 + 7, _0xfa3dc9 + 35, _0x39a091 + 13) + box(_0xfa3dc9 + 5, _0x39a091 + 13, 8, 7, _0x492f85[1], _0x3270a6 && _0x4a842c.blank === 1) + box(_0xfa3dc9 + 31, _0x39a091 + 13, 8, 7, _0x492f85[2], _0x3270a6 && _0x4a842c.blank === 2);
+}
+function storyLayout(_0x41bfd6, _0x15607a, _0x55bcb6) {
+  const _0x4cfe2d = 5.35;
+  const _0x2b248a = 3.15;
+  const _0x2f0b05 = _0x55bcb6 ? 6.5 : 5.4;
+  const _0x3ee1e3 = _0x55bcb6 ? 12.8 : 8;
+  const _0x42c840 = [[]];
+  let _0xd085b7 = 0;
+  const _0x3ee3eb = storyTokens(_0x41bfd6).map(_0x20a6fe => {
+    const _0x4e4038 = /\d/.test(_0x20a6fe.text) ? _0x20a6fe.text.length * 3.4 : _0x4cfe2d;
+    const _0x53ba69 = _0x55bcb6 && _0x20a6fe.py ? comparisonExtent(_0x20a6fe.py, _0x2b248a).width : 0;
+    return {
+      ..._0x20a6fe,
+      width: Math.max(_0x2f0b05, _0x4e4038 + 0.7, _0x53ba69 + 1.25)
+    };
+  });
+  for (let _0x2d9c80 = 0; _0x2d9c80 < _0x3ee3eb.length; _0x2d9c80++) {
+    const _0x388ee1 = _0x3ee3eb[_0x2d9c80];
+    const _0x17ae2b = _0x3ee3eb[_0x2d9c80 + 1];
+    const _0x181ecc = _0x388ee1.width + (_0x17ae2b && /^[？?]$/.test(_0x17ae2b.text) ? _0x17ae2b.width : 0);
+    if (_0xd085b7 + _0x181ecc > _0x15607a && _0x42c840[_0x42c840.length - 1].length) {
+      _0x42c840.push([]);
+      _0xd085b7 = 0;
+    }
+    _0x42c840[_0x42c840.length - 1].push({
+      ..._0x388ee1,
+      x: _0xd085b7 + _0x388ee1.width / 2
+    });
+    _0xd085b7 += _0x388ee1.width;
+  }
+  return {
+    rows: _0x42c840,
+    textSize: _0x4cfe2d,
+    pySize: _0x2b248a,
+    rowStep: _0x3ee1e3,
+    equationY: _0x55bcb6 ? Math.max(32, 9 + (_0x42c840.length - 1) * _0x3ee1e3 + 10.5) : 6 + (_0x42c840.length - 1) * _0x3ee1e3 + 11
+  };
+}
+function storySVG(_0x118ffa, _0x1c62f2, _0x3b03a5, _0x3a3c22, _0x3ba2e1, _0x1a68b0) {
+  const _0x3ac9e3 = storyLayout(_0x118ffa, _0x3a3c22, _0x1a68b0);
+  let _0x1d87c9 = "<g data-story=\"true\">";
+  _0x3ac9e3.rows.forEach((_0x2d1090, _0x5f4912) => {
+    const _0x169195 = _0x3b03a5 + (_0x1a68b0 ? 9 : 6) + _0x5f4912 * _0x3ac9e3.rowStep;
+    _0x2d1090.forEach(_0x2b08ed => {
+      _0x1d87c9 += svgText(_0x1c62f2 + _0x2b08ed.x, _0x169195, _0x2b08ed.text, _0x3ac9e3.textSize, "text-anchor=\"middle\" data-story-text=\"true\"");
+      if (_0x1a68b0 && _0x2b08ed.py) {
+        _0x1d87c9 += svgText(_0x1c62f2 + _0x2b08ed.x, _0x169195 - 6.2, _0x2b08ed.py, _0x3ac9e3.pySize, "text-anchor=\"middle\" data-pinyin=\"true\" data-row=\"" + _0x5f4912 + "\"");
+      }
+    });
+  });
+  _0x1d87c9 += equationSVG(_0x118ffa, _0x1c62f2 + 1, _0x3b03a5 + _0x3ac9e3.equationY, _0x3ba2e1);
+  if (_0x3ba2e1) {
+    _0x1d87c9 += svgText(_0x1c62f2 + 80, _0x3b03a5 + _0x3ac9e3.equationY, "答：" + _0x118ffa.answer + _0x118ffa.unit + "。", 5, "data-answer=\"true\"");
+  }
+  return _0x1d87c9 + "</g>";
+}
+function writingSVG(_0x3215cb, _0x4924a5, _0x4669f2, _0x42a24e, _0x2e6452) {
+  const _0xe6f1ed = 7.9;
+  const _0x49ce87 = 15.8;
+  const _0x31dc93 = DIGIT_MODELS[String(_0x3215cb)];
+  const _0x21d64d = _0x3215cb === 10 ? 2 : 1;
+  const _0x1b200d = Math.floor(_0x42a24e / _0xe6f1ed);
+  const _0x210271 = _0x21d64d + 1;
+  let _0x265840 = "<rect data-writing-grid=\"" + _0x3215cb + "\" data-day-cells=\"" + _0x1b200d + "\" x=\"" + _0x4924a5 + "\" y=\"" + _0x4669f2 + "\" width=\"" + _0x1b200d * _0xe6f1ed + "\" height=\"" + _0x49ce87 + "\" fill=\"white\" stroke=\"#666\" stroke-width=\".24\"/>";
+  _0x265840 += line(_0x4924a5, _0x4669f2 + _0x49ce87 / 2, _0x4924a5 + _0x1b200d * _0xe6f1ed, _0x4669f2 + _0x49ce87 / 2, "#aaa", 0.19, "1.2 1.1");
+  for (let _0x311474 = 1; _0x311474 < _0x1b200d; _0x311474++) {
+    _0x265840 += line(_0x4924a5 + _0x311474 * _0xe6f1ed, _0x4669f2, _0x4924a5 + _0x311474 * _0xe6f1ed, _0x4669f2 + _0x49ce87, "#999", 0.2, _0x21d64d === 2 && _0x311474 % _0x210271 === 1 ? "1.2 1.1" : "");
+  }
+  const _0x4d4fbd = Math.min(_0x2e6452 ? 5 : 1, Math.floor((_0x1b200d - _0x21d64d) / _0x210271) + 1);
+  for (let _0x3ed731 = 0; _0x3ed731 < _0x4d4fbd; _0x3ed731++) {
+    const _0xc3e6fb = _0x3ed731 * _0x210271;
+    const _0x327b30 = _0x4924a5 + _0xc3e6fb * _0xe6f1ed;
+    _0x265840 += "<g data-writing=\"" + _0x3215cb + "\" data-model=\"" + (_0x3ed731 === 0 ? "solid" : "trace") + "\" data-cell=\"" + _0xc3e6fb + "\" transform=\"translate(" + _0x327b30 + " " + _0x4669f2 + ") scale(" + _0xe6f1ed / 110 + ") translate(" + -_0x31dc93.left + " -20)\">" + _0x31dc93.paths.map(_0x20c7d4 => "<path d=\"" + _0x20c7d4 + "\" fill=\"none\" stroke=\"" + (_0x3ed731 === 0 ? "#222" : "#aaa") + "\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" " + (_0x3ed731 > 0 ? "stroke-dasharray=\"5.5 6.5\"" : "") + "/>").join("") + "</g>";
+  }
+  return _0x265840;
+}
+let comparisonMeasureCache = {};
+function comparisonExtent(_0x32ff87, _0x5e7fcf) {
+  const _0x201ba3 = $("paper");
+  const _0x2c7af9 = _0x201ba3.clientWidth + ":" + _0x5e7fcf + ":" + _0x32ff87;
+  if (comparisonMeasureCache[_0x2c7af9]) {
+    return comparisonMeasureCache[_0x2c7af9];
+  }
+  const _0x1179ea = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  _0x1179ea.textContent = _0x32ff87;
+  _0x1179ea.setAttribute("font-family", "KaiTi,楷体,STKaiti,SimSun,宋体,serif");
+  _0x1179ea.setAttribute("font-size", String(_0x5e7fcf));
+  _0x1179ea.setAttribute("opacity", "0");
+  _0x201ba3.appendChild(_0x1179ea);
+  const _0x172b1a = _0x1179ea.getBBox();
+  const _0x267772 = {
+    x: _0x172b1a.x,
+    width: _0x172b1a.width
+  };
+  _0x1179ea.remove();
+  comparisonMeasureCache[_0x2c7af9] = _0x267772;
+  return _0x267772;
+}
+function comparisonSVG(_0x2f7018, _0x4080ff, _0x2ad53e, _0x445875) {
+  const _0x317eb6 = 5.8;
+  const _0x228c84 = comparisonExtent(_0x2f7018.left.expr, _0x317eb6);
+  const _0xed6da1 = comparisonExtent(_0x2f7018.right.expr, _0x317eb6);
+  const _0x7f9407 = 3.25;
+  const _0x368cef = 2.2;
+  const _0x1a7c3e = _0x4080ff + _0x228c84.width + _0x368cef + _0x7f9407;
+  return "<g data-comparison=\"true\">" + svgText(_0x4080ff - _0x228c84.x, _0x2ad53e + 7, _0x2f7018.left.expr, _0x317eb6, "data-side=\"left\"") + "<circle cx=\"" + _0x1a7c3e + "\" cy=\"" + (_0x2ad53e + 5.1) + "\" r=\"" + _0x7f9407 + "\" fill=\"white\" stroke=\"#111\" stroke-width=\".3\"/>" + (_0x445875 ? svgText(_0x1a7c3e, _0x2ad53e + 7, _0x2f7018.answer, 5.5, "text-anchor=\"middle\" data-answer=\"true\"") : "") + svgText(_0x1a7c3e + _0x7f9407 + _0x368cef - _0xed6da1.x, _0x2ad53e + 7, _0x2f7018.right.expr, _0x317eb6, "data-side=\"right\"") + "</g>";
+}
+function oralSVG(_0x3c93f4, _0x4ade07, _0x1bfdc2, _0x19de4b, _0xb2dc76) {
+  if (_0x3c93f4.form !== "fill") {
+    const _0x18339a = _0x3c93f4.expr + "＝" + (_0xb2dc76 ? _0x3c93f4.answer : "");
+    const _0x3f7c86 = ORAL_LAST_COLUMN_FORMS.includes(_0x3c93f4.form) ? Math.min(6.35, (_0x19de4b - 3) * 6.35 / Math.max(1, comparisonExtent(_0x18339a, 6.35).width)) : 6.35;
+    return svgText(_0x4ade07, _0x1bfdc2 + 7, _0x3c93f4.expr + "＝", _0x3f7c86, "data-oral-form=\"" + xml(_0x3c93f4.form) + "\"").replace("</text>", _0xb2dc76 ? "<tspan data-answer=\"true\">" + xml(_0x3c93f4.answer) + "</tspan></text>" : "</text>");
+  }
+  const _0xc73c45 = _0x3c93f4.expr.replace("（\u3000）", _0xb2dc76 ? "（" + _0x3c93f4.answer + "）" : "（\u3000）");
+  const _0x3a9b53 = Math.min(6.35, (_0x19de4b - 3) * 6.35 / Math.max(1, comparisonExtent(_0xc73c45, 6.35).width));
+  const _0x2f9dff = _0x3c93f4.expr.split("（\u3000）");
+  const _0x475f15 = xml(_0x2f9dff[0]) + "（" + (_0xb2dc76 ? "<tspan data-answer=\"true\">" + _0x3c93f4.answer + "</tspan>" : "\u3000") + "）" + xml(_0x2f9dff[1]);
+  return "<g data-oral-fill=\"true\" data-oral-form=\"fill\"><text x=\"" + _0x4ade07 + "\" y=\"" + (_0x1bfdc2 + 7) + "\" font-size=\"" + _0x3a9b53 + "\">" + _0x475f15 + "</text></g>";
+}
+function sectionBody(_0x5592a9, _0x1658e2, _0xa16f25, _0x15df51, _0x22ebb8, _0x3730dc) {
+  const _0x5a8057 = TYPE.find(_0x2a162a => _0x2a162a[0] === _0x5592a9.type);
+  const _0x33daff = _0x5a8057[3];
+  const _0x3b8924 = _0x15df51 / _0x33daff;
+  const _0x2ad4c3 = _0x5592a9.type === "oral" ? oralColumnWidths(_0x5592a9, _0x3730dc, _0x15df51) : null;
+  let _0x51a9d8 = "";
+  _0x5592a9.questions.forEach((_0x3e0659, _0xb7974f) => {
+    const _0x4c5146 = _0x5592a9.type === "oral" ? _0x3e0659.slot ?? _0xb7974f : _0xb7974f;
+    const _0x34b71a = _0x4c5146 % _0x33daff;
+    const _0xdeff60 = _0x1658e2 + (_0x2ad4c3 ? _0x2ad4c3.slice(0, _0x34b71a).reduce((_0x1139b0, _0x2cd2b4) => _0x1139b0 + _0x2cd2b4, 0) + _0x34b71a * ORAL_COLUMN_GAP : _0x34b71a * _0x3b8924);
+    const _0x1b90e4 = _0x2ad4c3 ? _0x2ad4c3[_0x34b71a] : _0x3b8924;
+    const _0x32cb61 = _0xa16f25 + Math.floor(_0x4c5146 / _0x33daff) * (_0x5592a9.rowHeight ?? _0x5a8057[4]);
+    if (_0x5592a9.type === "oral") {
+      _0x51a9d8 += oralSVG(_0x3e0659, _0xdeff60, _0x32cb61, _0x1b90e4, _0x22ebb8);
+    }
+    if (_0x5592a9.type === "compare") {
+      _0x51a9d8 += comparisonSVG(_0x3e0659, _0xdeff60, _0x32cb61, _0x22ebb8);
+    }
+    if (_0x5592a9.type === "split") {
+      _0x51a9d8 += splitSVG(_0x3e0659, _0xdeff60 + 5, _0x32cb61, _0x22ebb8);
+    }
+    if (_0x5592a9.type === "ordinal") {
+      _0x51a9d8 += ordinalSVG(_0x3e0659, _0xdeff60, _0x32cb61, _0x3b8924, _0x22ebb8, (_0x5592a9.questionOffset || 0) + _0xb7974f + 1);
+    }
+    if (_0x5592a9.type === "picture") {
+      _0x51a9d8 += pictureSVG(_0x3e0659, _0xdeff60 + 2, _0x32cb61 + 1, _0x3b8924 - 3, _0x22ebb8);
+    }
+    if (_0x5592a9.type === "story") {
+      _0x51a9d8 += storySVG(_0x3e0659, _0xdeff60 + 1, _0x32cb61, _0x3b8924 - 4, _0x22ebb8, _0x3730dc.pinyin);
+    }
+    if (_0x5592a9.type === "writing") {
+      _0x51a9d8 += writingSVG(_0x3e0659.number, _0xdeff60 + 10, _0x32cb61 + 1, _0x3b8924 - 13, _0x3730dc.trace);
+    }
+  });
+  return _0x51a9d8;
+}
+function layoutSections(_0x10ef2e) {
+  const _0x4685cd = _0x10ef2e.sections.reduce((_0x111a48, _0x11b901) => _0x111a48 + _0x11b901.height, 0);
+  const _0x2ea05c = _0x10ef2e.sections.reduce((_0x544365, _0x4ec8cd) => _0x544365 + Math.ceil(_0x4ec8cd.questions.length / TYPE.find(_0x5b3e67 => _0x5b3e67[0] === _0x4ec8cd.type)[3]), 0);
+  const _0x24c5f2 = _0x10ef2e.config.auto && !_0x10ef2e.bookletPage ? Math.max(0, 245 - _0x4685cd) / Math.max(1, _0x2ea05c) : 0;
+  const _0x24117f = _0x10ef2e.config.auto ? 0 : Math.min(4, Math.max(0, 248 - _0x4685cd) / (_0x10ef2e.sections.length + 1));
+  let _0x20f0af = worksheetHasHeader(_0x10ef2e) ? 32 : 12;
+  return _0x10ef2e.sections.map((_0x1f8512, _0x3d7eb2) => {
+    const _0xf01c53 = TYPE.find(_0x2ef8f1 => _0x2ef8f1[0] === _0x1f8512.type);
+    const _0x305ecc = Math.ceil(_0x1f8512.questions.length / _0xf01c53[3]);
+    const _0x47e3bb = baseRowHeight(_0xf01c53, _0x10ef2e.config) + _0x24c5f2;
+    const _0x2c2a7d = 8 + _0x305ecc * _0x47e3bb;
+    const _0x46aa01 = {
+      ..._0x1f8512,
+      height: _0x2c2a7d,
+      rowHeight: _0x47e3bb,
+      x: 12,
+      y: _0x20f0af,
+      w: 186,
+      number: _0x1f8512.number ?? _0x3d7eb2 + 1
+    };
+    _0x20f0af += _0x2c2a7d + _0x24117f;
+    return _0x46aa01;
+  });
+}
+function innerSVG(_0x18e21b, _0x2ec3e0) {
+  let _0x3eda2e = _0x18e21b.config;
+  let _0x342f55 = "<rect width=\"210\" height=\"297\" fill=\"white\"/>";
+  if (worksheetHasHeader(_0x18e21b)) {
+    _0x342f55 += svgText(105, 19, _0x3eda2e.title, 8, "text-anchor=\"middle\" font-weight=\"bold\" textLength=\"" + Math.min(177, _0x3eda2e.title.length * 8) + "\" lengthAdjust=\"spacingAndGlyphs\"");
+    _0x342f55 += svgText(12, 28, "班级：________", 4.6) + svgText(60, 28, "姓名：________", 4.6) + svgText(108, 28, "日期：________", 4.6) + svgText(156, 28, "用时：_____分", 4.6);
+  }
+  const _0x571f49 = ["一", "二", "三", "四", "五", "六", "七"];
+  for (const _0x5a7dfe of layoutSections(_0x18e21b)) {
+    _0x342f55 += line(12, _0x5a7dfe.y + 1, 198, _0x5a7dfe.y + 1, "#111", 0.3) + svgText(12, _0x5a7dfe.y + 7, _0x571f49[_0x5a7dfe.number - 1] + "、" + worksheetHeading(_0x5a7dfe) + "。", 5.3, "font-weight=\"bold\"");
+    _0x342f55 += sectionBody(_0x5a7dfe, 12, _0x5a7dfe.y + 9, 186, _0x2ec3e0, _0x3eda2e);
+  }
+  const _0x7403e4 = worksheetPageLabel(_0x18e21b);
+  if (_0x7403e4) {
+    _0x342f55 += svgText(198, 288, _0x7403e4, 3.5, "text-anchor=\"end\"");
+  }
+  return _0x342f55;
+}
+const fontCSS = () => "text{font-family:KaiTi,楷体,STKaiti,SimSun,宋体,serif;fill:#111}[data-answer],[data-answer] text{fill:#ff0000}[data-answer] line{stroke:#ff0000}";
+function wordInk(_0x482279, _0x4f5567 = true, _0x32fb4d = false) {
+  if (!_0x4f5567) {
+    return _0x482279;
+  }
+  let _0x33bce1 = _0x482279.replace(/<w:rPr>([\s\S]*?)<\/w:rPr>/g, (_0x11237b, _0x331a90) => "<w:rPr>" + _0x331a90.replace(/<w:color\b[^>]*\/>/g, "") + "<w:color w:val=\"FF0000\"/></w:rPr>");
+  if (_0x32fb4d) {
+    _0x33bce1 = _0x33bce1.replace(/(w:(?:bottom|top)\b[^>]*w:color=")000000/g, "$1FF0000");
+  }
+  return _0x33bce1;
+}
+function fullSVG(_0x1bb370, _0x25cce5) {
+  return "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"210mm\" height=\"297mm\" viewBox=\"0 0 210 297\"><style>" + fontCSS() + "</style><g font-family=\"KaiTi,楷体,STKaiti,SimSun,宋体,serif\" fill=\"#111\">" + innerSVG(_0x1bb370, _0x25cce5) + "</g></svg>";
+}
+function render() {
+  if (!sheets.length) {
+    return;
+  }
+  resizePaper();
+  const _0x48ebf6 = sheets[index];
+  $("paper").innerHTML = "<g font-family=\"KaiTi,楷体,STKaiti,SimSun,宋体,serif\" fill=\"#111\">" + innerSVG(_0x48ebf6, teacher) + "</g>";
+  $("pageNumber").textContent = index + 1 + " / " + sheets.length;
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === sheets.length - 1;
+  $("student").classList.toggle("active", !teacher);
+  $("teacher").classList.toggle("active", teacher);
+  $("status").textContent = dirty ? "设置已修改，点击“一键出题”更新练习" : worksheetStatus(sheets[index]);
+  resizePaper();
+}
+function buildSettings() {
+  const _0x4d56ab = $("stage");
+  _0x4d56ab.innerHTML = SCOPES.map(_0x281bb3 => "<option value=\"" + _0x281bb3.id + "\">" + _0x281bb3.name + "</option>").join("");
+  _0x4d56ab.value = config.stage;
+  const _0x15d15e = "<option value=\"follow\">跟随范围</option>";
+  let _0x3a0bd4 = SCOPES.map(_0x1b4fe2 => "<option value=\"" + _0x1b4fe2.id + "\">" + _0x1b4fe2.name + "</option>").join("");
+  $("types").innerHTML = TYPE.map(_0xb2a02f => "<div class=\"type-row " + (config.types[_0xb2a02f[0]].on ? "" : "off") + "\" data-type=\"" + _0xb2a02f[0] + "\"><label><input type=\"checkbox\" data-on=\"" + _0xb2a02f[0] + "\" aria-label=\"选择" + _0xb2a02f[1] + "\" " + (config.types[_0xb2a02f[0]].on ? "checked" : "") + ">" + _0xb2a02f[1] + "</label><input data-count=\"" + _0xb2a02f[0] + "\" aria-label=\"" + _0xb2a02f[1] + "题量\" type=\"number\" min=\"" + _0xb2a02f[3] + "\" max=\"" + Math.floor(100 / _0xb2a02f[3]) * _0xb2a02f[3] * pagesPerCopy(config) + "\" step=\"" + _0xb2a02f[3] + "\" title=\"每次增减" + _0xb2a02f[3] + "题（一行）\" value=\"" + wholeRowCount(config, _0xb2a02f[0], config.types[_0xb2a02f[0]].count) + "\"><select data-scope=\"" + _0xb2a02f[0] + "\" aria-label=\"" + _0xb2a02f[1] + "范围\" " + (_0xb2a02f[0] === "writing" ? "disabled" : "") + ">" + (_0xb2a02f[0] === "writing" ? "<option value=\"follow\">0～10</option>" : _0x15d15e + _0x3a0bd4) + "</select></div>").join("");
+  TYPE.forEach(_0x2df11d => document.querySelector("[data-scope=\"" + _0x2df11d[0] + "\"]").value = config.types[_0x2df11d[0]].scope);
+  $("digits").innerHTML = Array.from({
+    length: 11
+  }, (_0x418d79, _0xf8fdc6) => "<button data-digit=\"" + _0xf8fdc6 + "\" aria-label=\"书写数字" + _0xf8fdc6 + "\" aria-pressed=\"" + config.digits.includes(_0xf8fdc6) + "\" class=\"" + (config.digits.includes(_0xf8fdc6) ? "active" : "") + "\">" + _0xf8fdc6 + "</button>").join("");
+  $("trace").checked = config.trace;
+  $("pinyin").checked = config.pinyin;
+  $("sheetTitle").value = config.title;
+  $("batch").value = config.batch;
+  $("pages").value = pagesPerCopy(config);
+  buildOperations();
+  $("auto").classList.toggle("active", config.auto);
+}
+function buildOperations() {
+  for (const [_0x17d79f, _0x3734f1, _0x53bfde, _0x3e3ca7] of [["oral", "operation", "operation", "口算"], ["compare", "compareMode", "compareMode", "比较"], ["ordinal", "ordinalMode", "ordinalMode", "几和第几"], ["picture", "pictureMode", "pictureMode", "图题"]]) {
+    config[_0x53bfde] = selectedForms(config[_0x53bfde], _0x17d79f);
+    const _0x54820b = allowedForms(getScope(config, _0x17d79f), _0x17d79f);
+    $(_0x3734f1).innerHTML = DETAIL_OPTIONS[_0x17d79f].map(([_0x9b886d, _0x1975fd]) => {
+      const _0x42cb95 = _0x54820b.includes(_0x9b886d);
+      return "<label class=\"" + (_0x42cb95 ? "" : "unavailable") + "\" " + (_0x42cb95 ? "" : "title=\"当前教学范围不适用\"") + "><input type=\"checkbox\" value=\"" + _0x9b886d + "\" aria-label=\"" + _0x3e3ca7 + "：" + _0x1975fd + "\" " + (_0x42cb95 && config[_0x53bfde].includes(_0x9b886d) ? "checked" : "") + " " + (_0x42cb95 ? "" : "disabled") + "><span>" + _0x1975fd + "</span></label>";
+    }).join("");
+  }
+  updateChainLayoutControls();
+}
+function updateChainLayoutControls() {
+  const _0x2db6b7 = config.operation.some(_0x5c1f0a => _0x5c1f0a.startsWith("chain"));
+  const _0x1b6f27 = config.operation.includes("fill");
+  $("chainLayout").style.display = _0x2db6b7 ? "" : "none";
+  $("chainFill").checked = config.chainLayout.fill !== false;
+  $("chainPlain").checked = !_0x1b6f27 || config.chainLayout.plain === true;
+  $("chainFillColumns").value = String(config.chainLayout.fillColumns === 0 ? 0 : (config.chainLayout.fillColumns || 1));
+  $("chainPlainColumns").value = String(config.chainLayout.plainColumns === 0 ? 0 : (config.chainLayout.plainColumns || 1));
+  $("chainFill").disabled = !_0x1b6f27;
+  $("chainFillColumns").disabled = !_0x1b6f27 || !$("chainFill").checked;
+  $("chainPlainColumns").disabled = !$("chainPlain").checked;
+}
+function readSettings() {
+  readWorksheetPages(config);
+  config.stage = $("stage").value;
+  for (const _0x460f09 of TYPE) {
+    const _0x5b0b3f = _0x460f09[0];
+    config.types[_0x5b0b3f].on = document.querySelector("[data-on=\"" + _0x5b0b3f + "\"]").checked;
+    config.types[_0x5b0b3f].count = wholeRowCount(config, _0x5b0b3f, document.querySelector("[data-count=\"" + _0x5b0b3f + "\"]").value);
+    config.types[_0x5b0b3f].scope = document.querySelector("[data-scope=\"" + _0x5b0b3f + "\"]").value;
+  }
+  config.operation = Array.from($("operation").querySelectorAll("input:checked")).map(_0x59b53b => _0x59b53b.value);
+  config.compareMode = Array.from($("compareMode").querySelectorAll("input:checked")).map(_0x326dc4 => _0x326dc4.value);
+  config.ordinalMode = Array.from($("ordinalMode").querySelectorAll("input:checked")).map(_0x5496e1 => _0x5496e1.value);
+  config.pictureMode = Array.from($("pictureMode").querySelectorAll("input:checked")).map(_0x221d4c => _0x221d4c.value);
+  if (!$("chainFill").disabled) {
+    config.chainLayout.fill = $("chainFill").checked;
+  }
+  if (!$("chainPlain").disabled) {
+    config.chainLayout.plain = $("chainPlain").checked;
+  }
+  const _0x3c8a1b = Number($("chainFillColumns").value);
+  const _0x25d0f1 = Number($("chainPlainColumns").value);
+  config.chainLayout.fillColumns = Number.isInteger(_0x3c8a1b) && _0x3c8a1b >= 0 ? Math.min(4, _0x3c8a1b) : 1;
+  config.chainLayout.plainColumns = Number.isInteger(_0x25d0f1) && _0x25d0f1 >= 0 ? Math.min(4, _0x25d0f1) : 1;
+  config.trace = $("trace").checked;
+  config.pinyin = $("pinyin").checked;
+  config.title = $("sheetTitle").value.trim();
+  config.batch = Number($("batch").value);
+  saveSettings();
+  return clone(config);
+}
+async function generate() {
+  if (busy) {
+    return;
+  }
+  const _0x302d54 = ["generate", "word", "pdf"];
+  try {
+    readSettings();
+    if (config.auto && pagesPerCopy(config) === 1) {
+      automaticCounts(config);
+      buildSettings();
+    }
+    const _0x1ad591 = clone(config);
+    const _0xe6ed75 = JSON.stringify(_0x1ad591);
+    const _0x15bc08 = pagesPerCopy(_0x1ad591);
+    validateConfig(_0x1ad591);
+    busy = true;
+    _0x302d54.forEach(_0x14d8e8 => $(_0x14d8e8).disabled = true);
+    $("status").textContent = "正在安排题量…";
+    await yieldExport();
+    const _0x4e0e56 = [];
+    const _0x2cc0cf = randomSeed();
+    const _0x59ed1b = Array.from({
+      length: _0x1ad591.batch
+    }, (_0x260a16, _0x3f81e7) => _0x2cc0cf + Math.imul(_0x3f81e7 + 1, 2654435769) >>> 0);
+    const _0x468bee = _0x15bc08 > 1 ? planWorksheet(_0x1ad591, _0x59ed1b) : null;
+    if (_0x15bc08 > 1 && _0x468bee.length !== _0x15bc08) {
+      throw Error("请至少选择一种可用题型。");
+    }
+    for (let _0x44f4fe = 0; _0x44f4fe < _0x59ed1b.length; _0x44f4fe++) {
+      const _0x188827 = buildSheet(_0x1ad591, _0x59ed1b[_0x44f4fe], _0x44f4fe + 1);
+      if (_0x468bee) {
+        _0x4e0e56.push(...worksheetPages(_0x188827, _0x468bee, _0x44f4fe + 1));
+      } else {
+        _0x4e0e56.push(_0x188827);
+      }
+      $("status").textContent = "正在出题 " + (_0x44f4fe + 1) + " / " + _0x1ad591.batch + "份";
+      if (_0x44f4fe % 4 === 3) {
+        await yieldExport();
+      }
+    }
+    sheets = _0x4e0e56;
+    index = 0;
+    dirty = JSON.stringify(config) !== _0xe6ed75;
+    if (!dirty && _0x15bc08 > 1) {
+      config = clone(_0x4e0e56[0].config);
+      buildSettings();
+    }
+    if ($("app").classList.contains("narrow")) {
+      $("app").classList.remove("settings-open");
+    }
+    toast(_0x15bc08 > 1 ? "已生成" + _0x1ad591.batch + "份练习，共" + sheets.length + "页" : "已生成" + sheets.length + "页练习");
+  } catch (_0x12bf78) {
+    toast(_0x12bf78.message, true);
+  } finally {
+    busy = false;
+    _0x302d54.forEach(_0x3620c7 => $(_0x3620c7).disabled = false);
+    render();
+  }
+}
+function resizePaper() {
+  const _0xf6d8c1 = $("app");
+  const _0x5945b0 = document.documentElement.clientWidth;
+  const _0x2d140d = document.documentElement.clientHeight;
+  const _0x35c653 = _0x2d140d > _0x5945b0 && _0x5945b0 < 760;
+  const _0x5b5aec = _0x35c653 ? _0x2d140d : _0x5945b0;
+  const _0x31f5f6 = _0x35c653 ? _0x5945b0 : _0x2d140d;
+  _0xf6d8c1.style.width = _0x5b5aec + "px";
+  _0xf6d8c1.style.height = _0x31f5f6 + "px";
+  _0xf6d8c1.classList.toggle("rotated", _0x35c653);
+  _0xf6d8c1.classList.toggle("compact", _0x5b5aec < 1200 || _0x31f5f6 < 700);
+  _0xf6d8c1.classList.toggle("tiny", _0x31f5f6 < 550);
+  _0xf6d8c1.classList.toggle("mini", _0x31f5f6 < 350);
+  _0xf6d8c1.classList.toggle("narrow", _0x5b5aec < 850);
+  const _0x350290 = $("preview");
+  const _0x4907eb = _0x350290.clientWidth - 28;
+  const _0x150a6e = _0x350290.clientHeight - 20;
+  const _0x17b78c = Math.max(0.1, Math.min(_0x4907eb / 210, _0x150a6e / 297));
+  $("paperWrap").style.width = _0x17b78c * 210 * previewZoom + "px";
+  $("paperWrap").style.height = _0x17b78c * 297 * previewZoom + "px";
+  const _0x48ba93 = $("paper");
+  _0x48ba93.style.width = _0x17b78c * 210 + "px";
+  _0x48ba93.style.height = _0x17b78c * 297 + "px";
+  _0x48ba93.style.transformOrigin = "0 0";
+  _0x48ba93.style.transform = "scale(" + previewZoom + ")";
+  $("zoomLevel").textContent = Math.round(previewZoom * 100) + "%";
+  $("zoomOut").disabled = previewZoom <= 1;
+  $("zoomIn").disabled = previewZoom >= 4;
+  $("fitPage").classList.toggle("active", previewZoom === 1);
+  $("fitPage").setAttribute("aria-pressed", String(previewZoom === 1));
+}
+function setPreviewZoom(_0x18854a) {
+  const _0x1cc60b = $("previewScroll");
+  const _0x2a0a5d = $("paperWrap");
+  const _0x71dcb1 = _0x2a0a5d.offsetWidth;
+  const _0x2623a3 = _0x2a0a5d.offsetHeight;
+  const _0xb7a284 = (_0x1cc60b.scrollLeft + _0x1cc60b.clientWidth / 2 - _0x2a0a5d.offsetLeft) / _0x71dcb1;
+  const _0x525746 = (_0x1cc60b.scrollTop + _0x1cc60b.clientHeight / 2 - _0x2a0a5d.offsetTop) / _0x2623a3;
+  previewZoom = Math.max(1, Math.min(4, _0x18854a));
+  resizePaper();
+  if (previewZoom === 1) {
+    _0x1cc60b.scrollLeft = 0;
+    _0x1cc60b.scrollTop = 0;
+  } else {
+    _0x1cc60b.scrollLeft = _0x2a0a5d.offsetLeft + _0x2a0a5d.offsetWidth * _0xb7a284 - _0x1cc60b.clientWidth / 2;
+    _0x1cc60b.scrollTop = _0x2a0a5d.offsetTop + _0x2a0a5d.offsetHeight * _0x525746 - _0x1cc60b.clientHeight / 2;
+  }
+}
+async function rasterSVG(_0x9c2644, _0x116d52 = 1984, _0x4ac08c = 2806) {
+  if (document.fonts) {
+    await document.fonts.ready;
+  }
+  const _0x1e5313 = new Blob([_0x9c2644], {
+    type: "image/svg+xml;charset=utf-8"
+  });
+  const _0x2ff159 = URL.createObjectURL(_0x1e5313);
+  try {
+    const _0x55cab0 = new Image();
+    await new Promise((_0x458ad6, _0x1f10a1) => {
+      _0x55cab0.onload = _0x458ad6;
+      _0x55cab0.onerror = () => _0x1f10a1(Error("图形渲染失败，请重试。"));
+      _0x55cab0.src = _0x2ff159;
+    });
+    const _0x4cde94 = document.createElement("canvas");
+    _0x4cde94.width = _0x116d52;
+    _0x4cde94.height = _0x4ac08c;
+    const _0x7c0fb5 = _0x4cde94.getContext("2d");
+    _0x7c0fb5.fillStyle = "white";
+    _0x7c0fb5.fillRect(0, 0, _0x116d52, _0x4ac08c);
+    _0x7c0fb5.drawImage(_0x55cab0, 0, 0, _0x116d52, _0x4ac08c);
+    return _0x4cde94;
+  } finally {
+    URL.revokeObjectURL(_0x2ff159);
+  }
+}
+function yieldExport() {
+  return new Promise(_0x5549dd => setTimeout(_0x5549dd, 0));
+}
+function canvasBlob(_0x33a0e4, _0x32fdb4 = "image/png", _0x29514b = 0.97) {
+  if (_0x33a0e4.toBlob) {
+    return new Promise((_0x1dc653, _0x5a2496) => _0x33a0e4.toBlob(_0x4eeab4 => _0x4eeab4 ? _0x1dc653(_0x4eeab4) : _0x5a2496(Error("图形编码失败，请重试。")), _0x32fdb4, _0x29514b));
+  }
+  return Promise.resolve(new Blob([base64Bytes(_0x33a0e4.toDataURL(_0x32fdb4, _0x29514b).split(",")[1])], {
+    type: _0x32fdb4
+  }));
+}
+function blobBytes(_0x5eb040) {
+  if (_0x5eb040.arrayBuffer) {
+    return _0x5eb040.arrayBuffer().then(_0x1668a7 => new Uint8Array(_0x1668a7));
+  }
+  return new Promise((_0x2f7a55, _0x315d87) => {
+    const _0xf63651 = new FileReader();
+    _0xf63651.onload = () => _0x2f7a55(new Uint8Array(_0xf63651.result));
+    _0xf63651.onerror = () => _0x315d87(Error("读取导出图形失败"));
+    _0xf63651.readAsArrayBuffer(_0x5eb040);
+  });
+}
+function base64Bytes(_0x57f43f) {
+  const _0xaff866 = atob(_0x57f43f);
+  return Uint8Array.from(_0xaff866, _0x5e4c54 => _0x5e4c54.charCodeAt(0));
+}
+const utf8 = _0x120e74 => {
+  if (window.TextEncoder) {
+    return new TextEncoder().encode(_0x120e74);
+  }
+  const _0x3da6a2 = unescape(encodeURIComponent(_0x120e74));
+  return Uint8Array.from(_0x3da6a2, _0x4efd5e => _0x4efd5e.charCodeAt(0));
+};
+function concatBytes(_0x1c35e1) {
+  let _0x18bd60 = _0x1c35e1.reduce((_0x1dc393, _0x1a44bf) => _0x1dc393 + _0x1a44bf.length, 0);
+  let _0x250d6a = new Uint8Array(_0x18bd60);
+  let _0x5aea0d = 0;
+  for (const _0x31a4f9 of _0x1c35e1) {
+    _0x250d6a.set(_0x31a4f9, _0x5aea0d);
+    _0x5aea0d += _0x31a4f9.length;
+  }
+  return _0x250d6a;
+}
+function pdfFromJPEGs(_0x4353ba) {
+  let _0x2a4466 = _0x4353ba.length;
+  let _0x2ea715 = [null, null];
+  let _0x1d2d08 = [];
+  for (let _0x2620a8 = 0; _0x2620a8 < _0x2a4466; _0x2620a8++) {
+    const _0x21dc4b = 3 + _0x2620a8 * 3;
+    const _0x5c54e1 = _0x21dc4b + 1;
+    const _0x7667a1 = _0x21dc4b + 2;
+    _0x1d2d08.push(_0x21dc4b);
+    _0x2ea715.push(utf8("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.275591 841.889764] /Resources << /XObject << /Im" + _0x2620a8 + " " + _0x5c54e1 + " 0 R >> >> /Contents " + _0x7667a1 + " 0 R >>"));
+    const _0x502c07 = _0x4353ba[_0x2620a8];
+    _0x2ea715.push(new Blob([utf8("<< /Type /XObject /Subtype /Image /Width 1984 /Height 2806 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + _0x502c07.size + " >>\nstream\n"), _0x502c07, utf8("\nendstream")]));
+    const _0x33baa9 = "q\n595.275591 0 0 841.889764 0 0 cm\n/Im" + _0x2620a8 + " Do\nQ\n";
+    _0x2ea715.push(utf8("<< /Length " + utf8(_0x33baa9).length + " >>\nstream\n" + _0x33baa9 + "endstream"));
+  }
+  _0x2ea715[0] = utf8("<< /Type /Catalog /Pages 2 0 R >>");
+  _0x2ea715[1] = utf8("<< /Type /Pages /Count " + _0x2a4466 + " /Kids [" + _0x1d2d08.map(_0x4b7a0f => _0x4b7a0f + " 0 R").join(" ") + "] >>");
+  const _0x38176f = Uint8Array.from([37, 80, 68, 70, 45, 49, 46, 52, 10, 37, 226, 227, 207, 211, 10]);
+  const _0x57cdd1 = [_0x38176f];
+  const _0x3d0820 = [0];
+  let _0x2008ce = _0x38176f.length;
+  _0x2ea715.forEach((_0x333f35, _0x219cb8) => {
+    const _0x4fd74a = utf8(_0x219cb8 + 1 + " 0 obj\n");
+    const _0x40d2f0 = utf8("\nendobj\n");
+    _0x3d0820.push(_0x2008ce);
+    _0x57cdd1.push(_0x4fd74a, _0x333f35, _0x40d2f0);
+    _0x2008ce += _0x4fd74a.length + (_0x333f35 instanceof Blob ? _0x333f35.size : _0x333f35.length) + _0x40d2f0.length;
+  });
+  const _0x581899 = _0x2008ce;
+  _0x57cdd1.push(utf8("xref\n0 " + (_0x2ea715.length + 1) + "\n0000000000 65535 f \n" + _0x3d0820.slice(1).map(_0xb61727 => String(_0xb61727).padStart(10, "0") + " 00000 n \n").join("") + "trailer\n<< /Size " + (_0x2ea715.length + 1) + " /Root 1 0 R >>\nstartxref\n" + _0x581899 + "\n%%EOF"));
+  return new Blob(_0x57cdd1, {
+    type: "application/pdf"
+  });
+}
+let crcTable;
+function crc32(_0x2cae20) {
+  if (!crcTable) {
+    crcTable = new Uint32Array(256);
+    for (let _0x477625 = 0; _0x477625 < 256; _0x477625++) {
+      let _0x26967a = _0x477625;
+      for (let _0x32897c = 0; _0x32897c < 8; _0x32897c++) {
+        _0x26967a = _0x26967a & 1 ? _0x26967a >>> 1 ^ -306674912 : _0x26967a >>> 1;
+      }
+      crcTable[_0x477625] = _0x26967a;
+    }
+  }
+  let _0xf25faa = 4294967295;
+  for (const _0x1db23a of _0x2cae20) {
+    _0xf25faa = crcTable[(_0xf25faa ^ _0x1db23a) & 255] ^ _0xf25faa >>> 8;
+  }
+  return (_0xf25faa ^ -1) >>> 0;
+}
+async function zip(_0x717034) {
+  let _0x95d32e = [];
+  let _0x4a903e = [];
+  let _0x555985 = 0;
+  for (const [_0x52dd33, _0x21da10] of _0x717034) {
+    const _0x2d4190 = typeof _0x21da10 === "string" ? utf8(_0x21da10) : _0x21da10;
+    const _0x1b7c3d = utf8(_0x52dd33);
+    const _0x37c92e = crc32(_0x2d4190);
+    const _0x356c39 = new Uint8Array(30);
+    const _0x5df177 = new DataView(_0x356c39.buffer);
+    _0x5df177.setUint32(0, 67324752, true);
+    _0x5df177.setUint16(4, 20, true);
+    _0x5df177.setUint16(6, 2048, true);
+    _0x5df177.setUint32(14, _0x37c92e, true);
+    _0x5df177.setUint32(18, _0x2d4190.length, true);
+    _0x5df177.setUint32(22, _0x2d4190.length, true);
+    _0x5df177.setUint16(26, _0x1b7c3d.length, true);
+    _0x95d32e.push(_0x356c39, _0x1b7c3d, _0x2d4190);
+    const _0x17c698 = new Uint8Array(46);
+    const _0x261ad2 = new DataView(_0x17c698.buffer);
+    _0x261ad2.setUint32(0, 33639248, true);
+    _0x261ad2.setUint16(4, 20, true);
+    _0x261ad2.setUint16(6, 20, true);
+    _0x261ad2.setUint16(8, 2048, true);
+    _0x261ad2.setUint32(16, _0x37c92e, true);
+    _0x261ad2.setUint32(20, _0x2d4190.length, true);
+    _0x261ad2.setUint32(24, _0x2d4190.length, true);
+    _0x261ad2.setUint16(28, _0x1b7c3d.length, true);
+    _0x261ad2.setUint32(42, _0x555985, true);
+    _0x4a903e.push(_0x17c698, _0x1b7c3d);
+    _0x555985 += _0x356c39.length + _0x1b7c3d.length + _0x2d4190.length;
+    await yieldExport();
+  }
+  const _0x450b23 = concatBytes(_0x4a903e);
+  const _0x2f7ede = new Uint8Array(22);
+  const _0x4da747 = new DataView(_0x2f7ede.buffer);
+  _0x4da747.setUint32(0, 101010256, true);
+  _0x4da747.setUint16(8, _0x717034.length, true);
+  _0x4da747.setUint16(10, _0x717034.length, true);
+  _0x4da747.setUint32(12, _0x450b23.length, true);
+  _0x4da747.setUint32(16, _0x555985, true);
+  return new Blob([..._0x95d32e, _0x450b23, _0x2f7ede], {
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  });
+}
+let systemWordFontCache;
+function systemWordFont() {
+  if (systemWordFontCache) {
+    return systemWordFontCache;
+  }
+  const _0x294206 = document.createElement("canvas");
+  const _0x9c7d50 = _0x294206.getContext("2d");
+  const _0x194d0a = "0123456789BESbswy计算单位";
+  const _0x73ed94 = _0x2807f3 => ["monospace", "sans-serif"].some(_0x4a4bb4 => {
+    _0x9c7d50.font = "72px " + _0x4a4bb4;
+    const _0x3442a2 = _0x9c7d50.measureText(_0x194d0a).width;
+    _0x9c7d50.font = "72px \"" + _0x2807f3 + "\"," + _0x4a4bb4;
+    return Math.abs(_0x9c7d50.measureText(_0x194d0a).width - _0x3442a2) > 0.1;
+  });
+  let _0x2106dc = "SimSun";
+  let _0x2e19e3 = "宋体";
+  if (_0x73ed94("KaiTi") || _0x73ed94("楷体")) {
+    _0x2106dc = "KaiTi";
+    _0x2e19e3 = "楷体";
+  } else if (_0x73ed94("STKaiti")) {
+    _0x2106dc = _0x2e19e3 = "STKaiti";
+  }
+  return systemWordFontCache = "<w:rFonts w:ascii=\"" + _0x2106dc + "\" w:hAnsi=\"" + _0x2106dc + "\" w:eastAsia=\"" + _0x2e19e3 + "\"/>";
+}
+function wordRun(_0x14e4ba, _0x3e727a = 32, _0x14e9b9 = false, _0x649702 = "") {
+  return "<w:r><w:rPr>" + systemWordFont() + "<w:sz w:val=\"" + _0x3e727a + "\"/><w:szCs w:val=\"" + _0x3e727a + "\"/>" + (_0x14e9b9 ? "<w:b/>" : "") + (_0x649702 ? "<w:color w:val=\"" + _0x649702 + "\"/>" : "") + "</w:rPr><w:t xml:space=\"preserve\">" + xml(_0x14e4ba) + "</w:t></w:r>";
+}
+function wordOral(_0x170015, _0x1d8ffd) {
+  if (!ORAL_LAST_COLUMN_FORMS.includes(_0x170015.form)) {
+    return {
+      xml: wordRun(_0x170015.expr + "＝", 34) + (_0x1d8ffd ? wordInk(wordRun(_0x170015.answer, 34)) : "")
+    };
+  }
+  const _0x44641c = _0x170015.form === "fill" ? _0x170015.expr.replace("（\u3000）", _0x1d8ffd ? "（" + _0x170015.answer + "）" : "（\u3000）") : _0x170015.expr + "＝" + (_0x1d8ffd ? _0x170015.answer : "");
+  const _0x541f77 = comparisonExtent(_0x44641c, 863.5999999999999 / 144).width;
+  const _0x56ad65 = Math.min(34, Math.floor(1462 / Math.max(1, _0x541f77)));
+  const _0x125023 = _0x170015.form === "fill" ? _0x170015.expr.split("（\u3000）") : null;
+  return {
+    xml: _0x125023 ? wordRun(_0x125023[0] + "（", _0x56ad65) + wordInk(wordRun(_0x1d8ffd ? _0x170015.answer : "\u3000", _0x56ad65), _0x1d8ffd) + wordRun("）" + _0x125023[1], _0x56ad65) : wordRun(_0x170015.expr + "＝", _0x56ad65) + (_0x1d8ffd ? wordInk(wordRun(_0x170015.answer, _0x56ad65)) : "")
+  };
+}
+function wordP(_0x11ea43, {
+  size = 32,
+  height = 420,
+  after = 0,
+  before = 0,
+  center = false,
+  bold = false,
+  answer = false,
+  style = ""
+} = {}) {
+  return "<w:p><w:pPr>" + (style ? "<w:pStyle w:val=\"" + style + "\"/>" : "") + (center ? "<w:jc w:val=\"center\"/>" : "") + "<w:spacing w:before=\"" + before + "\" w:after=\"" + after + "\" w:line=\"" + height + "\" w:lineRule=\"exact\"/></w:pPr>" + wordInk(typeof _0x11ea43 === "string" ? wordRun(_0x11ea43, size, bold) : _0x11ea43.xml, answer) + "</w:p>";
+}
+function wordTable(_0x3c91c6, _0x14cc63 = 10545, _0x53d3e6 = 560, _0x58be5d = 32, _0x1a5fb5 = false) {
+  const _0x238548 = Math.max(..._0x3c91c6.map(_0xb6d22 => _0xb6d22.length));
+  const _0x14b303 = Math.floor(_0x14cc63 / _0x238548);
+  return "<w:tbl><w:tblPr><w:tblW w:w=\"" + _0x14cc63 + "\" w:type=\"dxa\"/><w:tblLayout w:type=\"fixed\"/><w:tblCellMar><w:top w:w=\"0\" w:type=\"dxa\"/><w:left w:w=\"0\" w:type=\"dxa\"/><w:bottom w:w=\"0\" w:type=\"dxa\"/><w:right w:w=\"0\" w:type=\"dxa\"/></w:tblCellMar><w:tblBorders>" + ["top", "left", "bottom", "right", "insideH", "insideV"].map(_0x2b291c => "<w:" + _0x2b291c + " w:val=\"nil\"/>").join("") + "</w:tblBorders></w:tblPr><w:tblGrid>" + Array.from({
+    length: _0x238548
+  }, () => "<w:gridCol w:w=\"" + _0x14b303 + "\"/>").join("") + "</w:tblGrid>" + _0x3c91c6.map(_0x2dfe9c => "<w:tr><w:trPr><w:trHeight w:val=\"" + _0x53d3e6 + "\" w:hRule=\"exact\"/><w:cantSplit/></w:trPr>" + Array.from({
+    length: _0x238548
+  }, (_0xc469d6, _0x5ddd27) => "<w:tc><w:tcPr><w:tcW w:w=\"" + _0x14b303 + "\" w:type=\"dxa\"/>" + (_0x1a5fb5 ? "<w:noWrap/>" : "") + "<w:vAlign w:val=\"center\"/></w:tcPr>" + (_0x2dfe9c[_0x5ddd27]?.cellXML ?? wordP(_0x2dfe9c[_0x5ddd27] || "", {
+    size: _0x58be5d,
+    height: Math.min(_0x53d3e6 - 10, 450)
+  })) + "</w:tc>").join("") + "</w:tr>").join("") + "</w:tbl>";
+}
+function wordDrawing(_0x10a381, _0x47d58f, _0x27a4b4, _0x401355, _0x182fb8) {
+  return "<w:r><w:drawing><wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\"><wp:extent cx=\"" + _0x27a4b4 + "\" cy=\"" + _0x401355 + "\"/><wp:docPr id=\"" + _0x10a381 + "\" name=\"" + xml(_0x182fb8) + "\" descr=\"" + xml(_0x182fb8) + "\"/><a:graphic xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:nvPicPr><pic:cNvPr id=\"0\" name=\"" + xml(_0x182fb8) + "\"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"" + _0x47d58f + "\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"" + _0x27a4b4 + "\" cy=\"" + _0x401355 + "\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>";
+}
+function wordRuby(_0x27408c, _0x53d633) {
+  if (!_0x53d633) {
+    return wordRun(_0x27408c.text, 30);
+  }
+  return storyTokens(_0x27408c).map(_0x14be6d => !_0x14be6d.py ? wordRun(_0x14be6d.text, 30) : "<w:r><w:ruby><w:rubyPr><w:rubyAlign w:val=\"center\"/><w:hps w:val=\"13\"/><w:hpsRaise w:val=\"27\"/><w:hpsBaseText w:val=\"30\"/><w:lid w:val=\"zh-CN\"/></w:rubyPr><w:rt>" + wordRun(_0x14be6d.py, 13) + "</w:rt><w:rubyBase>" + wordRun(_0x14be6d.text, 30) + "</w:rubyBase></w:ruby></w:r>").join("");
+}
+function wordPageProperties() {
+  return "<w:sectPr><w:type w:val=\"nextPage\"/><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"567\" w:right=\"680\" w:bottom=\"567\" w:left=\"680\" w:header=\"0\" w:footer=\"0\"/></w:sectPr>";
+}
+function wordComparisonCircle(_0x2f297e, _0x3c5b44) {
+  const _0x4ab11d = ++_0x3c5b44.circle;
+  const _0x3003e8 = 1024 + _0x4ab11d * 3;
+  const _0x34f26c = "<v:group id=\"answerGroup" + _0x4ab11d + "\" o:spid=\"_x0000_s" + _0x3003e8 + "\" coordorigin=\"0,0\" coordsize=\"18,18\" style=\"width:18pt;height:18pt;margin-top:4pt;mso-wrap-style:none\"><v:oval id=\"answerCircle" + _0x4ab11d + "\" o:spid=\"_x0000_s" + (_0x3003e8 + 1) + "\" style=\"position:absolute;left:0;top:0;width:18;height:18\" filled=\"f\" strokecolor=\"#000000\" strokeweight=\"0.75pt\"/><v:rect id=\"answerText" + _0x4ab11d + "\" o:spid=\"_x0000_s" + (_0x3003e8 + 2) + "\" style=\"position:absolute;left:0;top:0;width:18;height:18;v-text-anchor:middle\" filled=\"f\" stroked=\"f\"><v:textbox inset=\"0,0,0,0\" style=\"mso-fit-shape-to-text:false\"><w:txbxContent>" + wordP(_0x2f297e, {
+    answer: _0x2f297e !== "",
+    size: 26,
+    height: 300,
+    center: true
+  }) + "</w:txbxContent></v:textbox></v:rect></v:group>";
+  return "<w:r><w:rPr><w:position w:val=\"-8\"/></w:rPr><w:pict>" + _0x34f26c + "</w:pict></w:r>";
+}
+function wordComparison(_0x26ae51, _0x1c5f06, _0x1d6f7d) {
+  return {
+    xml: wordRun(_0x26ae51.left.expr + " ", 32) + wordComparisonCircle(_0x1c5f06 ? _0x26ae51.answer : "", _0x1d6f7d) + wordRun(" " + _0x26ae51.right.expr, 32)
+  };
+}
+async function prepareWordFigure(_0x5959fa) {
+  if (document.fonts) {
+    await document.fonts.ready;
+  }
+  const _0x4d73f4 = new DOMParser().parseFromString(_0x5959fa, "image/svg+xml").documentElement;
+  if (_0x4d73f4.querySelector("parsererror")) {
+    throw Error("Word图形解析失败。");
+  }
+  _0x4d73f4.style.position = "absolute";
+  _0x4d73f4.style.left = "-10000px";
+  _0x4d73f4.style.top = "0";
+  _0x4d73f4.style.visibility = "hidden";
+  document.body.appendChild(_0x4d73f4);
+  try {
+    const _0x277b64 = Array.from(_0x4d73f4.querySelectorAll("text")).map(_0x25a480 => {
+      const _0x12bf38 = _0x25a480.getBBox();
+      const _0x5e6a27 = getComputedStyle(_0x25a480);
+      const _0x1da583 = parseFloat(_0x5e6a27.fontSize) || 4.65;
+      const _0x2b123b = [];
+      function _0x43b825(_0x3085bf) {
+        for (const _0x5daf6b of _0x3085bf.childNodes) {
+          if (_0x5daf6b.nodeType === Node.TEXT_NODE && _0x5daf6b.textContent) {
+            const _0x360bfd = getComputedStyle(_0x3085bf);
+            const _0x17de63 = _0x3085bf.closest("[data-answer=\"true\"]");
+            _0x2b123b.push({
+              text: _0x5daf6b.textContent,
+              size: parseFloat(_0x360bfd.fontSize) || _0x1da583,
+              bold: Number(_0x360bfd.fontWeight) >= 600,
+              color: _0x17de63 ? "FF0000" : _0x360bfd.fill
+            });
+          } else if (_0x5daf6b.nodeType === Node.ELEMENT_NODE) {
+            _0x43b825(_0x5daf6b);
+          }
+        }
+      }
+      _0x43b825(_0x25a480);
+      const _0x272503 = {
+        x: _0x12bf38.x,
+        y: _0x12bf38.y,
+        width: _0x12bf38.width,
+        height: _0x12bf38.height,
+        size: _0x1da583,
+        runs: _0x2b123b
+      };
+      _0x25a480.remove();
+      return _0x272503;
+    });
+    _0x4d73f4.removeAttribute("style");
+    return {
+      svg: new XMLSerializer().serializeToString(_0x4d73f4),
+      texts: _0x277b64
+    };
+  } finally {
+    _0x4d73f4.remove();
+  }
+}
+function wordColor(_0x24ee24) {
+  if (/^#([a-f\d]{6})$/i.test(_0x24ee24)) {
+    return _0x24ee24.slice(1);
+  }
+  const _0x2b11e0 = _0x24ee24.match(/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/);
+  if (_0x2b11e0) {
+    return _0x2b11e0.slice(1).map(_0x2029e0 => Number(_0x2029e0).toString(16).padStart(2, "0")).join("");
+  } else if (/^[a-f\d]{6}$/i.test(_0x24ee24)) {
+    return _0x24ee24;
+  } else {
+    return "111111";
+  }
+}
+function wordFigure(_0xb185c8, _0x54e07c, _0x4a1893, _0x4c9da4, _0x2708cb) {
+  if (!_0x4c9da4.length) {
+    return wordDrawing(_0xb185c8, _0x54e07c, 6696000, Math.round(_0x4a1893 * 36000), _0x2708cb);
+  }
+  const _0x430a82 = 1048576 + _0xb185c8 * 1024;
+  const _0x17b2d4 = 72 / 25.4;
+  const _0x75955 = _0x5e50d7 => Math.round(_0x5e50d7 * 1000);
+  let _0x4a2263 = "<v:rect id=\"figureImage" + _0xb185c8 + "\" o:spid=\"_x0000_s" + (_0x430a82 + 1) + "\" style=\"position:absolute;left:0;top:0;width:186000;height:" + _0x75955(_0x4a1893) + "\" stroked=\"f\"><v:imagedata r:id=\"" + _0x54e07c + "\" o:title=\"" + xml(_0x2708cb) + "\"/></v:rect>";
+  _0x4c9da4.forEach((_0x446257, _0x216e85) => {
+    const _0x2e3cd6 = Math.max(1, Math.round(_0x446257.size * _0x17b2d4 * 2));
+    const _0x3fba01 = Math.max(_0x446257.height + 1, _0x446257.size * 1.5);
+    const _0x1530b3 = _0x446257.width + _0x446257.size * 0.8;
+    const _0x18aa3f = _0x446257.runs.map(_0x42c0c5 => wordRun(_0x42c0c5.text, Math.max(1, Math.round(_0x42c0c5.size * _0x17b2d4 * 2)), _0x42c0c5.bold, wordColor(_0x42c0c5.color))).join("");
+    const _0x49727e = wordP({
+      xml: _0x18aa3f
+    }, {
+      size: _0x2e3cd6,
+      height: Math.round(_0x446257.size * _0x17b2d4 * 20 * 1.12)
+    });
+    _0x4a2263 += "<v:rect id=\"figureText" + _0xb185c8 + "_" + _0x216e85 + "\" o:spid=\"_x0000_s" + (_0x430a82 + _0x216e85 + 2) + "\" style=\"position:absolute;left:" + _0x75955(_0x446257.x) + ";top:" + _0x75955(_0x446257.y - 0.35) + ";width:" + _0x75955(_0x1530b3) + ";height:" + _0x75955(_0x3fba01) + ";v-text-anchor:top\" filled=\"f\" stroked=\"f\"><v:textbox inset=\"0,0,0,0\" style=\"mso-fit-shape-to-text:false\"><w:txbxContent>" + _0x49727e + "</w:txbxContent></v:textbox></v:rect>";
+  });
+  return "<w:r><w:pict><v:group id=\"figureGroup" + _0xb185c8 + "\" o:spid=\"_x0000_s" + _0x430a82 + "\" coordorigin=\"0,0\" coordsize=\"186000," + _0x75955(_0x4a1893) + "\" style=\"width:" + _0x17b2d4 * 186 + "pt;height:" + _0x4a1893 * _0x17b2d4 + "pt;mso-wrap-style:none\">" + _0x4a2263 + "</v:group></w:pict></w:r>";
+}
+function wordOrdinalPrompt(_0x5bda89, _0x1c02ac, _0x371b8e) {
+  const _0x9619da = _0x5bda89.text.split("（\u3000）");
+  let _0x1ff0f9 = wordRun("（" + _0x1c02ac + "）" + _0x9619da[0], 26);
+  for (let _0x1f1c4d = 1; _0x1f1c4d < _0x9619da.length; _0x1f1c4d++) {
+    _0x1ff0f9 += wordRun("（", 26) + wordRun(_0x371b8e ? String(_0x5bda89.values[_0x1f1c4d - 1]) : "\u3000", 26, false, _0x371b8e ? "FF0000" : "") + wordRun("）" + _0x9619da[_0x1f1c4d], 26);
+  }
+  return {
+    xml: _0x1ff0f9
+  };
+}
+async function wordDocument(_0x5e6fbd, _0x212a7f, _0x53252d) {
+  const _0x56d7a6 = [];
+  const _0x1d904e = [];
+  const _0x167249 = [];
+  const _0x342d9e = {
+    circle: 0
+  };
+  let _0x2ab6f8 = 0;
+  async function _0x528e91(_0x4e3f16, _0x19cf68, _0x4b4f8d, {
+    after = 0,
+    keepNext = false
+  } = {}) {
+    const _0x1a80f0 = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"186mm\" height=\"" + _0x19cf68 + "mm\" viewBox=\"0 0 186 " + _0x19cf68 + "\"><style>" + fontCSS() + "</style><rect width=\"186\" height=\"" + _0x19cf68 + "\" fill=\"white\"/><g>" + _0x4e3f16 + "</g></svg>";
+    const _0x2564c4 = await prepareWordFigure(_0x1a80f0);
+    const _0x1b30d5 = await rasterSVG(_0x2564c4.svg, 1758, Math.ceil(_0x19cf68 * 9.45));
+    const _0x2a8c9b = await blobBytes(await canvasBlob(_0x1b30d5));
+    _0x1b30d5.width = 1;
+    _0x1b30d5.height = 1;
+    await yieldExport();
+    const _0xacc3d6 = ++_0x2ab6f8;
+    const _0x586d47 = "rId" + _0xacc3d6;
+    const _0x27c23e = "media/figure" + _0xacc3d6 + ".png";
+    _0x56d7a6.push(["word/" + _0x27c23e, _0x2a8c9b]);
+    _0x1d904e.push("<Relationship Id=\"" + _0x586d47 + "\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"" + _0x27c23e + "\"/>");
+    let _0x407dce = wordP({
+      xml: wordFigure(_0xacc3d6, _0x586d47, _0x19cf68, _0x2564c4.texts, _0x4b4f8d)
+    }, {
+      size: 2,
+      height: Math.ceil(_0x19cf68 * 56.693) + 20,
+      after: after
+    }).replace("w:lineRule=\"exact\"", "w:lineRule=\"atLeast\"");
+    if (keepNext) {
+      _0x407dce = _0x407dce.replace("<w:pPr>", "<w:pPr><w:keepNext/>");
+    }
+    _0x167249.push(_0x407dce);
+  }
+  for (let _0x2bb7f7 = 0; _0x2bb7f7 < _0x5e6fbd.length; _0x2bb7f7++) {
+    const _0x52e5ec = _0x5e6fbd[_0x2bb7f7];
+    const _0x599c88 = _0x52e5ec.config;
+    if (worksheetHasHeader(_0x52e5ec)) {
+      _0x167249.push(wordP(_0x599c88.title, {
+        size: 44,
+        height: 600,
+        center: true,
+        bold: true,
+        after: 90,
+        style: "Title"
+      }));
+      _0x167249.push(wordTable([["班级：________", "姓名：________", "日期：________", "用时：_____分"]], 10545, 490, 24, true));
+    }
+    const _0x46ee24 = ["一", "二", "三", "四", "五", "六", "七"];
+    for (const [_0x18a7a0, _0x1ac791] of layoutSections(_0x52e5ec).entries()) {
+      _0x167249.push(wordP(_0x46ee24[(_0x1ac791.number ?? _0x18a7a0 + 1) - 1] + "、" + worksheetHeading(_0x1ac791) + "。", {
+        size: 30,
+        height: 360,
+        bold: true,
+        before: _0x599c88.auto ? 35 : 75,
+        after: 45
+      }).replace("<w:pPr>", "<w:pPr><w:keepNext/>"));
+      if (_0x1ac791.type === "oral") {
+        const _0x5bbb45 = TYPE.find(_0x56bf48 => _0x56bf48[0] === _0x1ac791.type)[3];
+        const _0x3713e2 = _0x1ac791.questions.some(_0x4c9cff => ORAL_LAST_COLUMN_FORMS.includes(_0x4c9cff.form));
+        const _0x500540 = Array.from({
+          length: Math.ceil(_0x1ac791.questions.length / _0x5bbb45)
+        }, () => Array(_0x5bbb45).fill(""));
+        _0x1ac791.questions.forEach((_0x6d6e91, _0x11d00e) => {
+          const _0x114ee7 = _0x6d6e91.slot ?? _0x11d00e;
+          _0x500540[Math.floor(_0x114ee7 / _0x5bbb45)][_0x114ee7 % _0x5bbb45] = wordOral(_0x6d6e91, _0x212a7f);
+        });
+        _0x167249.push(wordTable(_0x500540, 10545, Math.round(_0x1ac791.rowHeight * 56.693), 34, _0x3713e2));
+        _0x167249.push(wordP("", {
+          height: 30,
+          size: 2
+        }));
+      } else if (_0x1ac791.type === "compare") {
+        const _0x432b73 = [];
+        for (let _0x104c64 = 0; _0x104c64 < _0x1ac791.questions.length; _0x104c64 += 2) {
+          _0x432b73.push(_0x1ac791.questions.slice(_0x104c64, _0x104c64 + 2).map(_0x2f0007 => wordComparison(_0x2f0007, _0x212a7f, _0x342d9e)));
+        }
+        _0x167249.push(wordTable(_0x432b73, 10545, Math.round(_0x1ac791.rowHeight * 56.693), 32, true));
+        _0x167249.push(wordP("", {
+          height: 30,
+          size: 2
+        }));
+      } else if (_0x1ac791.type === "ordinal") {
+        for (const [_0x36c933, _0x2a5840] of _0x1ac791.questions.entries()) {
+          await _0x528e91(ordinalSVG(_0x2a5840, 0, 0.5, 186, _0x212a7f, (_0x1ac791.questionOffset || 0) + _0x36c933 + 1, true), 20, "几和第几题图", {
+            after: 70,
+            keepNext: true
+          });
+          _0x2a5840.prompts.forEach((_0x1e6b5b, _0x5d0ceb) => {
+            const _0x359a7a = _0x5d0ceb === _0x2a5840.prompts.length - 1;
+            const _0x2bb0b4 = 1223.86 + _0x2a5840.prompts.length * 325 + 65;
+            const _0x2f5306 = _0x599c88.auto ? Math.max(0, Math.round(_0x1ac791.rowHeight * 56.693 - _0x2bb0b4)) : 0;
+            let _0x1a29de = wordP(wordOrdinalPrompt(_0x1e6b5b, _0x5d0ceb + 1, _0x212a7f), {
+              size: 26,
+              height: 325,
+              after: _0x359a7a ? 65 + _0x2f5306 : 0
+            });
+            if (!_0x359a7a) {
+              _0x1a29de = _0x1a29de.replace("<w:pPr>", "<w:pPr><w:keepNext/>");
+            }
+            _0x167249.push(_0x1a29de);
+          });
+        }
+      } else if (_0x1ac791.type === "story" && _0x599c88.auto) {
+        const _0x197313 = _0x1ac791.questions.map(_0x4acb5d => [{
+          cellXML: wordP({
+            xml: wordRuby(_0x4acb5d, _0x599c88.pinyin)
+          }, {
+            height: _0x599c88.pinyin ? 750 : 480,
+            after: 85
+          }).replace("w:lineRule=\"exact\"", "w:lineRule=\"atLeast\"") + wordP((_0x212a7f ? _0x4acb5d.a : "□") + " " + _0x4acb5d.op + " " + (_0x212a7f ? _0x4acb5d.b : "□") + " ＝ " + (_0x212a7f ? _0x4acb5d.answer : "□") + "（" + _0x4acb5d.unit + "）" + (_0x212a7f ? "\u3000答：" + _0x4acb5d.answer + _0x4acb5d.unit + "。" : ""), {
+            size: 32,
+            height: 510,
+            after: 80,
+            answer: _0x212a7f
+          })
+        }]);
+        _0x167249.push(wordTable(_0x197313, 10545, Math.round(_0x1ac791.rowHeight * 56.693), 32));
+        _0x167249.push(wordP("", {
+          height: 30,
+          size: 2
+        }));
+      } else if (_0x1ac791.type === "story") {
+        for (const _0x19a794 of _0x1ac791.questions) {
+          _0x167249.push(wordP({
+            xml: wordRuby(_0x19a794, _0x599c88.pinyin)
+          }, {
+            height: _0x599c88.pinyin ? 750 : 480,
+            after: 85
+          }).replace("w:lineRule=\"exact\"", "w:lineRule=\"atLeast\"").replace("<w:pPr>", "<w:pPr><w:keepNext/>"));
+          _0x167249.push(wordP((_0x212a7f ? _0x19a794.a : "□") + " " + _0x19a794.op + " " + (_0x212a7f ? _0x19a794.b : "□") + " ＝ " + (_0x212a7f ? _0x19a794.answer : "□") + "（" + _0x19a794.unit + "）" + (_0x212a7f ? "\u3000答：" + _0x19a794.answer + _0x19a794.unit + "。" : ""), {
+            size: 32,
+            height: 510,
+            after: 80,
+            answer: _0x212a7f
+          }));
+        }
+      } else {
+        await _0x528e91(sectionBody(_0x1ac791, 0, 0.5, 186, _0x212a7f, _0x599c88), _0x1ac791.height - 8 + 1, _0x1ac791.label);
+      }
+    }
+    if (_0x52e5ec.bookletPage) {
+      _0x167249.push(wordWorksheetPageLabel(_0x52e5ec, _0x2bb7f7 < _0x5e6fbd.length - 1));
+    } else if (_0x2bb7f7 < _0x5e6fbd.length - 1) {
+      _0x167249[_0x167249.length - 1] = _0x167249[_0x167249.length - 1].replace("<w:pPr>", "<w:pPr>" + wordPageProperties());
+    }
+    _0x53252d(_0x2bb7f7 + 1, _0x5e6fbd.length);
+    await yieldExport();
+  }
+  const _0x19c135 = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>";
+  _0x56d7a6.push(["[Content_Types].xml", _0x19c135 + "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/></Types>"]);
+  _0x56d7a6.push(["_rels/.rels", _0x19c135 + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>"]);
+  _0x56d7a6.push(["word/_rels/document.xml.rels", _0x19c135 + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">" + _0x1d904e.join("") + "<Relationship Id=\"rIdStyles\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>"]);
+  _0x56d7a6.push(["word/styles.xml", _0x19c135 + "<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr>" + systemWordFont() + "<w:sz w:val=\"30\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"0\"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/></w:style><w:style w:type=\"paragraph\" w:styleId=\"Title\"><w:name w:val=\"Title\"/><w:basedOn w:val=\"Normal\"/></w:style></w:styles>"]);
+  _0x56d7a6.push(["word/document.xml", _0x19c135 + "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\"><w:body>" + _0x167249.join("") + wordPageProperties() + "</w:body></w:document>"]);
+  return zip(_0x56d7a6);
+}
+function download(_0x59700a, _0x281c8f) {
+  const _0x2ab56f = URL.createObjectURL(_0x59700a);
+  const _0x59a54c = document.createElement("a");
+  _0x59a54c.href = _0x2ab56f;
+  _0x59a54c.download = _0x281c8f;
+  document.body.appendChild(_0x59a54c);
+  _0x59a54c.click();
+  _0x59a54c.remove();
+  setTimeout(() => URL.revokeObjectURL(_0x2ab56f), 60000);
+}
+async function exportFile(_0x5cba69) {
+  if (busy) {
+    return;
+  }
+  busy = true;
+  const _0x295593 = clone(sheets);
+  const _0x2cffc0 = teacher;
+  const _0x596cb4 = ["generate", "word", "pdf"];
+  _0x596cb4.forEach(_0x1bd721 => $(_0x1bd721).disabled = true);
+  let _0x49627d = (_0x5f39d2, _0x3fbf70) => $("status").textContent = "正在导出" + (_0x5cba69 === "pdf" ? "PDF" : "Word") + "：" + _0x5f39d2 + " / " + _0x3fbf70;
+  try {
+    let _0xe69edf;
+    if (_0x5cba69 === "pdf") {
+      let _0x59cef7 = [];
+      for (let _0xac980a = 0; _0xac980a < _0x295593.length; _0xac980a++) {
+        const _0x346fc6 = await rasterSVG(fullSVG(_0x295593[_0xac980a], _0x2cffc0));
+        _0x59cef7.push(await canvasBlob(_0x346fc6, "image/jpeg", 0.98));
+        _0x346fc6.width = 1;
+        _0x346fc6.height = 1;
+        _0x49627d(_0xac980a + 1, _0x295593.length);
+        await yieldExport();
+      }
+      _0xe69edf = pdfFromJPEGs(_0x59cef7);
+    } else {
+      _0xe69edf = await wordDocument(_0x295593, _0x2cffc0, _0x49627d);
+    }
+    download(_0xe69edf, "一年级上册练习_" + (_0x2cffc0 ? "教师版" : "学生版") + "_" + _0x295593.length + "页." + (_0x5cba69 === "pdf" ? "pdf" : "docx"));
+    toast("已导出" + (_0x5cba69 === "pdf" ? "PDF" : "Word"));
+  } catch (_0x527022) {
+    console.error(_0x527022);
+    toast("导出失败：" + _0x527022.message, true);
+  } finally {
+    busy = false;
+    _0x596cb4.forEach(_0x11b45f => $(_0x11b45f).disabled = false);
+    render();
+  }
+}
+$("details").onclick = () => {
+  $("detailsModal").classList.add("show");
+  $("detailsModal").querySelector("input[type=checkbox]:not(:disabled)")?.focus();
+};
+$("closeDetails").onclick = () => {
+  $("detailsModal").classList.remove("show");
+  $("details").focus();
+};
+$("detailsModal").onclick = _0x158f91 => {
+  if (_0x158f91.target === $("detailsModal")) {
+    $("detailsModal").classList.remove("show");
+  }
+};
+$("types").addEventListener("change", _0xd377f1 => {
+  if (_0xd377f1.target.dataset.count) {
+    _0xd377f1.target.value = wholeRowCount(config, _0xd377f1.target.dataset.count, _0xd377f1.target.value);
+  }
+  readSettings();
+  if (_0xd377f1.target.dataset.count) {
+    config.auto = false;
+  }
+  if (_0xd377f1.target.dataset.scope) {
+    buildOperations();
+  }
+  if (config.auto && (_0xd377f1.target.dataset.on || _0xd377f1.target.dataset.scope)) {
+    automaticCounts(config);
+    buildSettings();
+  } else {
+    document.querySelectorAll(".type-row").forEach(_0x397154 => _0x397154.classList.toggle("off", !config.types[_0x397154.dataset.type].on));
+    $("auto").classList.toggle("active", config.auto);
+  }
+  dirty = true;
+  saveSettings();
+  render();
+});
+$("stage").addEventListener("change", () => {
+  readSettings();
+  buildOperations();
+  if (config.auto) {
+    automaticCounts(config);
+    buildSettings();
+  }
+  dirty = true;
+  saveSettings();
+  render();
+});
+$("digits").addEventListener("click", _0x28699b => {
+  const _0x145474 = _0x28699b.target.closest("[data-digit]");
+  if (!_0x145474) {
+    return;
+  }
+  const _0x520bd6 = Number(_0x145474.dataset.digit);
+  if (config.digits.includes(_0x520bd6)) {
+    config.digits = config.digits.filter(_0x38f381 => _0x38f381 !== _0x520bd6);
+  } else {
+    config.digits.push(_0x520bd6);
+  }
+  _0x145474.classList.toggle("active", config.digits.includes(_0x520bd6));
+  _0x145474.setAttribute("aria-pressed", String(config.digits.includes(_0x520bd6)));
+  saveSettings();
+  dirty = true;
+  render();
+});
+for (const id of ["operation", "compareMode", "ordinalMode", "pictureMode", "chainFill", "chainPlain", "chainFillColumns", "chainPlainColumns", "trace", "pinyin", "sheetTitle", "batch"]) {
+  $(id).addEventListener("change", () => {
+    readSettings();
+    updateChainLayoutControls();
+    if (config.auto) {
+      automaticCounts(config);
+      buildSettings();
+    }
+    dirty = true;
+    saveSettings();
+    render();
+  });
+}
+$("zoomOut").onclick = () => setPreviewZoom(previewZoom - 0.25);
+$("zoomIn").onclick = () => setPreviewZoom(previewZoom + 0.25);
+$("fitPage").onclick = () => setPreviewZoom(1);
+$("auto").onclick = () => {
+  readSettings();
+  automaticCounts(config);
+  buildSettings();
+  saveSettings();
+  dirty = true;
+  render();
+  worksheetAutoToast();
+};
+$("pages").addEventListener("change", changeWorksheetPages);
+$("generate").onclick = generate;
+$("student").onclick = () => {
+  teacher = false;
+  render();
+};
+$("teacher").onclick = () => {
+  teacher = true;
+  render();
+};
+$("prev").onclick = () => {
+  if (index > 0) {
+    index--;
+    render();
+  }
+};
+$("next").onclick = () => {
+  if (index < sheets.length - 1) {
+    index++;
+    render();
+  }
+};
+$("help").onclick = () => {
+  $("helpModal").classList.add("show");
+  $("closeHelp").focus();
+};
+$("closeHelp").onclick = () => {
+  $("helpModal").classList.remove("show");
+  $("help").focus();
+};
+$("helpModal").onclick = _0xcbff80 => {
+  if (_0xcbff80.target === $("helpModal")) {
+    $("helpModal").classList.remove("show");
+  }
+};
+document.addEventListener("keydown", _0x30f679 => {
+  if (_0x30f679.key === "Escape") {
+    $("detailsModal").classList.remove("show");
+    $("helpModal").classList.remove("show");
+  }
+});
+$("fullscreen").onclick = async () => {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      toast("当前浏览器不支持全屏");
+    }
+  } catch (_0xe939f) {
+    toast("当前浏览器未允许全屏");
+  }
+};
+document.addEventListener("fullscreenchange", () => {
+  $("fullscreen").textContent = document.fullscreenElement ? "退出全屏" : "全屏";
+  resizePaper();
+});
+$("toggleSettings").onclick = () => {
+  $("app").classList.toggle("settings-open");
+  resizePaper();
+};
+$("pdf").onclick = () => exportFile("pdf");
+$("word").onclick = () => exportFile("word");
+window.addEventListener("resize", resizePaper);
+window.addEventListener("orientationchange", resizePaper);
+if (window.ResizeObserver) {
+  new ResizeObserver(resizePaper).observe($("preview"));
+}
+loadSavedSettings();
+if (config.auto) {
+  automaticCounts(config);
+}
+buildSettings();
+sheets = [buildSheet(config, randomSeed(), 1)];
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(render);
+</script><div id="__xu_laoshi_watermark__" style="position:fixed;bottom:35px;right:35px;z-index:9999;pointer-events:none;font-weight:bold;font-size:36px;color:#000;opacity:0.5;text-shadow:0 1px 3px rgba(255,255,255,0.8);user-select:none;-webkit-user-select:none;">徐老师交互课件</div>
+</body></html>
